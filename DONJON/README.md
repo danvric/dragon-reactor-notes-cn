@@ -7,7 +7,7 @@
 
 ---
 
-## 0. 三分钟速览（给第一次看这个仓库的人，包括导师）
+## 0. 三分钟速览
 
 | 项目 | 内容 |
 | --- | --- |
@@ -68,7 +68,7 @@
 DONJON/
 ├── README.md                  ← 本文件
 ├── requirements.txt           ← Python 依赖
-├── check_env.py               ← 环境自检（导师拿到仓库先跑这个）
+├── check_env.py               ← 环境自检
 │
 ├── 自动化/                     ← 第一阶段：单时间步，纯 DONJON 驱动
 │   ├── auto_run.py            写 x2m → 调 rdonjon → 正则解析 .result（核心，所有算法都 import 它）
@@ -147,7 +147,7 @@ python3 -m pip install -r requirements.txt
 
 ---
 
-## 4. 部署：从 clone 到跑通（导师的机器照这个走）
+## 4. 部署：从 clone 到跑通
 
 ### 关键前提：工作目录必须是 DONJON 根目录
 
@@ -198,7 +198,7 @@ python3 -c "from auto_run import evaluate; print(evaluate(['U11','R20','P06','K0
 
 第 7 步过了，剩下的都只是"跑多久"的问题。
 
-> 如果导师的机器是 Windows：DONJON 只有 Linux 版，走 WSL2 或装一台 Ubuntu 虚拟机，**不要在 Windows 原生 Python 里试**。
+> 如果机器是 Windows：DONJON 只有 Linux 版，走 WSL2 或装一台 Ubuntu 虚拟机，**不要在 Windows 原生 Python 里试**。
 
 ### 运行位置（这一步最容易错，单独列出来）
 
