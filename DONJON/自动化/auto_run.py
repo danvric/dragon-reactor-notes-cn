@@ -43,7 +43,7 @@ DETECT := SetDetect ;
 FMAP MATEX := SetFuelMap MATEX ;
 FMAP := SetBurnup FMAP ;
 FMAP := TINST: FMAP  ::
-          EDIT 0
+          EDIT 5
           TIME 0.2 DAY 
 {refuel_lines}          TIME 2.7 DAY  ;
 LINKED_LIST CPOREFL ;
