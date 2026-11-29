@@ -1,1 +1,33 @@
-DONJON/状态续算/结果/*.npz
+# DONJON 本体（需自行安装，不进仓库）
+bin/
+lib/
+src/
+Makefile
+Linux_x86_64/
+data/
+rdonjon
+Candu6.x2m
+SetBurnup_orig.c2m
+SetBurnup_step1.c2m
+
+# 运行产物
+*.result
+*.o
+*.a
+__pycache__/
+
+# 日志
+logs/
+cd_s*.log
+ai11_180.log
+run14.log
+probe_state_dump.txt
+
+# 失败版快照（负对照结论已写进 SOMESTUFFS，文件本身不必入库）
+states_v14/
+states_v14.npz
+states_v15/
+states_v15.npz
+states_v16/
+
+# 有意保留：states_v16.npz / states_v13.npz / states_m0.npz
