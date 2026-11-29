@@ -235,7 +235,9 @@ def write_docs(repo):
     for rel, sent, text in DOCS:
         p = os.path.join(base_dir(repo), rel)
         old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
-        if old is not None and (sent is None or sent in old):
+        # 内容一致就跳过；不一致一律覆盖（这些文档由本脚本维护，覆盖是对的）。
+        # 早期版本用 sentinel 关键字判断，导致改过口径的 README / 项目总览在已存在时永远不被更新。
+        if old == text:
             continue
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(text)
@@ -254,6 +256,8 @@ def write_docs(repo):
         print("   ~ 追加一节：%s" % rel)
     print("\n文档：新增 %d 个，更新 %d 个（复现指南/证据表/总览/三篇阶段记录）"
           % (n_new, n_up))
+    if n_up:
+        print("   被更新的文档在 git 里会显示为改动，属正常（内容比仓库里的新）")
 
 
 def run(cmd, cwd):

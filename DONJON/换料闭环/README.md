@@ -1,6 +1,8 @@
 # 换料闭环（v11–v16）
 
-"代理筛候选 + DONJON 真算校准"的闭环换料程序。每步 2 天，180 步 = 360 天，每步换 4 个通道 × ±8 组件；硬约束 **PPF ≤ 1.40**，目标 **Keff 尽可能高**；初始态即官方 Candu6 算例。
+逐步滚动的闭环换料程序：每步在候选池里挑动作，**判定完全由 DONJON 真算给出**。每步 2 天，180 步 = 360 天，每步换 4 个通道 × ±8 组件；硬约束 **PPF ≤ 1.40**，目标 **Keff 尽可能高**；初始态即官方 Candu6 算例。
+
+> **代理的实际成色（`proxy_check.py` 实测，20 状态 40 动作）**：Keff 通道可用（相关 0.84、同状态排序正确 85%、去偏后相对误差中位 8e-5）；**PPF 通道失效**（相关 0.19、排序正确 50%，预测挤在 1.22~1.34、真值散在 1.29~1.45）。所以 PPF 这一项**没有任何代理参与判定**，全部靠真算。180 步的每个 Keff/PPF 都是 DONJON 输出，代理准不准都不改变结果。
 
 **从零复现请看 [`复现指南.md`](./复现指南.md)，每条结论怎么复核请看 [`证据表.md`](./证据表.md)。**
 
@@ -25,7 +27,10 @@
 | `fig1_keff.png` | Keff vs 天数，11 个方案叠画，图例带起止值 | "图 X　各换料策略的 k_eff 随时间变化（180 步 / 360 天）" |
 | `fig2_ppf.png` | PPF vs 天数，1.40 虚线，违规点标红叉 | "图 Y　各策略的功率峰因子；红叉为越过 1.40 的步；v16 无红叉" |
 | `fig3_ppf_hist.png` | PPF 分布直方图，1.40 竖线 | "图 Z　PPF 分布；v16 整体左移且右尾不越线" |
-| `summary.txt` | 11 个方案的数值汇总表（步数、起止 Keff、每步漂移、PPF 均值/峰、违规数），纯文本可直接粘进论文 | "表 X　各换料策略结果对比" |
+| `fig4_lattice.png` | 堆芯布置：左=180 步里各通道被换次数，右=某一步 4 通道与方向（红 +8 / 蓝 −8） | "图 W　CANDU-6 通道布置与换料分布" |
+| `fig_proxy.png` | 代理预测 vs DONJON 真算散点，标题带 MAE | "图 V　代理模型精度" |
+| `summary.txt` | 11 个方案的数值汇总表 | "表 X　各换料策略结果对比" |
+| `table.md` | 同一张表的 Markdown 版，含第 8 阶段旧闭环对照 | 直接粘进论文 |
 | `CANDU堆AI换料优化项目交接评估.png` | 项目整体交接评估图 | 汇报用，不进论文 |
 
 **出图命令与产物位置**：
@@ -35,15 +40,23 @@ cd /mnt/e/Programming/Ubuntu22/Version5.0/Donjon   # 必须在能读到 ai_loop*
 python3 plot_loops.py
 ```
 
-`plot_loops.py` 把三张 png 和 `summary.txt` **写在当前目录**（默认 `.`），不会自己建子目录。所以跑完手动归位：
+`plot_loops.py` 把所有图**写在当前目录**（默认 `.`），不会自己建子目录。三个出图脚本各管一部分：
+
+| 脚本 | 产出 | 耗时 |
+| --- | --- | --- |
+| `plot_loops.py` | `fig1_keff.png`、`fig2_ppf.png`、`fig3_ppf_hist.png`、`summary.txt`、`table.md` | 10 秒，纯读 CSV |
+| `lattice_plot.py` | `fig4_lattice.png` | 5 秒，纯读 CSV + 几何 |
+| `proxy_check.py` | `proxy_check.csv`、`fig_proxy.png` | **约 5 分钟**，要真算 |
+
+跑完统一归位：
 
 ```bash
-mkdir -p 换料闭环/图 && mv fig1_keff.png fig2_ppf.png fig3_ppf_hist.png summary.txt 换料闭环/图/
+mkdir -p 换料闭环/图 && mv fig*.png summary.txt table.md 换料闭环/图/
 ```
 
-（或者直接跑 `整理归档.py`，它按清单复制进仓库，源文件不动。）
+`plot_loops.py` 除了 `ai_loop*.csv`，还会自动找 `optimization_history_closedloop.csv`（第 8 阶段旧闭环）一起画——这样"5 步超线 → 0 步"在同一张图上能看见。找不到就静默跳过。
 
-图里只画 `ai_loop*.csv`，按文件名认方案（映射表在 `plot_loops.py` 第 20~31 行 `LABEL`）。**新增版本要在 `LABEL` 里加一行，否则图例会显示原始文件名。**
+图里按文件名认方案（映射表在 `plot_loops.py` 第 20~31 行 `LABEL`）。**新增版本要在 `LABEL` 里加一行，否则图例会显示原始文件名。**
 
 ### `探针/` —— 单点真算的小工具（每次 6 秒）
 
