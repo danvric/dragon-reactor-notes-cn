@@ -31,3 +31,5 @@ states_v15.npz
 states_v16/
 
 # 有意保留：states_v16.npz / states_v13.npz / states_m0.npz
+
+states_v17_s*/
