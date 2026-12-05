@@ -12,7 +12,7 @@ Stage 4D 已验证完整 FMAP 的二进制导出与独立进程导入；Stage 4E
 
 ## 2. 与 Stage 4E 一致的物理对照
 
-- 动作源：研究分支 `DONJON/换料闭环/ai_loop16_v16.csv` 前十行；脚本校验 Git blob SHA-1 `efbd5d29d787a302ced70a7b68ebe04556b6472b`，并逐项校验通道及方向。
+- 动作源：DONJON 根目录 `ai_loop16_v16.csv` 前十行（兼容 `换料闭环/` 子目录）；脚本校验 Git blob SHA-1 `efbd5d29d787a302ced70a7b68ebe04556b6472b`，并逐项校验通道及方向；用户的 DONJON 根目录布局已纳入默认查找位置。
 - 每步：`0.8 DAY → REFUEL → 1.2 DAY`，2 天/步，共 20 天。
 - Native：在同一 DONJON 进程中逐步执行 TINST/MID；第一步建立 FLUX，后续步骤复用并更新连续路径中的 FLUX。
 - Restart：每一步在独立 DONJON 进程中导入前一步完整 FMAP，执行当前 TINST/MID 并导出下一完整 FMAP。
