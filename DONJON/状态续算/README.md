@@ -67,3 +67,12 @@ Stage 3 初次审计进一步暴露了同一问题：Native deck 是 TINST1 → 
 - 旧两步/五步测试保留为历史记录，但不再作为状态等价证据。
 
 DONJON User Guide IGE–344 说明 TINST 会更新 FMAP，FMAP 中除 BURN-INST 与 BUND-PW 外，还包含 FLMIX、FLMIX-INI、BUND-PW-INI、FLUX-AV、REF-SHIFT、REF-VECTOR、REF-SCHEME、REF-CHAN、REF-RATE 等记录。若匹配时序后仍有差异，再按这些字段逐项审计；目前不预设其中任何一项就是根因。参考：[A User Guide for DONJON Version 5](https://manualzilla.com/doc/6857753/a-user-guide-for-donjon-version5-a.-h%C3%A9bert--d.-sekki--and)，Sec. 3.1、3.13、8.1.2。
+
+## 2026-12-05 Stage 4E：五步递归完整 FMAP 审计
+
+Stage 4D 的完整 FMAP 导出/独立进程导入已扩展为五步递归实测。真实 DONJON 5.0.12 运行 v16 前五步（每步 0.8 DAY → REFUEL → 1.2 DAY，共 10 天）：step 1、2 成功生成完整 FMAP 检查点；step 3、4、5 分别在 TINST 后、当前 MID 前与同进程 Native 路径对照。三步的 4560 项 BURN-INST 和 4560 项 BUND-PW 均逐项一致，非零差异均为 0，最大绝对差均为 0。py_compile、自检和真实 DONJON 实跑全部 PASS。
+
+**当前状态续算判断更新：**不再把 BURN+POWER 数组重建作为主检查点方案；主路线改为完整 FMAP 的 `SEQ_BINARY` 导出/导入。BURN-INST 与 BUND-PW 数组仍作为续算正确性的可观测验收量。此结果只覆盖给定 v16 前五步、10 天和这两个数组，不代表所有 FMAP 记录逐字段已比较，也不等于 180 步/360 天闭环已通过。
+
+详细方法、检查点大小、误差表和复现命令见：[Stage 4E 五步递归完整 FMAP 审计](../研究实验/阶段4E-五步递归完整FMAP审计.md)。下一步先扩展到 10 步/20 天压力测试；保持 180 步闭环冻结。
+
