@@ -15,9 +15,11 @@
 - CLE-2000 单次运行最多执行 **9999 条指令**，超过会被静默截断（计数器 `|>9999`）。
   因此每个值只能占 2 条指令（GREP + 带索引的 ECHO），燃耗和功率必须分两次运行导出。
 
-## 已验证结论
-- 两步等价：同一 deck 连跑两步 vs 写回状态后续算第二步，**Keff 与 PPF 完全一致（Δ=0）**。
-- 五步等价：Keff/PPF 一致，4560 个燃耗最大偏差 **0.01 MWd/t**，每步 6.6~7.2 秒。
+## 旧实验观察（不能作为状态等价证明）
+- `verify_restart.py` 曾观察到两步路径的 Keff/PPF 标量相同或接近；`loop5.py` 曾观察到五步路径的标量接近、燃耗最大偏差约 0.01 MWd/t。
+- 这些对照的物理时序并不一致：连续路径把多次 TINST 连在一起，最后才执行一次 MID；逐步续算路径则每一步后都执行 MID（含 FLUD/FLPOW）。因此第二步开始时的 BUND-PW / FMAP 条件不同。
+- `loop5.py` 的逐步续算还只写回 BURN，没有写回 BUNDLE-POW；其步长为 0.2+2.7 DAY，也不是 v16 的 0.8+1.2 DAY。
+- 所以这些旧输出只说明两种不同计算时序下的标量和燃耗差异较小，**不能证明检查点续算与原生逐步连续计算等价**。历史结果保留，但“已验证两步/五步等价”的表述撤回。
 
 ## 已验证缺陷（导致旧长周期结果不可用）
 `dd_restart_evaluator.py` 的历史拼装把 `TIME 1.2 DAY` 放在循环外，
@@ -50,3 +52,18 @@
 ## 结果文件
 `结果/` 下：`step1_burnup.txt`、`step1_bundpw.txt`（导出的状态）、`honest_greedy_baseline.csv`（30 步诚实基线）、
 `honest_traj.jsonl`（含每步 380 通道平均燃耗）、`samples.csv` / `states.npz` / `traj4.csv`（训练集采集）。
+
+
+## 2026-12-05 方法学修订：先匹配物理时序，再判断状态传递
+
+Stage 3 初次审计进一步暴露了同一问题：Native deck 是 TINST1 → TINST2 → MID；checkpoint 路径是 TINST1 → MID → 写回 BURN+POWER → TINST2 → MID。两条路径第二步开始前的功率更新不同，因此 Stage 3 A 组测得的 BURN-INST 差异也不能直接归因于状态传递。
+
+已新增独立脚本 [stage4_state_timing_audit.py](../研究实验/stage4_state_timing_audit.py)，在同一 DONJON 进程的 Native 路径中执行 TINST1 → FLUD/FLPOW1 → TINST2 → FLUD/FLPOW2，再与 BURN+POWER checkpoint 路径比较。脚本使用 v16 的前两步动作和 0.8+1.2 DAY 时序，离线自检通过，尚待真实 DONJON 运行。
+
+在正确时序对照完成前：
+- 不宣称 BURN+POWER 检查点通过；
+- 不宣称 BURN+POWER 检查点失败；
+- 不运行 180 步 checkpoint 闭环；
+- 旧两步/五步测试保留为历史记录，但不再作为状态等价证据。
+
+DONJON User Guide IGE–344 说明 TINST 会更新 FMAP，FMAP 中除 BURN-INST 与 BUND-PW 外，还包含 FLMIX、FLMIX-INI、BUND-PW-INI、FLUX-AV、REF-SHIFT、REF-VECTOR、REF-SCHEME、REF-CHAN、REF-RATE 等记录。若匹配时序后仍有差异，再按这些字段逐项审计；目前不预设其中任何一项就是根因。参考：[A User Guide for DONJON Version 5](https://manualzilla.com/doc/6857753/a-user-guide-for-donjon-version5-a.-h%C3%A9bert--d.-sekki--and)，Sec. 3.1、3.13、8.1.2。
