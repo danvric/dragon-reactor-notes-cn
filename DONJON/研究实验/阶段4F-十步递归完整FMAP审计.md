@@ -4,7 +4,7 @@
 分支：`research/pso-audit-2026-12-05`  
 状态：待用户在 DONJON 5.0.12 环境真实执行  
 脚本：`stage4f_ten_step_fmap_chain_audit.py`  
-脚本 SHA-256：`d4e1fdcc37e60293864394ee6afcc591fd2b10e8485f8d0cf5a22083fd2abc8c`
+脚本 SHA-256：`9c1b2e810dd9cee4c053fd4db9b9ded9f9a0de39e6275cbf542bda323d8cc8e9`
 
 ## 1. 目的
 
