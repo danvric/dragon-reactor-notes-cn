@@ -34,6 +34,7 @@ import stage4_state_timing_audit as s4
 
 s3 = s4.s3
 ROOT = Path(s3.ROOT).resolve()
+SCRIPT_DIR = Path(__file__).resolve().parent
 IN_NAME = "FMSCPTI"
 OUT_NAME = "FMSCPTO"
 IN_PATH = ROOT / IN_NAME
@@ -48,8 +49,10 @@ N_STEPS = 10
 # ten channel/direction assignments used below.
 EXPECTED_V16_CSV_BLOB_SHA1 = "efbd5d29d787a302ced70a7b68ebe04556b6472b"
 V16_CSV_CANDIDATES = (
-    ROOT / "ai_loop16_v16.csv",              # User's DONJON-root layout (preferred)
-    ROOT / "换料闭环" / "ai_loop16_v16.csv",  # Repository-style subdirectory layout
+    SCRIPT_DIR / "ai_loop16_v16.csv",         # Same directory as the audit script (user layout)
+    ROOT / "ai_loop16_v16.csv",              # DONJON root exposed by the Stage 3 runner
+    SCRIPT_DIR / "换料闭环" / "ai_loop16_v16.csv",  # Repository-style subdirectory layout
+    ROOT / "换料闭环" / "ai_loop16_v16.csv",
     ROOT.parent / "换料闭环" / "ai_loop16_v16.csv",  # Legacy sibling layout
 )
 
