@@ -47,16 +47,20 @@ Stage 3 每方法跨 seed 的平均 Keff / PPF，是 3 个 seed、每 seed 16 �
 
 本批次不能据此宣布算法赢家。下一次汇总应额外按 PPF 可行集合计算临界性误差，并以相同的候选域、相同 seed 和相同 DONJON 预算比较。
 
-### 2.3 已观察到的状态续算差异
+### 2.3 Stage 3 状态审计的设计修正
 
-两步状态审计显示：
+Stage 3 初次 A 组测得 BURN-INST 1698/4560 项不一致（最大误差 0.001），但事后复查发现对照时序不一致：
 
-- Native 两步与 BURN+POWER 检查点：ΔKeff = −1e−7，ΔPPF = 0.0001；
-- BURN-INST：1698/4560 项存在非零差异，1677 项超过 5e−5，最大绝对误差 0.001，RMSE 0.00056337838；
-- BUND-PW：4560 项完全一致；
-- BURN-only 检查点也出现相同 BURN 数组差异。
+- 原生 deck：TINST1 → TINST2 → MID，只在两步 TINST 结束后才做 FLUD/FLPOW；
+- checkpoint deck：TINST1 → MID（含 FLUD/FLPOW）→ 写回 BURN+POWER → TINST2 → MID。
 
-结论：标量 Keff/PPF 接近、POWER 数组一致，都不能证明完整物理状态等价。**当前仍禁止把 180 步 checkpoint 闭环视为已验证。** 需要继续定位 BURN-INST 写回/读回、状态时序或 DONJON 内部状态定义差异。
+因此第二步 TINST 开始时，两条路径的 FMAP/BUND-PW 状态并不相同。该差异可能来自中间功率重算，而不是检查点遗漏状态。**初次 A 组结果不能作为状态续算通过或失败的证据。**
+
+已新增 [stage4_state_timing_audit.py](./stage4_state_timing_audit.py)，把 Native 路径改为 TINST1 → FLUD/FLPOW1 → TINST2 → FLUD/FLPOW2，再与相同物理时序的 BURN+POWER checkpoint 路径比较。离线语法与 deck 时序自检通过，尚未执行真实 DONJON。
+
+若匹配时序后仍有数组差异，再审计 FMAP 内部字段。DONJON User Guide IGE–344 Table 82 列出的 FMAP 记录除 BURN-INST、BUND-PW 外，还包括 FLMIX、FLMIX-INI、BUND-PW-INI、FLUX-AV、REF-SHIFT、REF-VECTOR、REF-SCHEME、REF-CHAN、REF-RATE 等。它们是后续候选检查字段，不是已确认根因。参考：[A User Guide for DONJON Version 5](https://manualzilla.com/doc/6857753/a-user-guide-for-donjon-version5-a.-h%C3%A9bert--d.-sekki--and)，Sec. 3.1 / 3.13 / 8.1.2。
+
+当前继续冻结 180 步 checkpoint 闭环，但理由是**正确的两步等价测试尚未完成**，而不是已经证明 BURN+POWER 检查点不等价。
 
 ## 3. v16/v17 旧闭环结果的重新定位
 
@@ -69,7 +73,7 @@ v16/v17 的原始代码、CSV、快照和旧报告不覆盖、不删除。后续
 ## 4. 下一步工作顺序
 
 1. **先完成 Stage 3 结果表重算**：保留原始真算值，按每方法、每 seed 筛出 PPF 可行且 Keff≤1 的候选，计算可行集的平均临界性误差；不要重跑已缓存的 DONJON 动作。
-2. **继续状态差异定位**：围绕 BURN-INST 的 0.001 最大差异做字段/时序定位。当前不能进入 180 步 checkpoint 闭环。
+2. **先执行匹配时序的两步审计**：运行 `stage4_state_timing_audit.py`，不要重跑 Stage 3 的 B 组算法对照。只有这项正确对照仍出现差异，才继续检查 FMAP 内部状态字段。
 3. **审计 LZC 控制建模**：确认 DONJON 当前 deck 的 LZC 是否只是固定液位输入、能否通过模型输出或控制步骤调整液位；明确控制变量、约束和反馈时序后，才定义受控临界性目标。
 4. **新建临界性目标版本**：不覆盖 v16/v17。先在单步同初态候选集上离线重排，再用 DONJON 真算验证；之后才进行短时动态测试。
 5. **恢复长周期研究的前提**：状态传递误差有明确解释并达到预先设定的验收标准，且控制系统建模口径确定后，才进入长周期闭环实验。
@@ -94,3 +98,15 @@ v16/v17 的原始代码、CSV、快照和旧报告不覆盖、不删除。后续
 模块还提供 `summarize()`，可计算可行集的平均 (1-K_{eff})，并把 PPF 不可行候选排除在该平均值之外。未引入 Keff 数值容差；应先量化求解器数值不确定度，再决定是否需要容差带。
 
 测试文件：[test_criticality_objective.py](./test_criticality_objective.py)。本地验证：8 项单元测试全部通过，两个文件均通过 `py_compile`。这些是纯 Python 逻辑测试，不是 DONJON 物理验证。
+
+
+### 6.1 匹配时序审计运行方式
+
+将 [stage4_state_timing_audit.py](./stage4_state_timing_audit.py) 与修正版 [stage3_batch_experiment.py](./stage3_batch_experiment.py) 放在 DONJON 根目录，执行：
+
+```bash
+cd /mnt/e/Programming/Ubuntu22/Version5.0/Donjon
+python3 -u stage4_state_timing_audit.py
+```
+
+该脚本校验 Stage 3 runner 的 SHA-256 和初始状态 SHA-256；理论最多 12 次 DONJON 调用；不写 CSV/log/状态文件；结束或异常时恢复 SetBurnup.c2m、两个 deck 和原始 result。先运行这项审计，不重跑已完成的 158 次算法比较。
