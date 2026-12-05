@@ -48,8 +48,9 @@ N_STEPS = 10
 # ten channel/direction assignments used below.
 EXPECTED_V16_CSV_BLOB_SHA1 = "efbd5d29d787a302ced70a7b68ebe04556b6472b"
 V16_CSV_CANDIDATES = (
-    ROOT / "换料闭环" / "ai_loop16_v16.csv",
-    ROOT.parent / "换料闭环" / "ai_loop16_v16.csv",
+    ROOT / "ai_loop16_v16.csv",              # User's DONJON-root layout (preferred)
+    ROOT / "换料闭环" / "ai_loop16_v16.csv",  # Repository-style subdirectory layout
+    ROOT.parent / "换料闭环" / "ai_loop16_v16.csv",  # Legacy sibling layout
 )
 
 # First ten exact action rows from the pinned v16 CSV; CSV validation below is
@@ -268,7 +269,8 @@ def verify_v16_action_source() -> Path:
     existing = [p for p in V16_CSV_CANDIDATES if p.is_file()]
     if not existing:
         raise FileNotFoundError(
-            "找不到换料闭环/ai_loop16_v16.csv；请保留 GitHub 研究分支中的原文件。查找位置：%s" %
+            "找不到 ai_loop16_v16.csv。请将该 CSV 放在 DONJON 根目录（与本脚本同目录）；"
+            "也兼容换料闭环/子目录。实际查找位置：%s" %
             " ; ".join(str(p) for p in V16_CSV_CANDIDATES)
         )
     matches = []
