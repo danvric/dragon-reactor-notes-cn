@@ -110,3 +110,28 @@ python3 -u stage4_state_timing_audit.py
 ```
 
 该脚本校验 Stage 3 runner 的 SHA-256 和初始状态 SHA-256。先做第二步 TINST 后、第二次 FLUD/FLPOW 前的 BURN/POWER 数组对照，需 12 次 DONJON 调用；只有数组均在 5e−5 内一致，才追加 8 次最终 FLUD/FLPOW 对照，最多 20 次。不写 CSV/log/状态文件；结束或异常时恢复 SetBurnup.c2m、两个 deck 和原始 result。先运行这项审计，不重跑已完成的 158 次算法比较。
+
+## 7. Stage 4D/4E：完整 FMAP 检查点验证
+
+### 7.1 Stage 4D：独立进程恢复
+
+真实 DONJON 5.0.12 已验证完整 FMAP 可用 `SEQ_BINARY` 写出，并在独立进程导入后继续执行 TINST。导入语法为在 FMAP 对象已存在时执行 `FMAP := FMAP FMSCPT1 ;`。相同 TINST 时点的 BURN-INST、BUND-PW 各 4560 项全部一致，最大差值为 0。此结果确认了完整 FMAP 序列化/恢复机制可用。
+
+### 7.2 Stage 4E：五步递归实测
+
+随后运行 [Stage 4E 五步递归完整 FMAP 审计](./阶段4E-五步递归完整FMAP审计.md)。v16 前五步按每步 0.8 DAY → REFUEL → 1.2 DAY 推进，共 10 天。step 1、2 生成完整 FMAP 检查点；step 3、4、5 逐步从上一检查点在独立进程恢复，并在 TINST 后、当前 MID 前与同进程 Native 路径对照。
+
+| 步骤 | BURN-INST 非零差异 | BURN maxΔ | BUND-PW 非零差异 | POWER maxΔ |
+|---|---:|---:|---:|---:|
+| 3 | 0/4560 | 0 | 0/4560 | 0 |
+| 4 | 0/4560 | 0 | 0/4560 | 0 |
+| 5 | 0/4560 | 0 | 0/4560 | 0 |
+
+总计 2 次初始检查点生成 + 24 次数组分块对照调用。脚本 py_compile、自检和真实 DONJON 实跑均通过；结束后原始输入文件恢复，临时检查点清理。
+
+**阶段结论：**完整 FMAP 检查点在给定 v16 五步/10 天序列中，能够递归恢复 TINST 所需的 BURN-INST 与 BUND-PW 两个关键数组；step 3–5 均逐项完全一致。这里没有声称所有 FMAP 记录已逐字段对比，也没有声称 Keff/PPF 或 180 步/360 天闭环已验证。
+
+### 7.3 下一项验证
+
+下一步建议将同一递归方法扩展到 v16 前 10 步（20 天），继续比较 Native 与 Restart 的 BURN-INST、BUND-PW。若通过，再扩大窗口。180 步闭环在长窗口状态审计和动态 LZC 控制建模完成前继续冻结。
+
