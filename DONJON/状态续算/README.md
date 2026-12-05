@@ -1,8 +1,10 @@
 # 状态续算（state transfer）—— 解决“历史重算导致每步越来越慢”
 
-## 一句话
-把 DONJON 跑完一步后的 4560 个棒束燃耗写回 `SetBurnup.c2m`，下一步直接从该状态起算，
-**每步恒定 6~7 秒，不随步数增长**；原方案 `evaluate_restart` 每步要重放全部历史，是 O(N)。
+## 当前主路线与历史局部写回路线
+
+**当前主路线：完整 FMAP 的 `SEQ_BINARY` 导出/导入检查点。** 它保留 DONJON FMAP 对象及其记录，而不是只重建 4560 项 BURN 或 BURN+POWER 数组。Stage 4D 已验证独立进程恢复；Stage 4E 已在五步/10 天递归链中验证 step 3–5 的 BURN-INST 与 BUND-PW 均逐项一致，最大差值为 0；Stage 4F 正准备扩展到十步/20 天。
+
+历史 `RESINI` 数组写回和 `evaluate_restart` 仍作为早期性能探索与负向方法学记录保留。数组重建只覆盖 FMAP 的部分状态，**不再作为完整状态续算的最终 checkpoint 方案**。
 
 ## 关键接口（IGE-344 手册）
 - `RESINI:` 的 `INST-BVAL BUND <4560 个值>`：直接注入每个棒束的瞬时燃耗。
@@ -56,23 +58,18 @@
 
 ## 2026-12-05 方法学修订：先匹配物理时序，再判断状态传递
 
-Stage 3 初次审计进一步暴露了同一问题：Native deck 是 TINST1 → TINST2 → MID；checkpoint 路径是 TINST1 → MID → 写回 BURN+POWER → TINST2 → MID。两条路径第二步开始前的功率更新不同，因此 Stage 3 A 组测得的 BURN-INST 差异也不能直接归因于状态传递。
+Stage 3 初次状态审计因 Native 路径和 checkpoint 路径在两步 TINST 之间的 FLUD/FLPOW 时序不一致，第二步开始时的 BUND-PW/FM​​AP 条件不同。该组 BURN-INST 差异不能归因于状态传递；原有“通过/失败”判断均撤回。
 
-已新增独立脚本 [stage4_state_timing_audit.py](../研究实验/stage4_state_timing_audit.py)，在同一 DONJON 进程的 Native 路径中执行 TINST1 → FLUD/FLPOW1 → TINST2 → FLUD/FLPOW2，再与 BURN+POWER checkpoint 路径比较。脚本使用 v16 的前两步动作和 0.8+1.2 DAY 时序，离线自检通过，尚待真实 DONJON 运行。
+### Stage 4D：完整 FMAP 独立进程恢复
 
-在正确时序对照完成前：
-- 不宣称 BURN+POWER 检查点通过；
-- 不宣称 BURN+POWER 检查点失败；
-- 不运行 180 步 checkpoint 闭环；
-- 旧两步/五步测试保留为历史记录，但不再作为状态等价证据。
+在 DONJON 5.0.12 用户环境中，完整 FMAP 已通过 `SEQ_BINARY` 导出，并在独立进程导入后继续执行 TINST。导入采用已实测语法 `FMAP := FMAP FMSCPT1 ;`；检查点声明带 `FILE` 属性，避免 CLE-2000 清理。对照点的 BURN-INST 与 BUND-PW 各 4560 项均逐项一致，最大差值为 0。
 
-DONJON User Guide IGE–344 说明 TINST 会更新 FMAP，FMAP 中除 BURN-INST 与 BUND-PW 外，还包含 FLMIX、FLMIX-INI、BUND-PW-INI、FLUX-AV、REF-SHIFT、REF-VECTOR、REF-SCHEME、REF-CHAN、REF-RATE 等记录。若匹配时序后仍有差异，再按这些字段逐项审计；目前不预设其中任何一项就是根因。参考：[A User Guide for DONJON Version 5](https://manualzilla.com/doc/6857753/a-user-guide-for-donjon-version5-a.-h%C3%A9bert--d.-sekki--and)，Sec. 3.1、3.13、8.1.2。
+### Stage 4E：五步递归完整 FMAP
 
-## 2026-12-05 Stage 4E：五步递归完整 FMAP 审计
+v16 前五步、每步 `0.8 DAY → REFUEL → 1.2 DAY`，共 10 天。step 1、2 建立检查点；step 3–5 每步从前一完整 FMAP 检查点独立恢复，并在 TINST 后、当前 MID 前与同进程 Native 路径比较。三步的 BURN-INST 和 BUND-PW 各 4560 项均完全一致，最大差值均为 0。此结论只覆盖两组关键数组，不是 FMAP 所有记录逐字段差分。
 
-Stage 4D 的完整 FMAP 导出/独立进程导入已扩展为五步递归实测。真实 DONJON 5.0.12 运行 v16 前五步（每步 0.8 DAY → REFUEL → 1.2 DAY，共 10 天）：step 1、2 成功生成完整 FMAP 检查点；step 3、4、5 分别在 TINST 后、当前 MID 前与同进程 Native 路径对照。三步的 4560 项 BURN-INST 和 4560 项 BUND-PW 均逐项一致，非零差异均为 0，最大绝对差均为 0。py_compile、自检和真实 DONJON 实跑全部 PASS。
+### Stage 4F：十步/20 天压力测试（待实跑）
 
-**当前状态续算判断更新：**不再把 BURN+POWER 数组重建作为主检查点方案；主路线改为完整 FMAP 的 `SEQ_BINARY` 导出/导入。BURN-INST 与 BUND-PW 数组仍作为续算正确性的可观测验收量。此结果只覆盖给定 v16 前五步、10 天和这两个数组，不代表所有 FMAP 记录逐字段已比较，也不等于 180 步/360 天闭环已通过。
+脚本 `stage4f_ten_step_fmap_chain_audit.py` 已准备，固定 v16 CSV 前十步，校验 CSV Git blob SHA 与动作顺序；最多 66 次 DONJON 调用，逐步比较 step 3–10 的两组 4560 项数组，阈值为 `5e-5`。任一步失败即停止传播检查点。运行说明和阶段报告见 [Stage 4F 审计记录](../研究实验/阶段4F-十步递归完整FMAP审计.md)。
 
-详细方法、检查点大小、误差表和复现命令见：[Stage 4E 五步递归完整 FMAP 审计](../研究实验/阶段4E-五步递归完整FMAP审计.md)。下一步先扩展到 10 步/20 天压力测试；保持 180 步闭环冻结。
-
+**结论边界：** Stage 4D/E 证明完整 FMAP 检查点机制在独立进程及 v16 五步/10 天递归窗口内恢复了 BURN/POWER 关键数组；Stage 4F 若通过，可将工程验证窗口延长至 10 步/20 天。它们不代表所有 FMAP 字段均已独立导出比较，也不等于 180 步/360 天新目标闭环、动态 LZC 控制或机组安全边界验证。180 步闭环不得仅凭 20 天审计自动解冻。
