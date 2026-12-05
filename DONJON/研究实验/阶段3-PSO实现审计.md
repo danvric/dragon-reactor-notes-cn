@@ -1,6 +1,6 @@
 # 阶段 3：PSO 实现审计与公平基线设计
 
-> **状态：旧实现审计完成；新离散 PSO 已实现并完成同预算 DONJON 单步实跑。** 状态续算差分审计仍未通过，不能进入长周期 checkpoint 闭环。
+> **状态：旧实现审计完成；新离散 PSO 已实现并完成同预算 DONJON 单步实跑。** 初次 A 组状态续算对照发现物理计算时序不匹配，不能据此判定状态传递通过或失败；正确时序审计待执行。
 
 ## 1. 审计目标
 
@@ -241,14 +241,48 @@ CPOFUEL := CELNAT ;
 
 修复 `CPOFUEL := CELNAT ;` 缺行后的运行器已完成 A、B、C 三组真实 DONJON 实验。Stage 2 的 142 条缓存结果全部命中，不重跑旧基线；新增 158 条唯一 DONJON 调用。策略分配 240 组，缓存命中 66 组，方法间复用 16 组。合并 Stage 2 后共有 300 条唯一物理评价。
 
-#### A 组：状态续算差分
+#### A 组：初次状态续算差分（事后判定：物理时序不匹配，不能作为等价性结论）
+
+初次运行记录保留如下：
 
 | 比较 | Keff 差 | PPF 差 | BURN-INST 差异 | BUND-PW 差异 |
 |---|---:|---:|---:|---:|
-| Native 两步 vs BURN+POWER checkpoint | −1e−7 | 0.0001 | 1698/4560 非零；1677 项 >5e−5；max 0.001；RMSE 0.00056337838 | 0/4560；max 0 |
-| Native 两步 vs BURN-only checkpoint | −1e−7 | 0.0001 | 同上 | 0/4560；max 0 |
+| 原生两次 TINST 连续执行 vs BURN+POWER checkpoint | −1e−7 | 0.0001 | 1698/4560 非零；1677 项 >5e−5；max 0.001；RMSE 0.00056337838 | 0/4560；max 0 |
+| 同上 vs BURN-only checkpoint | −1e−7 | 0.0001 | 同上 | 0/4560；max 0 |
 
-RESINI 写回舍入检查：BURN max|Δ|=4e−6；POWER max|Δ|=0。完整检查点与 BURN-only 检查点都没有复现 Native 的 BURN-INST 全数组。虽然 POWER 全数组相同且标量输出非常接近，**状态等价仍未通过**。不得把 180 步 checkpoint 闭环当作已验证。后续必须继续定位 BURN-INST 差异的来源，不能用 Keff/PPF 标量近似掩盖。
+但复查运行器构造后发现，两条路径在第二次 TINST 前的物理计算时序不同：
+
+- “原生两步”由 `build_deck([STEP1, STEP2])` 构造：TINST1 → TINST2 → MID。两次 TINST 之间没有 FLUD/FLPOW 更新。
+- “检查点路径”先运行 TINST1 → MID（含 FLUD/FLPOW），导出 BURN/POWER；再从 RESINI 写回状态运行 TINST2 → MID。
+
+因此，第二步 TINST 使用的 FMAP/BUND-PW 条件并不相同。此前观察到的 BURN 差异可能由中间功率重算时序造成，不能直接归因于检查点遗漏状态。**这组数据不构成状态续算通过证据，也不构成状态续算失败证据。**
+
+#### 7.9 A 组实验设计修正与下一次审计
+
+新增独立运行器：[stage4_state_timing_audit.py](./stage4_state_timing_audit.py)。其 Native 路径改为：
+
+`TINST1 → FLUD/FLPOW1 → TINST2 → FLUD/FLPOW2`
+
+Checkpoint 路径改为：
+
+`TINST1 → FLUD/FLPOW1 → RESINI(BURN+POWER) → TINST2 → FLUD/FLPOW2`
+
+两条路径在第二步开始前都完成第一步的通量/功率更新。Native 路径在同一 DONJON 进程中保留 FMAP 与 FLUX；根据 DONJON User Guide 的迭代示例，第二次通量求解使用 `FLUD: FLUX SYSTEM TRACK` 更新已有 FLUX，并在中间步骤删除临时 MACRO、SYSTEM、POWER 等对象，保留 FMAP/FLUX。
+
+该运行器依赖同目录的修正版 `stage3_batch_experiment.py`，并校验其 SHA-256 为 `f97cc10e0339172e362e7305620d65f666321af605c0229df3d2c4d84d5c1d56`。离线语法检查和 deck 时序自检通过；尚未在真实 DONJON 环境执行。
+
+**执行命令：**
+
+```bash
+cd /mnt/e/Programming/Ubuntu22/Version5.0/Donjon
+python3 -u stage4_state_timing_audit.py
+```
+
+预期最多 12 次 DONJON 调用（第一步检查点源 4 次、Native 两步 4 次、Restart 第二步 4 次）；不创建 CSV/log/状态文件，退出或异常时恢复保护文件。
+
+若匹配时序后 BURN/POWER 全数组差异仍超过 5e−5，再进入 FMAP 内部字段审计。DONJON User Guide IGE–344 的 Table 82 显示 FMAP 除 BURN-INST、BUND-PW 外，还包含 FLMIX、FLMIX-INI、BUND-PW-INI、FLUX-AV、REF-SHIFT、REF-VECTOR、REF-SCHEME、REF-CHAN、REF-RATE 等记录；这些是后续可检查的候选字段，不代表已经确认它们是本次差异根因。参考：[A User Guide for DONJON Version 5](https://manualzilla.com/doc/6857753/a-user-guide-for-donjon-version5-a.-h%C3%A9bert--d.-sekki--and)，Sec. 3.1 / 3.13 / 8.1.2。
+
+**当前决定：** 暂不扩大状态续算步数，也不运行 180 步 checkpoint 闭环；先执行匹配时序的两步审计。
 
 #### B 组：同候选域、等预算搜索算法对照
 
