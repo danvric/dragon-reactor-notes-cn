@@ -173,7 +173,7 @@ Stage 2 的 3 种旧方法结果直接读取本分支的 142 条 DONJON 真算�
 ### 7.5 本地运行与自检
 
 运行器文件：`stage3_batch_experiment.py`  
-SHA-256：`0607ba614f2954efc6e041f4fdcd0d23e19fe379ebf5fa65779bee554e8caac4`  
+SHA-256：`6c8259cd2f3645fd058634926a29a0ff4f854300d855fae54274cbdfdbdcc9a4`  
 Python 语法检查和离线自检均已通过；这些检查不替代真实 DONJON 运行。
 
 把运行器与本目录下的 `stage2_donjon_cache.json` 放在一起，然后在 DONJON 根目录运行：
