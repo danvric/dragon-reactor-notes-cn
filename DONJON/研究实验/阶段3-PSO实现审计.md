@@ -114,3 +114,88 @@ pos[i] = int(pos[i] + v[i])
 4. 新 PSO 的唯一有效对照应是：同初态、同候选域、同方向规则、同 2 天物理步长、同每 seed 16 次真实 DONJON 预算，与阶段 2 的 pool-random / Ridge-PPF / Ridge-Keff 比较。
 
 本报告是源代码审计与实验设计，不表示新 PSO 已经实现或通过真实 DONJON 验证。
+
+
+## 7. 阶段 3 集成实跑批次（运行器已交付，等待真实 DONJON 输出）
+
+本次运行器把“状态续算诊断”和“单步算法比较”放在同一批次，但独立报告、独立判断。所有 DONJON 动作从固定初始状态独立起算，避免把尚未通过的 checkpoint 续算结果带入算法比较。
+
+### 7.1 A 组：两步状态传递差分
+
+固定使用主线 v16 的前两步动作：
+
+| 步骤 | 通道 | 方向 |
+|---|---|---|
+| 1 | U10、U13、N14、L10 | -8、+8、+8、+8 |
+| 2 | J07、K16、H09、N09 | -8、-8、+8、-8 |
+
+流程：
+1. 从固定初态执行第 1 步并分别导出完整 4560 项 BURN-INST、BUND-PW。
+2. 生成完整 BURN+POWER 检查点和旧式 BURN-only 检查点。
+3. 三条路径分别推进第 2 步：native 连续两步、完整 BURN+POWER 写回、仅 BURN 写回。
+4. 比较最终 Keff、PPF，以及两组 4560 项完整数组的非零差异数、超过 5e-5 的数量、最大误差、平均绝对误差和 RMSE。
+
+每个字段使用 2280+2280 分块导出，避免单个 CLE-2000 deck 超过指令数限制。四种状态导出场景各运行 4 次（BURN、POWER 各 2 个分块），此组最多 16 次 DONJON。脚本与仓库既有 loop5 的“每个换料步单独一个 TINST 调用”结构保持一致。
+
+### 7.2 B 组：同候选域、等真实计算预算的算法对照
+
+固定条件：初始状态 SHA-256 `5def67be80e094c4504e75cb7429dfbd317b954bbc6e9c1565d3d41ab3d7df52`；v16 Git blob SHA-1 `c3f6f30c271e4186006a34ebfbc860e60bd7674c`；top-30 / 热度和 ≥0.72 候选域；3 个候选抽样 seed（11、22、33）；每方法每 seed 16 个唯一动作；0.8 DAY → REFUEL 四通道 → 1.2 DAY。
+
+Stage 2 的 3 种旧方法结果直接读取本分支的 142 条 DONJON 真算缓存，不重复消耗 DONJON 预算。本批新增 5 种方法：
+
+| 新方法 | 每 seed 真算预算 | 方法区别 |
+|---|---:|---|
+| discrete-PSO-random | 16 | 4 粒子 × 4 代；随机初始粒子；二进制 30 通道子集表示；每次更新投影到同一合法四通道候选域 |
+| discrete-PSO-Ridge | 16 | 同一离散 PSO 更新，但用 top-4 / Ridge-Keff / Ridge-PPF 结果初始化粒子，单独衡量 Ridge 初始化的价值 |
+| ridge-local | 16 | 4 条单换一通道局部搜索链；候选邻居由 Ridge-Keff 排序，但是否接受移动由 DONJON 真算目标决定 |
+| ridge-pareto | 16 | 从 Ridge 预测的 Keff 高、PPF 低 Pareto 前沿选点；每个点仍由 DONJON 真算核验 |
+| ridge-Keff-diverse | 16 | 优先高预测 Keff，同时限制候选之间通道重叠，降低只集中在同一局部组合的风险 |
+
+五种新方法合计最多 240 组策略分配；重复动作和 Stage 2 缓存命中会复用结果，因此新增 DONJON 真算次数不超过 240。每个 seed 的候选域相同；三个 seed 仍只是抽样变化，不是三个独立物理初态。
+
+可行性判定继续使用 DONJON 显示精度口径：PPF ≤1.3999 记为确认可行，1.4000 记为边界；选择顺序采用“可行优先，其次最大 Keff；不可行时优先较低 PPF”。模型预测不直接判定约束。
+
+### 7.3 C 组：REFUEL 指令顺序探针
+
+选取 Stage 2 缓存中的一个动作，保持通道及方向不变，仅反转四条 REFUEL 指令顺序，再运行一次真实 DONJON。该项只检查一个组合，不能据此推断所有动作对顺序均不敏感。
+
+### 7.4 本批预算上限和文件保护
+
+- 状态传递组：最多 16 次 DONJON。
+- 新算法组：最多 240 次唯一动作分配，实际新增真算会因缓存命中与跨方法重复而减少。
+- 顺序探针：1 次 DONJON。
+- 全批次理论上限：257 次 DONJON；不是要求一定跑满 257 次。
+- Stage 2 的 142 条真实结果不会重跑。
+- 运行前锁定初态与 v16 源码指纹；如果指纹、候选分配或 Stage 2 缓存任一不匹配，将在第一次 DONJON 调用前中止。
+- 不创建 CSV、日志或状态文件。运行时临时覆盖的 `SetBurnup.c2m`、两个 `Candu6.x2m` 和原始 `Linux_x86_64/Candu6.result`，都会在正常结束、异常或 Ctrl-C 时从运行前快照恢复。
+- 不运行 180 步闭环，不修改旧 v16/v17、旧 BP+PSO 或 main。
+
+### 7.5 本地运行与自检
+
+运行器文件：`stage3_batch_experiment.py`  
+SHA-256：`0607ba614f2954efc6e041f4fdcd0d23e19fe379ebf5fa65779bee554e8caac4`  
+Python 语法检查和离线自检均已通过；这些检查不替代真实 DONJON 运行。
+
+把运行器与本目录下的 `stage2_donjon_cache.json` 放在一起，然后在 DONJON 根目录运行：
+
+```bash
+python3 -u /path/to/研究实验/stage3_batch_experiment.py
+```
+
+若直接把两个文件复制到 DONJON 根目录：
+
+```bash
+cd /mnt/e/Programming/Ubuntu22/Version5.0/Donjon
+python3 -u stage3_batch_experiment.py
+```
+
+脚本默认一次性执行 A、B、C 三组。只有确实要单独拆开时才使用 `--skip-state-audit`、`--skip-search` 或 `--skip-permutation`。首次运行建议不要跳过任何组。
+
+### 7.6 本批次要回答的决策问题
+
+1. BURN+POWER 完整写回能否将两步最终状态数组误差压到 5e-5 以内？若不能，状态传递仍不是可靠基础设施，继续定位 DONJON 状态字段/计算时序，不启动长周期闭环。
+2. 随机起点离散 PSO 是否比同预算随机抽样更好？若只有 Ridge 初始化的 PSO 有收益，则把它定义为 Ridge-PSO 混合策略，而不是独立 PSO 优势。
+3. 真算反馈局部搜索是否比纯 Ridge shortlist 更稳定？Pareto 与多样性筛选是否改善 Keff/PPF 取舍？
+4. 若各新方法都不优于 Stage 2 基线，则不扩大昂贵的 PSO 搜索预算，回到候选生成和状态特征设计；不能用单次最佳 Keff 宣布算法胜出。
+
+**状态：运行器已完成离线自检，尚未在用户的真实 DONJON 环境运行。** 运行结果必须按 A、B、C 三组分别解释，不把单步候选排名结果写成 360 天闭环证明。
