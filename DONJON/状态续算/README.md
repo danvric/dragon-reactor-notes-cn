@@ -2,7 +2,7 @@
 
 ## 当前主路线与历史局部写回路线
 
-**当前主路线：完整 FMAP 的 `SEQ_BINARY` 导出/导入检查点。** 它保留 DONJON FMAP 对象及其记录，而不是只重建 4560 项 BURN 或 BURN+POWER 数组。Stage 4D 已验证独立进程恢复；Stage 4E 已在五步/10 天递归链中验证 step 3–5 的 BURN-INST 与 BUND-PW 均逐项一致，最大差值为 0；Stage 4F 正准备扩展到十步/20 天。
+**当前主路线：完整 FMAP 的 `SEQ_BINARY` 导出/导入检查点。** 它保留 DONJON FMAP 对象及其记录，而不是只重建 4560 项 BURN 或 BURN+POWER 数组。Stage 4D 已验证独立进程恢复；Stage 4E 五步/10 天递归审计 PASS；Stage 4F 已在十步/20 天递归链中实测 step 3–10 的 BURN-INST 与 BUND-PW 各 4560 项全部逐项一致，最大差值为 0。
 
 历史 `RESINI` 数组写回和 `evaluate_restart` 仍作为早期性能探索与负向方法学记录保留。数组重建只覆盖 FMAP 的部分状态，**不再作为完整状态续算的最终 checkpoint 方案**。
 
