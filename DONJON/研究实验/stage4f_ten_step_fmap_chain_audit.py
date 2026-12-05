@@ -424,22 +424,28 @@ def main() -> None:
             print("总判定：FAIL/未完成；不得启动 180 步检查点闭环。", flush=True)
             status = status or 2
     finally:
+        cleanup_errors = []
         for path in (IN_PATH, OUT_PATH):
             try:
                 path.unlink(missing_ok=True)
             except Exception as exc:
-                print("警告：临时 FMAP 检查点清理失败 %s: %s" % (path, exc), flush=True)
+                cleanup_errors.append("%s: %s" % (path, exc))
         restore_errors = []
         for path, payload in protected.items():
             try:
                 s3.restore(path, payload)
             except Exception as exc:
                 restore_errors.append("%s: %s" % (path, exc))
+        if cleanup_errors:
+            print("严重警告：临时 FMAP 检查点清理失败：" + " | ".join(cleanup_errors), flush=True)
+            status = 3
         if restore_errors:
             print("严重警告：以下保护文件恢复失败：" + " | ".join(restore_errors), flush=True)
-            status = status or 3
-        else:
+            status = 3
+        if not cleanup_errors and not restore_errors:
             print("文件恢复完成：SetBurnup.c2m、两个 Candu6.x2m 和原始 Candu6.result；临时 FMAP 检查点已清理。", flush=True)
+        elif not restore_errors:
+            print("保护文件已恢复；但临时 FMAP 文件未能清理，请先人工检查后再运行。", flush=True)
     if status:
         raise SystemExit(status)
 
