@@ -58,7 +58,7 @@
 
 ## 2026-12-05 方法学修订：先匹配物理时序，再判断状态传递
 
-Stage 3 初次状态审计因 Native 路径和 checkpoint 路径在两步 TINST 之间的 FLUD/FLPOW 时序不一致，第二步开始时的 BUND-PW/FM​​AP 条件不同。该组 BURN-INST 差异不能归因于状态传递；原有“通过/失败”判断均撤回。
+Stage 3 初次状态审计因 Native 路径和 checkpoint 路径在两步 TINST 之间的 FLUD/FLPOW 时序不一致，第二步开始时的 BUND-PW/FMAP 条件不同。该组 BURN-INST 差异不能归因于状态传递；原有“通过/失败”判断均撤回。
 
 ### Stage 4D：完整 FMAP 独立进程恢复
 
@@ -70,6 +70,6 @@ v16 前五步、每步 `0.8 DAY → REFUEL → 1.2 DAY`，共 10 天。step 1、
 
 ### Stage 4F：十步/20 天压力测试（待实跑）
 
-脚本 `stage4f_ten_step_fmap_chain_audit.py` 已准备，固定 v16 CSV 前十步，校验 CSV Git blob SHA 与动作顺序；最多 66 次 DONJON 调用，逐步比较 step 3–10 的两组 4560 项数组，阈值为 `5e-5`。任一步失败即停止传播检查点。运行说明和阶段报告见 [Stage 4F 审计记录](../研究实验/阶段4F-十步递归完整FMAP审计.md)。
+脚本 [stage4f_ten_step_fmap_chain_audit.py](../研究实验/stage4f_ten_step_fmap_chain_audit.py) 已归档，固定 v16 CSV 前十步，校验 CSV Git blob SHA 与动作顺序；最多 66 次 DONJON 调用，逐步比较 step 3–10 的两组 4560 项数组，阈值为 `5e-5`。任一步失败即停止传播检查点。运行说明见[这里](../研究实验/运行说明_Stage4F十步递归FMAP审计.md)，阶段报告见[这里](../研究实验/阶段4F-十步递归完整FMAP审计.md)。
 
 **结论边界：** Stage 4D/E 证明完整 FMAP 检查点机制在独立进程及 v16 五步/10 天递归窗口内恢复了 BURN/POWER 关键数组；Stage 4F 若通过，可将工程验证窗口延长至 10 步/20 天。它们不代表所有 FMAP 字段均已独立导出比较，也不等于 180 步/360 天新目标闭环、动态 LZC 控制或机组安全边界验证。180 步闭环不得仅凭 20 天审计自动解冻。
