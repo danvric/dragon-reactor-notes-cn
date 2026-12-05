@@ -61,9 +61,10 @@ python3 -u stage2_ridge_ablation.py
 ## 6. 代码检查与边界
 
 - 运行器从 ai_loop16.py 的 AST 中读取 Ridge 参数和 DONJON deck 模板，不导入或执行原版 v16 模块，不修改原版 v16/v17 文件。
+- v16 输入源码默认锁定在 main 基线 commit `314d68aeb486c8fc5b7d476799f46c567870ec03`，Git blob SHA-1 为 `c3f6f30c271e4186006a34ebfbc860e60bd7674c`；本地源码不匹配时会在任何 DONJON 调用前中止。只有在独立新版本实验中，才应显式覆盖 `--expected-v16-blob-sha1`。
 - 本地已通过 Python 语法检查。
 - 已用伪造的 DONJON 可执行程序完成端到端模拟测试；输出解析、三种方法的候选分配、跨方法去重及四个文件逐字节恢复均通过。
 - **尚未在真实 DONJON 环境运行**；因此不能把静态/模拟测试表述为物理计算验证。
 - 本实验只覆盖初始状态的单步 2 天计算；不验证动态状态续算，也不构成 360 天结果。
 
-运行器源码：[stage2_ridge_ablation.py](./stage2_ridge_ablation.py)；Git blob SHA-1：`5677c22547a271ed6c7eda84e6b9e8b25026e1d0`。
+运行器源码：[stage2_ridge_ablation.py](./stage2_ridge_ablation.py)；Git blob SHA-1：`b0f5c9560d6d0fa11e19adc589400a5759834507`。
