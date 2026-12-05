@@ -173,7 +173,7 @@ Stage 2 的 3 种旧方法结果直接读取本分支的 142 条 DONJON 真算�
 ### 7.5 本地运行与自检
 
 运行器文件：`stage3_batch_experiment.py`  
-SHA-256：`6c8259cd2f3645fd058634926a29a0ff4f854300d855fae54274cbdfdbdcc9a4`  
+SHA-256（修正版）：`f97cc10e0339172e362e7305620d65f666321af605c0229df3d2c4d84d5c1d56`  
 Python 语法检查和离线自检均已通过；这些检查不替代真实 DONJON 运行。
 
 把运行器与本目录下的 `stage2_donjon_cache.json` 放在一起，然后在 DONJON 根目录运行：
@@ -199,3 +199,39 @@ python3 -u stage3_batch_experiment.py
 4. 若各新方法都不优于 Stage 2 基线，则不扩大昂贵的 PSO 搜索预算，回到候选生成和状态特征设计；不能用单次最佳 Keff 宣布算法胜出。
 
 **状态：运行器已完成离线自检，尚未在用户的真实 DONJON 环境运行。** 运行结果必须按 A、B、C 三组分别解释，不把单步候选排名结果写成 360 天闭环证明。
+
+
+### 7.7 首次实跑失败原因与修复记录（2026-12-05）
+
+首次执行时，A 组第一次状态导出与 B 组第一次新算法真算均出现：
+
+```text
+cle2000_c: LINKED_LIST *CPOFUEL* IS NOT DEFINED(2)
+DONJON: kernel error (code=666)
+```
+
+原因已定位：本批脚本的静态 `MID` deck 模板在
+
+```text
+LINKED_LIST CPOFUEL ;
+SEQ_ASCII CELNAT ;
+```
+
+之后漏掉了原始 v16 / 既有 DONJON deck 必需的定义：
+
+```text
+CPOFUEL := CELNAT ;
+```
+
+而后续 `MACROFUEL := CRE: CPOFUEL FMAP ...` 直接使用了未定义对象。它是脚本模板缺行，不是 RESINI 数据、状态传递算法或搜索算法的问题。
+
+修复措施：
+1. 在 Stage 3 的 `MID` 模板中补上 `CPOFUEL := CELNAT ;`，与仓库原始 v16 / 状态续算脚本中的对象定义一致。
+2. 在离线 `self_test()` 中增加 deck 断言，要求该定义恰好出现一次，并位于 `MACROFUEL` 使用前。
+3. 已通过 `python -m py_compile` 与 `python3 stage3_batch_experiment.py --self-test-only`；两项均 PASS。
+
+修正版脚本 SHA-256：
+
+`f97cc10e0339172e362e7305620d65f666321af605c0229df3d2c4d84d5c1d56`
+
+**实跑状态：** 首次运行未产生有效 A 组状态等价结论，也未产生有效的新算法 DONJON 结果。第一次 B 组新动作已在同一模板缺陷处失败；不得将其计入有效物理评估。修正版尚未在真实 DONJON 环境重跑。
