@@ -66,4 +66,4 @@ python3 -u stage2_ridge_ablation.py
 - **尚未在真实 DONJON 环境运行**；因此不能把静态/模拟测试表述为物理计算验证。
 - 本实验只覆盖初始状态的单步 2 天计算；不验证动态状态续算，也不构成 360 天结果。
 
-运行器 SHA-256：`2a51af8e6d71000a4359a924aefec25c43fccf7b353857d5b50817af723a1941`。
+运行器源码：[stage2_ridge_ablation.py](./stage2_ridge_ablation.py)；Git blob SHA-1：`5677c22547a271ed6c7eda84e6b9e8b25026e1d0`。
