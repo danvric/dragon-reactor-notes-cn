@@ -81,3 +81,16 @@ v16/v17 的原始代码、CSV、快照和旧报告不覆盖、不删除。后续
 - 不将文献 PPF=1.4 说成 CANDU-6 机组安全许可值。
 - 不把固定 LZC 液位模型的 Keff 轨迹直接解释成真实机组控制行为。
 - 不更新 main，不合并实验分支，不覆盖 v16/v17。
+
+
+## 6. 可执行排序器与单元测试
+
+已新增独立模块 [criticality_objective.py](./criticality_objective.py)，不修改 Stage 3 历史运行器或 v16/v17。其排序优先级为：
+
+1. PPF 可行且 Keff≤1：从次临界侧逼近 1；
+2. PPF 可行但 Keff>1：标记为复核候选，按超临界幅度最小排序，不得胜过第 1 类；
+3. PPF 不可行：先降低 PPF，临界性偏差只作次级排序。
+
+模块还提供 `summarize()`，可计算可行集的平均 (1-K_{eff})，并把 PPF 不可行候选排除在该平均值之外。未引入 Keff 数值容差；应先量化求解器数值不确定度，再决定是否需要容差带。
+
+测试文件：[test_criticality_objective.py](./test_criticality_objective.py)。本地验证：8 项单元测试全部通过，两个文件均通过 `py_compile`。这些是纯 Python 逻辑测试，不是 DONJON 物理验证。
