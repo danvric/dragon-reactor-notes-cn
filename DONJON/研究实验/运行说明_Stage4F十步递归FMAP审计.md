@@ -16,7 +16,7 @@ Stage 4D 已验证完整 FMAP 可以导出并在独立 DONJON 进程中重新导
 - `rdonjon`、两个 `Candu6.x2m`、`SetBurnup.c2m`
 - `ai_loop16_v16.csv`（直接放在 DONJON 根目录，与本脚本同目录；也兼容 `换料闭环/ai_loop16_v16.csv` 子目录；文件必须与研究分支中的原文件完全一致）
 
-脚本会校验 CSV 的 Git blob SHA-1：`efbd5d29d787a302ced70a7b68ebe04556b6472b`，并逐行验证前十步四个通道与方向。脚本优先从 DONJON 根目录读取 `ai_loop16_v16.csv`，不存在时再回退检查 `换料闭环/` 子目录；校验不通过时会在执行任何 DONJON 计算前停止。
+脚本会校验 CSV 的 Git blob SHA-1：`efbd5d29d787a302ced70a7b68ebe04556b6472b`，并逐行验证前十步四个通道与方向。脚本优先从**本脚本所在目录**读取 `ai_loop16_v16.csv`，同时检查 Stage 3 runner 的项目根目录，不存在时再回退检查 `换料闭环/` 子目录；校验不通过时会在执行任何 DONJON 计算前停止。
 
 ## 运行命令
 
@@ -28,7 +28,7 @@ python3 -u stage4f_ten_step_fmap_chain_audit.py --self-test-only
 python3 -u stage4f_ten_step_fmap_chain_audit.py
 ```
 
-脚本 SHA-256：`9c1b2e810dd9cee4c053fd4db9b9ded9f9a0de39e6275cbf542bda323d8cc8e9`。
+脚本 SHA-256：`c0be1b06c868135b2e2deadd12ab288d731498d6decd625cf12baedd03b83409`。
 
 ## 固定实验设计
 
