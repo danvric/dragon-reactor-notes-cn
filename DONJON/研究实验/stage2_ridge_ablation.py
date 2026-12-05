@@ -68,7 +68,7 @@ def sha256_bytes(data: bytes) -> str:
 def extract_v16_constants(source_path: Path, expected_blob_sha1: str):
     """Safely extract literal constants and deck templates from a pinned ai_loop16.py."""
     source_bytes = source_path.read_bytes()
-    blob_header = b"blob " + str(len(source_bytes)).encode("ascii") + b"\\0"
+    blob_header = b"blob " + str(len(source_bytes)).encode("ascii") + b"\0"
     blob_sha1 = hashlib.sha1(blob_header + source_bytes).hexdigest()
     if blob_sha1 != expected_blob_sha1:
         raise RuntimeError(
