@@ -42,6 +42,7 @@ PPF_LIMIT = 1.4000
 # Because the DONJON text report exposes PPF at 4 decimal places, exactly
 # 1.4000 is treated as an ambiguous boundary, not as a confirmed feasible point.
 DISPLAY_FEASIBLE_MAX = 1.3999
+EXPECTED_V16_BLOB_SHA1 = "c3f6f30c271e4186006a34ebfbc860e60bd7674c"
 FLOAT_RE = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+)(?:[Ee][-+]?\d+)?")
 
 def locate_root() -> Path:
@@ -64,9 +65,17 @@ CHANNELS_FILE = ROOT / "channels_list.txt"
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
-def extract_v16_constants(source_path: Path):
-    """Safely extract literal constants and deck templates from ai_loop16.py."""
+def extract_v16_constants(source_path: Path, expected_blob_sha1: str):
+    """Safely extract literal constants and deck templates from a pinned ai_loop16.py."""
     source_bytes = source_path.read_bytes()
+    blob_header = b"blob " + str(len(source_bytes)).encode("ascii") + b"\\0"
+    blob_sha1 = hashlib.sha1(blob_header + source_bytes).hexdigest()
+    if blob_sha1 != expected_blob_sha1:
+        raise RuntimeError(
+            "ai_loop16.py Git blob SHA mismatch: expected %s, got %s. "
+            "Use the pinned baseline source or explicitly pass --expected-v16-blob-sha1 "
+            "for a separately versioned experiment." % (expected_blob_sha1, blob_sha1)
+        )
     tree = ast.parse(source_bytes.decode("utf-8"), filename=str(source_path))
     wanted = {"MEAN", "SCALE", "COEF_K", "COEF_P", "B", "HEAD", "MID", "TAIL"}
     found = {}
@@ -90,7 +99,7 @@ def extract_v16_constants(source_path: Path):
             raise RuntimeError("v16 %s must have 20 entries, got %d" % (key, len(found[key])))
     if len(found["B"]) != 2:
         raise RuntimeError("v16 B must have 2 entries")
-    return found, sha256_bytes(source_bytes)
+    return found, sha256_bytes(source_bytes), blob_sha1
 
 def locate_v16_source() -> Path:
     candidates = [
@@ -285,6 +294,8 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     parser.add_argument("--v16-source", type=Path, default=None,
                         help="optional path to the exact ai_loop16.py source used for the Ridge model/templates")
+    parser.add_argument("--expected-v16-blob-sha1", default=EXPECTED_V16_BLOB_SHA1,
+                        help="expected Git blob SHA-1 for the v16 source; default pins the Stage 2 baseline")
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds):
         raise ValueError("Seeds must be unique")
@@ -301,7 +312,9 @@ def main():
     source_path = args.v16_source.expanduser().resolve() if args.v16_source else locate_v16_source()
     if not source_path.is_file():
         raise FileNotFoundError("v16 source file not found: %s" % source_path)
-    constants, v16_sha = extract_v16_constants(source_path)
+    constants, v16_sha, v16_blob_sha1 = extract_v16_constants(
+        source_path, args.expected_v16_blob_sha1
+    )
     channels = [line.strip() for line in CHANNELS_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
     if len(channels) != NCH or len(set(channels)) != NCH:
         raise RuntimeError("channels_list.txt must contain 380 unique channel names; got %d" % len(channels))
@@ -334,7 +347,8 @@ def main():
     print("========== Stage 2: 同候选域 Ridge 排序消融 ==========")
     print("DONJON root: %s" % ROOT)
     print("base state: %s; SHA256=%s" % (base_path.name, state_sha))
-    print("v16 source: %s; SHA256=%s" % (source_path, v16_sha))
+    print("v16 source: %s; SHA256=%s; Git blob SHA1=%s" %
+          (source_path, v16_sha, v16_blob_sha1))
     print("Python=%s; NumPy=%s" % (platform.python_version(), np.__version__))
     print("seeds=%s; methods=3; each method=%d DONJON-labelled actions per seed" %
           (args.seeds, N_PER_METHOD))
