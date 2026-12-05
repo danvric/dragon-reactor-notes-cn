@@ -259,7 +259,7 @@ CPOFUEL := CELNAT ;
 
 #### 7.9 A 组实验设计修正与下一次审计
 
-新增独立运行器：[stage4_state_timing_audit.py](./stage4_state_timing_audit.py)。其 Native 路径改为：
+新增独立运行器：[stage4_state_timing_audit.py](./stage4_state_timing_audit.py)。它先比较第二步 TINST 后、第二次 FLUD/FLPOW 前的 BURN/POWER 数组，避免把第二次通量求解差异混入状态传递判断；只有这一步数组通过，才追加最终 FLUD/FLPOW 对照。Native 路径改为：
 
 `TINST1 → FLUD/FLPOW1 → TINST2 → FLUD/FLPOW2`
 
@@ -278,7 +278,7 @@ cd /mnt/e/Programming/Ubuntu22/Version5.0/Donjon
 python3 -u stage4_state_timing_audit.py
 ```
 
-预期最多 12 次 DONJON 调用（第一步检查点源 4 次、Native 两步 4 次、Restart 第二步 4 次）；不创建 CSV/log/状态文件，退出或异常时恢复保护文件。
+先执行 12 次 DONJON 调用（第一步检查点源 4 次、Native 第二步 TINST 后 4 次、Restart 第二步 TINST 后 4 次）；只有 TINST 后 BURN/POWER 均在 5e−5 内一致，才追加 8 次最终 FLUD/FLPOW 对照，最多 20 次。脚本不创建 CSV/log/状态文件，退出或异常时恢复保护文件。
 
 若匹配时序后 BURN/POWER 全数组差异仍超过 5e−5，再进入 FMAP 内部字段审计。DONJON User Guide IGE–344 的 Table 82 显示 FMAP 除 BURN-INST、BUND-PW 外，还包含 FLMIX、FLMIX-INI、BUND-PW-INI、FLUX-AV、REF-SHIFT、REF-VECTOR、REF-SCHEME、REF-CHAN、REF-RATE 等记录；这些是后续可检查的候选字段，不代表已经确认它们是本次差异根因。参考：[A User Guide for DONJON Version 5](https://manualzilla.com/doc/6857753/a-user-guide-for-donjon-version5-a.-h%C3%A9bert--d.-sekki--and)，Sec. 3.1 / 3.13 / 8.1.2。
 
