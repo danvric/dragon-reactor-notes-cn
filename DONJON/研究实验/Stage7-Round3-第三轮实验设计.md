@@ -2,7 +2,7 @@
 
 日期：2026-12-05  
 DONJON：5.0.12  
-初态 SHA256：5de67...（完整值见 Stage 6 runner 检查）  
+初态 SHA256：5def67be80e094c4504e75cb7429dfbd317b954bbc6e9c1565d3d41ab3d7df52  
 
 ## Round 2 验收
 
@@ -27,7 +27,7 @@ DONJON：5.0.12
 ## 运行文件指纹
 
 - stage6_criticality_closed_loop.py SHA256: 615998f651f5143cd493e278ab7cf8dd07c93a61c793ac7339dc207be9027edd
-- stage7_expanded_pool_search.py SHA256: 4f6a11f92cb8e9460aa1efb6e82e0d2c6f1e3bf7f5d6aa7054228ae32303db4f
+- stage7_expanded_pool_search.py SHA256: 4f6a11f92cb8e9460aa1efb6e82e0d8e944053b9c9478931ea8de11ee0f9d7804
 - test_stage7_mock.py SHA256: a59d41ac06e135ed735507abfcd40e121f83ecbb5a9c98d3deb076f1d4b85b73
 
 Stage 7 runner imports the pinned Stage 6 module and fails fast if its SHA256 differs.
