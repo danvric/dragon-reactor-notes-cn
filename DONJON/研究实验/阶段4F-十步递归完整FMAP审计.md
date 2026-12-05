@@ -27,7 +27,7 @@ Stage 4D 验证完整 FMAP 的二进制导出与独立进程导入；Stage 4E �
 
 ## 3. 正式结果
 
-<badge>真实 DONJON PASS</badge>
+**真实 DONJON PASS**
 
 | 步骤 | BURN-INST 非零差异 | BURN maxΔ | BUND-PW 非零差异 | POWER maxΔ | 判定 |
 |---|---:|---:|---:|---:|---|
