@@ -109,4 +109,4 @@ cd /mnt/e/Programming/Ubuntu22/Version5.0/Donjon
 python3 -u stage4_state_timing_audit.py
 ```
 
-该脚本校验 Stage 3 runner 的 SHA-256 和初始状态 SHA-256；理论最多 12 次 DONJON 调用；不写 CSV/log/状态文件；结束或异常时恢复 SetBurnup.c2m、两个 deck 和原始 result。先运行这项审计，不重跑已完成的 158 次算法比较。
+该脚本校验 Stage 3 runner 的 SHA-256 和初始状态 SHA-256。先做第二步 TINST 后、第二次 FLUD/FLPOW 前的 BURN/POWER 数组对照，需 12 次 DONJON 调用；只有数组均在 5e−5 内一致，才追加 8 次最终 FLUD/FLPOW 对照，最多 20 次。不写 CSV/log/状态文件；结束或异常时恢复 SetBurnup.c2m、两个 deck 和原始 result。先运行这项审计，不重跑已完成的 158 次算法比较。
