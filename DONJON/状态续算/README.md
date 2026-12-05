@@ -68,8 +68,10 @@ Stage 3 初次状态审计因 Native 路径和 checkpoint 路径在两步 TINST 
 
 v16 前五步、每步 `0.8 DAY → REFUEL → 1.2 DAY`，共 10 天。step 1、2 建立检查点；step 3–5 每步从前一完整 FMAP 检查点独立恢复，并在 TINST 后、当前 MID 前与同进程 Native 路径比较。三步的 BURN-INST 和 BUND-PW 各 4560 项均完全一致，最大差值均为 0。此结论只覆盖两组关键数组，不是 FMAP 所有记录逐字段差分。
 
-### Stage 4F：十步/20 天压力测试（待实跑）
+### Stage 4F：十步/20 天递归审计（真实 DONJON PASS）
 
-脚本 [stage4f_ten_step_fmap_chain_audit.py](../研究实验/stage4f_ten_step_fmap_chain_audit.py) 已归档，固定 v16 CSV 前十步，校验 CSV Git blob SHA 与动作顺序；最多 66 次 DONJON 调用，逐步比较 step 3–10 的两组 4560 项数组，阈值为 `5e-5`。任一步失败即停止传播检查点。运行说明见[这里](../研究实验/运行说明_Stage4F十步递归FMAP审计.md)，阶段报告见[这里](../研究实验/阶段4F-十步递归完整FMAP审计.md)。
+运行结果：step 3–10 的 BURN-INST 和 BUND-PW 共 72,960 个数值全部与 Native 路径逐项一致，最大差值均为 0。FMAP_10 大小 922,480 bytes，SHA-256 为 `6e7d2a5a1bea944ba159a2f3d21e9c79271da3a46968a78a7b5dccf8f198a7de`；正常结束时 `SetBurnup.c2m`、两个 `Candu6.x2m`、原始 `Candu6.result` 恢复，临时检查点清理。
 
-**结论边界：** Stage 4D/E 证明完整 FMAP 检查点机制在独立进程及 v16 五步/10 天递归窗口内恢复了 BURN/POWER 关键数组；Stage 4F 若通过，可将工程验证窗口延长至 10 步/20 天。它们不代表所有 FMAP 字段均已独立导出比较，也不等于 180 步/360 天新目标闭环、动态 LZC 控制或机组安全边界验证。180 步闭环不得仅凭 20 天审计自动解冻。
+脚本 [stage4f_ten_step_fmap_chain_audit.py](../研究实验/stage4f_ten_step_fmap_chain_audit.py) 已在 DONJON 5.0.12 真实执行通过。v16 前十步 CSV 的 Git blob SHA 与动作序列校验通过；最多 66 次 DONJON 调用全部完成。step 3–10 的两组 4560 项数组均逐项一致，非零差异为 0/4560，最大差值为 0。8 个对照点合计 72,960 个标量值。运行说明见[这里](../研究实验/运行说明_Stage4F十步递归FMAP审计.md)，阶段报告见[这里](../研究实验/阶段4F-十步递归完整FMAP审计.md)。
+
+**结论边界：** Stage 4D–4F 已证明完整 FMAP 检查点机制在独立进程和 v16 前十步/20 天递归窗口内，能够恢复并保持 BURN-INST、BUND-PW 两组关键数组的逐项一致。它们不代表 FMAP 所有字段均已独立导出并逐字段比较，也不等于 180 步/360 天新目标闭环、动态 LZC 控制或机组安全边界验证。
