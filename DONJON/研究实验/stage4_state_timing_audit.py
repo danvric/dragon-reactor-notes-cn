@@ -97,12 +97,12 @@ def build_restart_step2(field: str, lo: int, hi: int) -> str:
 def build_native_pre_mid(field: str, lo: int, hi: int) -> str:
     # Compare the direct TINST2 result before the second neutronics solve.
     return (s3.HEAD + MID_STATIC + tinst_block(s3.STEP1) + mid_exec(False)
-            + tinst_block(s3.STEP2) + dump_block(field, lo, hi) + "END: ;\\nQUIT .\\n")
+            + tinst_block(s3.STEP2) + dump_block(field, lo, hi) + "END: ;\nQUIT .\n")
 
 
 def build_restart_pre_mid(field: str, lo: int, hi: int) -> str:
     return (s3.HEAD + MID_STATIC + tinst_block(s3.STEP2)
-            + dump_block(field, lo, hi) + "END: ;\\nQUIT .\\n")
+            + dump_block(field, lo, hi) + "END: ;\nQUIT .\n")
 
 
 def run_dump_only(deck: str, state_bytes: bytes, label: str, field: str, lo: int, hi: int, timeout: int):
@@ -120,8 +120,8 @@ def run_dump_only(deck: str, state_bytes: bytes, label: str, field: str, lo: int
     elapsed = time.time() - t0
     result_text = s3.RESULT.read_text(encoding="utf-8", errors="replace") if s3.RESULT.exists() else ""
     if completed.returncode != 0:
-        tail = "\\n".join((completed.stdout + "\\n" + result_text).splitlines()[-25:])
-        raise RuntimeError("%s: DONJON exit=%d\\n%s" % (label, completed.returncode, tail))
+        tail = "\n".join((completed.stdout + "\n" + result_text).splitlines()[-25:])
+        raise RuntimeError("%s: DONJON exit=%d\n%s" % (label, completed.returncode, tail))
     tag = "BVB" if field == "B" else "BVP"
     got = {}
     for line in result_text.splitlines():
@@ -247,7 +247,7 @@ def main():
         restart_pre = collect_pre_mid(build_restart_pre_mid, checkpoint_text.encode("utf-8"),
                                       "S2-checkpoint-pre-MID2", args.timeout)
 
-        print("\\n--- 第二步 TINST 后、第二次 FLUD/FLPOW 前：直接比较 FMAP 状态 ---")
+        print("\n--- 第二步 TINST 后、第二次 FLUD/FLPOW 前：直接比较 FMAP 状态 ---")
         describe_diff(native_pre["burn"], restart_pre["burn"], "BURN-INST")
         describe_diff(native_pre["power"], restart_pre["power"], "BUND-PW")
         pre_b = float(np.max(np.abs(native_pre["burn"] - restart_pre["burn"])))
@@ -260,7 +260,7 @@ def main():
         native = collect(build_native_two_steps, base_bytes, "S2-native-final", args.timeout)
         restart = collect(build_restart_step2, checkpoint_text.encode("utf-8"),
                           "S2-checkpoint-final", args.timeout)
-        print("\\n--- 第二次 FLUD/FLPOW 后：最终物理输出 ---")
+        print("\n--- 第二次 FLUD/FLPOW 后：最终物理输出 ---")
         print("ΔKeff=%.8g; ΔPPF=%.8g" % (restart["keff"] - native["keff"], restart["ppf"] - native["ppf"]))
         describe_diff(native["burn"], restart["burn"], "BURN-INST-final")
         describe_diff(native["power"], restart["power"], "BUND-PW-final")
