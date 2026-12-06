@@ -41,6 +41,8 @@
 
 ## 运行器与测试
 
+- `stage3_batch_experiment.py`：Stage 3 单步候选批量 DONJON runner（输入指纹与候选去重）。
+- `stage4d_full_fmap_checkpoint_audit.py`、`stage4_state_timing_audit.py`、`stage4f_ten_step_fmap_chain_audit.py`：状态时序审计与完整 FMAP 恢复验证。
 - `stage5_ga_bp_benchmark.py`：初态 GA/BP 实测。
 - `stage6_criticality_closed_loop.py`：Round 2 360 天闭环。
 - `stage7_expanded_pool_search.py`：Round 3 Core/Wide 扩域搜索。
