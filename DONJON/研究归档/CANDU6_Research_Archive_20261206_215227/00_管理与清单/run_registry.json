@@ -1,0 +1,61 @@
+[
+  {
+    "gate": "GATE1",
+    "state_dir": "/mnt/e/Programming/Ubuntu22/Version5.0/Donjon/stage7_round3_replay_state",
+    "present": true,
+    "status": "PASS",
+    "files_found": [
+      "progress.json",
+      "replay_summary.json",
+      "restoration.json"
+    ],
+    "schema": "stage7-selected-trajectory-replay-v1",
+    "completed_steps": 180,
+    "target_steps": 180,
+    "model_days_completed": 360,
+    "metric_match_steps": 180,
+    "checkpoint_sha_exact_match_steps": 180,
+    "failure": null
+  },
+  {
+    "gate": "GATE2",
+    "state_dir": "/mnt/e/Programming/Ubuntu22/Version5.0/Donjon/stage8_gate2_factorial_state",
+    "present": true,
+    "status": "PASS",
+    "files_found": [
+      "gate2_archive_audit.json",
+      "gate2_results.json",
+      "progress.json",
+      "restoration.json"
+    ],
+    "schema": "stage8-gate2-factorial-ablation-v1",
+    "completed_evaluations": 192,
+    "planned_evaluations": 192,
+    "checkpoint_files_verified": 192,
+    "burn_vector_files_verified": 192,
+    "raw_output_pairs_verified": 192,
+    "restoration_pass": true
+  },
+  {
+    "gate": "GATE3",
+    "state_dir": "/mnt/e/Programming/Ubuntu22/Version5.0/Donjon/stage9_gate3_beam2_state",
+    "present": true,
+    "status": "PASS",
+    "files_found": [
+      "gate3_archive_audit.json",
+      "gate3_results.json",
+      "progress.json",
+      "restoration.json"
+    ],
+    "schema": "stage9-gate3-beam2-pilot-v1",
+    "completed_steps": 20,
+    "target_steps": 20,
+    "completed_evaluations": 468,
+    "planned_evaluations": 468,
+    "donjon_invocation_attempts": 469,
+    "recovered_failures": 1,
+    "primary_endpoint_result": "TIED_ON_PRIMARY_ENDPOINT",
+    "restoration_pass": true,
+    "failure": null
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "step": 13,
+  "greedy_frontier_after": [
+    "N3935958f4c6c2877401f"
+  ],
+  "beam_frontier_after": [
+    "Ndc96c24373012b7beae0",
+    "Ndeac6a10b23769f14027"
+  ],
+  "greedy_candidate_count": 12,
+  "beam_candidate_count": 12,
+  "candidate_rows_this_step": 24,
+  "node_registry_size": 301
+}

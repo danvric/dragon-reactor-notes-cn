@@ -1,0 +1,273 @@
+自检 PASS：RESINI 写回、逐步 TINST deck、约束排序，以及 Pareto / 多样性 / 真算反馈局部搜索 / 随机起点与 Ridge 起点离散 PSO 均通过 16 唯一动作测试。
+Stage2 cache 验证通过：144 组旧方法 assignment 均命中 142 条唯一 DONJON 结果；本轮不重跑旧基线。
+========== Stage 3 多路实验批次 ==========
+DONJON root=/mnt/e/Programming/Ubuntu22/Version5.0/Donjon
+base state=SetBurnup_orig.c2m SHA256=5def67be80e094c4504e75cb7429dfbd317b954bbc6e9c1565d3d41ab3d7df52
+v16 source=/mnt/e/Programming/Ubuntu22/Version5.0/Donjon/ai_loop16.py SHA256=f0282b17b7155065cd627804735e70aa848f1eda4ac348638bb2a7b953cfe1eb Git blob=c3f6f30c271e4186006a34ebfbc860e60bd7674c
+cache=/mnt/e/Programming/Ubuntu22/Version5.0/Donjon/stage2_donjon_cache.json unique=142
+Python=3.10.12 NumPy=2.2.6 seeds=(11, 22, 33) budget=16/method/seed
+新运行不创建 CSV/log/状态文件；退出或异常时恢复 SetBurnup.c2m、两个 deck 和原始 result。
+
+========== A. 两步状态续算差分审计 ==========
+固定动作来自 main/ai_loop16_v16.csv：
+  step1: U10 U13 N14 L10 | dirs=-8 +8 +8 +8
+  step2: J07 K16 H09 N09 | dirs=-8 -8 +8 -8
+本阶段只验证前两步；不会运行长周期闭环。每个字段分 2280+2280 导出，绕开 CLE 指令上限。
+  [S1-checkpoint-source] B 1..2280  K=0.9968243 PPF=1.3286  5.3s
+  [S1-checkpoint-source] B 2281..4560  K=0.9968243 PPF=1.3286  5.7s
+  [S1-checkpoint-source] P 1..2280  K=0.9968243 PPF=1.3286  5.4s
+  [S1-checkpoint-source] P 2281..4560  K=0.9968243 PPF=1.3286  5.4s
+  RESINI 写回舍入检查：BURN max|Δ|=4e-06；POWER max|Δ|=0；BURN-only 写回确实保留了原 POWER。
+  [S2-native-2steps] B 1..2280  K=0.9971912 PPF=1.3228  5.8s
+  [S2-native-2steps] B 2281..4560  K=0.9971912 PPF=1.3228  5.9s
+  [S2-native-2steps] P 1..2280  K=0.9971912 PPF=1.3228  5.8s
+  [S2-native-2steps] P 2281..4560  K=0.9971912 PPF=1.3228  5.7s
+  [S2-checkpoint-BURN+POWER] B 1..2280  K=0.9971911 PPF=1.3229  5.3s
+  [S2-checkpoint-BURN+POWER] B 2281..4560  K=0.9971911 PPF=1.3229  5.3s
+  [S2-checkpoint-BURN+POWER] P 1..2280  K=0.9971911 PPF=1.3229  5.5s
+  [S2-checkpoint-BURN+POWER] P 2281..4560  K=0.9971911 PPF=1.3229  5.4s
+  [S2-checkpoint-BURN-only] B 1..2280  K=0.9971911 PPF=1.3229  5.4s
+  [S2-checkpoint-BURN-only] B 2281..4560  K=0.9971911 PPF=1.3229  5.5s
+  [S2-checkpoint-BURN-only] P 1..2280  K=0.9971911 PPF=1.3229  5.5s
+  [S2-checkpoint-BURN-only] P 2281..4560  K=0.9971911 PPF=1.3229  5.4s
+
+  --- Native 两步 vs 完整 BURN+POWER 检查点 ---
+  ΔKeff=-1e-07；ΔPPF=0.0001
+  BURN-INST: 非零(|Δ|>1e-8)=1698/4560；>|5e-5|=1677；max|Δ|=0.001；mean|Δ|=0.00032201974；RMSE=0.00056337838
+  BUND-PW: 非零(|Δ|>1e-8)=0/4560；>|5e-5|=0；max|Δ|=0；mean|Δ|=0；RMSE=0
+
+  --- Native 两步 vs 旧式 BURN-only 检查点 ---
+  ΔKeff=-1e-07；ΔPPF=0.0001
+  BURN-INST: 非零(|Δ|>1e-8)=1698/4560；>|5e-5|=1677；max|Δ|=0.001；mean|Δ|=0.00032201974；RMSE=0.00056337838
+  BUND-PW: 非零(|Δ|>1e-8)=0/4560；>|5e-5|=0；max|Δ|=0；mean|Δ|=0；RMSE=0
+  判读：前两步完整检查点仍未达到 5e-5 全数组一致；暂时禁止把 180 步 checkpoint 闭环当作已验证。
+  额外判读：BURN-only 与完整状态/Native 路径不同，旧 v16 仅写回燃耗的实现不能默认等价。
+
+========== B. 同预算搜索算法对照 ==========
+Stage2 cache 验证通过：144 组旧方法 assignment 均命中 142 条唯一 DONJON 结果；本轮不重跑旧基线。
+  DONJON 001 K=0.9967208 PPF=1.2971 4.4s | U10 G18 E19 F09 | dirs=-8 +8 -8 +8
+  DONJON 002 K=0.9967868 PPF=1.3051 4.6s | N14 N22 O04 F09 | dirs=+8 +8 -8 +8
+  DONJON 003 K=0.9968952 PPF=1.3427 4.6s | U10 N09 Q12 R17 | dirs=-8 -8 -8 -8
+  DONJON 004 K=0.9968973 PPF=1.3041 4.5s | N14 G18 O04 F09 | dirs=+8 +8 -8 +8
+  DONJON 005 K=0.9968243 PPF=1.3286 4.7s | U10 U13 N14 L10 | dirs=-8 +8 +8 +8
+  DONJON 006 K=0.9968659 PPF=1.3379 4.6s | U10 J07 O15 F09 | dirs=-8 -8 +8 +8
+  DONJON 007 K=0.9968092 PPF=1.4299 4.5s | H09 O01 K07 F09 | dirs=+8 +8 +8 +8
+  DONJON 008 K=0.9969056 PPF=1.3789 4.5s | U10 N06 O04 F09 | dirs=-8 +8 -8 +8
+  DONJON 009 K=0.9969836 PPF=1.3454 4.6s | N14 J07 K16 H09 | dirs=+8 -8 -8 +8
+  DONJON 010 K=0.9968747 PPF=1.3428 4.7s | U10 H11 O04 F09 | dirs=-8 +8 -8 +8
+  DONJON 011 K=0.9968869 PPF=1.3965 4.4s | U10 N14 G18 O15 | dirs=-8 +8 +8 +8
+  DONJON 012 K=0.9968902 PPF=1.3862 4.5s | N14 H09 M02 F09 | dirs=+8 +8 -8 +8
+  DONJON 013 K=0.9969443 PPF=1.3752 4.6s | L10 N09 O04 P09 | dirs=+8 -8 -8 -8
+  DONJON 014 K=0.9969524 PPF=1.3496 4.6s | L10 N09 Q12 O15 | dirs=+8 -8 -8 +8
+  DONJON 015 K=0.9968928 PPF=1.3064 4.6s | H09 N09 G18 R17 | dirs=+8 -8 +8 -8
+  DONJON 016 K=0.9969462 PPF=1.3431 4.6s | N14 N09 H11 F09 | dirs=+8 -8 +8 +8
+  DONJON 017 K=0.9969018 PPF=1.3449 4.5s | U10 N14 K16 H11 | dirs=-8 +8 -8 +8
+  DONJON 018 K=0.9968171 PPF=1.3028 4.4s | U10 U13 L10 H09 | dirs=-8 +8 +8 +8
+  DONJON 019 K=0.9968488 PPF=1.3348 4.4s | U10 N06 K07 R17 | dirs=-8 +8 +8 -8
+  DONJON 020 K=0.9968296 PPF=1.3228 4.7s | U10 G18 O15 F09 | dirs=-8 +8 +8 +8
+  DONJON 021 K=0.9968014 PPF=1.3110 4.6s | N14 E19 O04 F09 | dirs=+8 -8 -8 +8
+  DONJON 022 K=0.9968523 PPF=1.3395 4.4s | U10 Q12 G18 R10 | dirs=-8 -8 +8 +8
+  DONJON 023 K=0.9967628 PPF=1.3212 4.5s | U10 O04 U15 P09 | dirs=-8 -8 +8 -8
+  DONJON 024 K=0.9968120 PPF=1.3356 4.5s | U10 M02 O04 R17 | dirs=-8 -8 -8 -8
+  DONJON 025 K=0.9966107 PPF=1.3205 4.5s | U10 V17 M02 R17 | dirs=-8 -8 -8 -8
+  DONJON 026 K=0.9968686 PPF=1.3276 4.6s | U10 K16 O04 R17 | dirs=-8 -8 -8 -8
+  DONJON 027 K=0.9968871 PPF=1.3490 4.5s | U10 N09 N06 F09 | dirs=-8 -8 +8 +8
+  DONJON 028 K=0.9966053 PPF=1.3158 4.5s | U10 V17 M02 F09 | dirs=-8 -8 -8 +8
+  DONJON 029 K=0.9968557 PPF=1.3937 4.4s | U10 G18 O15 R17 | dirs=-8 +8 +8 -8
+  DONJON 030 K=0.9969664 PPF=1.3660 4.4s | L10 H09 H11 O15 | dirs=+8 +8 +8 +8
+  DONJON 031 K=0.9969018 PPF=1.3294 4.6s | U10 L10 N09 Q12 | dirs=-8 +8 -8 -8
+  DONJON 032 K=0.9968699 PPF=1.3250 4.4s | L10 H11 G18 R10 | dirs=+8 +8 +8 +8
+  DONJON 033 K=0.9967452 PPF=1.3203 4.4s | N14 L10 V17 F09 | dirs=+8 +8 -8 +8
+  DONJON 034 K=0.9969339 PPF=1.3153 4.5s | L10 H09 N09 R17 | dirs=+8 +8 -8 -8
+  DONJON 035 K=0.9968651 PPF=1.3411 4.5s | H09 N09 M02 P09 | dirs=+8 -8 -8 -8
+  DONJON 036 K=0.9968615 PPF=1.3099 4.4s | U10 L10 K16 F09 | dirs=-8 +8 -8 +8
+  DONJON 037 K=0.9967084 PPF=1.3256 4.5s | U10 E19 R17 P09 | dirs=-8 -8 -8 -8
+  DONJON 038 K=0.9968297 PPF=1.3063 4.5s | U10 R10 R17 F09 | dirs=-8 +8 -8 +8
+  DONJON 039 K=0.9967390 PPF=1.3378 4.5s | U10 E12 N22 O15 | dirs=-8 +8 +8 +8
+  DONJON 040 K=0.9968380 PPF=1.3216 4.5s | N14 M02 R17 F09 | dirs=+8 -8 -8 +8
+  DONJON 041 K=0.9967599 PPF=1.2818 4.6s | U10 U13 G18 F09 | dirs=-8 +8 +8 +8
+  DONJON 042 K=0.9969496 PPF=1.3785 4.6s | N14 E12 M17 R10 | dirs=+8 +8 +8 +8
+  DONJON 043 K=0.9967983 PPF=1.3217 4.5s | U10 U13 H11 F09 | dirs=-8 +8 +8 +8
+  DONJON 044 K=0.9968503 PPF=1.3320 4.6s | U10 J07 R17 F09 | dirs=-8 -8 -8 +8
+  DONJON 045 K=0.9969544 PPF=1.3871 4.6s | L10 H09 Q12 F09 | dirs=+8 +8 -8 +8
+  DONJON 046 K=0.9969178 PPF=1.3605 4.5s | N14 K16 G18 R10 | dirs=+8 -8 +8 +8
+  DONJON 047 K=0.9969501 PPF=1.3354 4.5s | K16 N09 E12 O15 | dirs=-8 -8 +8 +8
+  DONJON 048 K=0.9967704 PPF=1.3326 4.6s | N14 L10 N22 P09 | dirs=+8 +8 +8 -8
+  DONJON 049 K=0.9968961 PPF=1.3592 4.6s | U10 N14 H09 F09 | dirs=-8 +8 +8 +8
+  DONJON 050 K=0.9968324 PPF=1.3120 4.5s | U10 L10 R17 P09 | dirs=-8 +8 -8 -8
+  DONJON 051 K=0.9968616 PPF=1.4071 4.4s | U10 U13 N14 O15 | dirs=-8 +8 +8 +8
+  DONJON 052 K=0.9968331 PPF=1.3376 4.4s | U10 U13 N14 R10 | dirs=-8 +8 +8 +8
+  DONJON 053 K=0.9968250 PPF=1.3651 4.4s | U10 U13 O15 R10 | dirs=-8 +8 +8 +8
+  DONJON 054 K=0.9967554 PPF=1.2946 4.6s | L10 G18 R10 U15 | dirs=+8 +8 +8 +8
+  DONJON 055 K=0.9966568 PPF=1.3231 4.4s | O01 O15 F09 U15 | dirs=+8 +8 +8 +8
+  DONJON 056 K=0.9967574 PPF=1.3326 4.6s | U10 O15 F09 U15 | dirs=-8 +8 +8 +8
+  DONJON 057 K=0.9967718 PPF=1.3418 4.5s | U10 H11 O15 U15 | dirs=-8 +8 +8 +8
+  DONJON 058 K=0.9969146 PPF=1.3413 4.5s | N14 H09 R10 R17 | dirs=+8 +8 +8 -8
+  DONJON 059 K=0.9968322 PPF=1.3077 6.8s | U10 U13 N14 O04 | dirs=-8 +8 +8 -8
+  DONJON 060 K=0.9966770 PPF=1.2839 4.6s | U10 U13 N22 O04 | dirs=-8 +8 +8 -8
+  DONJON 061 K=0.9968246 PPF=1.3566 4.5s | U10 U13 O04 P07 | dirs=-8 +8 -8 -8
+  DONJON 062 K=0.9969186 PPF=1.2979 4.7s | N14 E12 G18 O04 | dirs=+8 +8 +8 -8
+  DONJON 063 K=0.9967285 PPF=1.3018 4.4s | L10 E12 V17 G18 | dirs=+8 +8 -8 +8
+  DONJON 064 K=0.9966821 PPF=1.3312 4.6s | U10 G18 O01 R17 | dirs=-8 +8 +8 -8
+  DONJON 065 K=0.9967117 PPF=1.3010 4.5s | U10 N14 O01 K07 | dirs=-8 +8 +8 +8
+  DONJON 066 K=0.9968770 PPF=1.3425 4.4s | U10 N14 N06 K07 | dirs=-8 +8 +8 +8
+  DONJON 067 K=0.9969663 PPF=1.3431 4.5s | N14 E12 H11 J16 | dirs=+8 +8 +8 +8
+  DONJON 068 K=0.9969395 PPF=1.3305 4.4s | E12 H11 J16 O04 | dirs=+8 +8 +8 -8
+  DONJON 069 K=0.9969055 PPF=1.3245 4.4s | N14 H11 J16 P07 | dirs=+8 +8 +8 -8
+  DONJON 070 K=0.9969057 PPF=1.3329 4.3s | E12 H11 J16 P09 | dirs=+8 +8 +8 -8
+  DONJON 071 K=0.9969060 PPF=1.3432 4.6s | U10 N14 L10 Q12 | dirs=-8 +8 +8 -8
+  DONJON 072 K=0.9967338 PPF=1.3155 4.4s | U10 N14 L10 O01 | dirs=-8 +8 +8 +8
+  DONJON 073 K=0.9968231 PPF=1.3292 4.6s | U10 L10 G18 R17 | dirs=-8 +8 +8 -8
+  DONJON 074 K=0.9968992 PPF=1.3470 4.5s | N14 G18 O04 R17 | dirs=+8 +8 -8 -8
+  DONJON 075 K=0.9968978 PPF=1.3850 4.5s | L10 G18 O15 R17 | dirs=+8 +8 +8 -8
+  DONJON 076 K=0.9964787 PPF=1.3231 4.4s | V17 N22 K07 J21 | dirs=-8 +8 +8 -8
+  DONJON 077 K=0.9967440 PPF=1.3234 4.5s | O15 M02 E19 O04 | dirs=+8 -8 -8 -8
+  DONJON 078 K=0.9966313 PPF=1.3355 4.5s | O15 M02 E19 J21 | dirs=+8 -8 -8 -8
+  DONJON 079 K=0.9968536 PPF=1.3106 4.9s | J16 O15 M02 O04 | dirs=+8 +8 -8 -8
+  DONJON 080 K=0.9969095 PPF=1.3737 4.6s | J16 O15 O04 R17 | dirs=+8 +8 -8 -8
+  DONJON 081 K=0.9968379 PPF=1.3147 4.5s | K16 N09 N06 U15 | dirs=-8 -8 +8 +8
+  DONJON 082 K=0.9966854 PPF=1.3722 4.6s | K16 O01 R17 J21 | dirs=-8 +8 -8 -8
+  DONJON 083 K=0.9967737 PPF=1.3238 7.7s | J16 E19 O04 R17 | dirs=+8 -8 -8 -8
+  DONJON 084 K=0.9967160 PPF=1.3017 5.4s | G18 N22 F09 P09 | dirs=+8 +8 +8 -8
+  DONJON 085 K=0.9969114 PPF=1.3469 5.1s | Q12 J16 O15 F09 | dirs=-8 +8 +8 +8
+  DONJON 086 K=0.9968519 PPF=1.2798 6.0s | U10 E12 N06 G18 | dirs=-8 +8 +8 +8
+  DONJON 087 K=0.9967830 PPF=1.3000 5.1s | U10 Q12 O04 J21 | dirs=-8 -8 -8 -8
+  DONJON 088 K=0.9967266 PPF=1.3513 4.5s | L10 K16 E19 J21 | dirs=+8 -8 -8 -8
+  DONJON 089 K=0.9966128 PPF=1.3080 4.9s | L10 V17 K07 U15 | dirs=+8 -8 +8 +8
+  DONJON 090 K=0.9969413 PPF=1.3644 4.5s | N14 H09 O15 P07 | dirs=+8 +8 +8 -8
+  DONJON 091 K=0.9968209 PPF=1.3833 4.4s | U13 M17 G18 P09 | dirs=+8 +8 +8 -8
+  DONJON 092 K=0.9966094 PPF=1.3320 4.5s | V17 E19 O04 P07 | dirs=-8 -8 -8 -8
+  DONJON 093 K=0.9969122 PPF=1.3131 5.3s | N14 J16 O04 P07 | dirs=+8 +8 -8 -8
+  DONJON 094 K=0.9968219 PPF=1.3586 5.0s | L10 M02 K07 P09 | dirs=+8 -8 +8 -8
+  DONJON 095 K=0.9967871 PPF=1.3086 5.0s | K16 Q12 K07 E19 | dirs=-8 -8 +8 -8
+  DONJON 096 K=0.9966816 PPF=1.2965 4.9s | U10 K16 V17 F09 | dirs=-8 -8 -8 +8
+  DONJON 097 K=0.9969468 PPF=1.3660 5.6s | J07 K16 O04 F09 | dirs=-8 -8 -8 +8
+  DONJON 098 K=0.9967115 PPF=1.2970 5.2s | U13 H11 N06 N22 | dirs=+8 +8 +8 +8
+  DONJON 099 K=0.9969146 PPF=1.3909 6.0s | K16 O15 K07 R17 | dirs=-8 +8 +8 -8
+  DONJON 100 K=0.9966269 PPF=1.3513 4.5s | L10 V17 R17 J21 | dirs=+8 -8 -8 -8
+  DONJON 101 K=0.9969551 PPF=1.3457 4.3s | N14 J07 K16 F09 | dirs=+8 -8 -8 +8
+  DONJON 102 K=0.9968141 PPF=1.2978 4.2s | U10 K16 Q12 M02 | dirs=-8 -8 -8 -8
+  DONJON 103 K=0.9968944 PPF=1.3479 4.2s | U10 K16 Q12 R10 | dirs=-8 -8 -8 +8
+  DONJON 104 K=0.9968187 PPF=1.3044 4.5s | U13 J16 O04 F09 | dirs=+8 +8 -8 +8
+  DONJON 105 K=0.9967865 PPF=1.3183 5.4s | J07 E12 R10 E19 | dirs=-8 +8 +8 -8
+  DONJON 106 K=0.9968957 PPF=1.3072 5.9s | K16 N09 G18 P07 | dirs=-8 -8 +8 -8
+  DONJON 107 K=0.9967442 PPF=1.3232 5.0s | N14 H09 O01 M02 | dirs=+8 +8 +8 -8
+  DONJON 108 K=0.9968010 PPF=1.3407 6.3s | U10 U13 M17 K07 | dirs=-8 +8 +8 +8
+  DONJON 109 K=0.9967282 PPF=1.3130 4.5s | L10 G18 O01 K07 | dirs=+8 +8 +8 +8
+  DONJON 110 K=0.9968981 PPF=1.4214 4.5s | U10 M17 G18 O15 | dirs=-8 +8 +8 +8
+  DONJON 111 K=0.9967747 PPF=1.3243 4.5s | U13 H09 H11 U15 | dirs=+8 +8 +8 +8
+  DONJON 112 K=0.9967602 PPF=1.3390 4.6s | U10 N14 G18 U15 | dirs=-8 +8 +8 +8
+  DONJON 113 K=0.9967610 PPF=1.2862 4.5s | N09 G18 E19 P09 | dirs=-8 +8 -8 -8
+  DONJON 114 K=0.9967043 PPF=1.3158 4.6s | U13 N06 E19 P09 | dirs=+8 +8 -8 -8
+  DONJON 115 K=0.9967934 PPF=1.3142 4.6s | U10 M17 M02 K07 | dirs=-8 +8 -8 +8
+  DONJON 116 K=0.9968312 PPF=1.3431 6.0s | U13 K07 O04 F09 | dirs=+8 +8 -8 +8
+  DONJON 117 K=0.9967179 PPF=1.3386 4.5s | K16 Q12 E19 U15 | dirs=-8 -8 -8 +8
+  DONJON 118 K=0.9968853 PPF=1.3636 4.6s | U10 N09 K07 O04 | dirs=-8 -8 +8 -8
+  DONJON 119 K=0.9967068 PPF=1.3395 4.9s | N06 U15 J21 P07 | dirs=+8 +8 -8 -8
+  DONJON 120 K=0.9967772 PPF=1.3279 5.7s | J07 N09 N22 P09 | dirs=-8 -8 +8 -8
+  DONJON 121 K=0.9967210 PPF=1.3169 4.8s | U13 Q12 G18 E19 | dirs=+8 -8 +8 -8
+  DONJON 122 K=0.9966868 PPF=1.3146 4.6s | U13 J16 N22 F09 | dirs=+8 +8 +8 +8
+  DONJON 123 K=0.9969816 PPF=1.4002 5.5s | M17 N06 O04 P07 | dirs=+8 +8 -8 -8
+  DONJON 124 K=0.9967928 PPF=1.3000 5.6s | Q12 H11 N06 N22 | dirs=-8 +8 +8 +8
+  DONJON 125 K=0.9967834 PPF=1.3576 5.4s | M17 N06 G18 O01 | dirs=+8 +8 +8 +8
+  DONJON 126 K=0.9967333 PPF=1.3212 4.5s | K16 H11 V17 K07 | dirs=-8 +8 -8 +8
+  DONJON 127 K=0.9966541 PPF=1.2864 4.6s | U10 H11 N22 M02 | dirs=-8 +8 +8 -8
+  DONJON 128 K=0.9968607 PPF=1.3388 4.3s | U10 N14 P09 P07 | dirs=-8 +8 -8 -8
+  DONJON 129 K=0.9967961 PPF=1.3203 4.2s | N14 H11 K07 E19 | dirs=+8 +8 +8 -8
+  DONJON 130 K=0.9968798 PPF=1.3024 4.4s | L10 E12 R10 R17 | dirs=+8 +8 +8 -8
+  DONJON 131 K=0.9968495 PPF=1.3053 4.4s | G18 O04 R17 P09 | dirs=+8 -8 -8 -8
+  DONJON 132 K=0.9968530 PPF=1.3090 4.1s | L10 G18 K07 R17 | dirs=+8 +8 +8 -8
+  DONJON 133 K=0.9967760 PPF=1.2892 4.0s | L10 E12 R10 E19 | dirs=+8 +8 +8 -8
+  DONJON 134 K=0.9969125 PPF=1.3940 4.2s | J07 N06 M02 F09 | dirs=-8 +8 -8 +8
+  DONJON 135 K=0.9967036 PPF=1.3114 4.2s | V17 O15 F09 P07 | dirs=-8 +8 +8 -8
+  DONJON 136 K=0.9967339 PPF=1.3401 4.1s | L10 H09 N22 M02 | dirs=+8 +8 +8 -8
+  DONJON 137 K=0.9968051 PPF=1.3123 4.1s | U10 U13 L10 R10 | dirs=-8 +8 +8 +8
+  DONJON 138 K=0.9968954 PPF=1.3207 4.2s | E12 J16 O15 P07 | dirs=+8 +8 +8 -8
+  DONJON 139 K=0.9967600 PPF=1.3566 4.2s | N14 E12 V17 R17 | dirs=+8 +8 -8 -8
+  DONJON 140 K=0.9967530 PPF=1.3067 4.5s | H11 O01 O15 P07 | dirs=+8 +8 +8 -8
+  DONJON 141 K=0.9968953 PPF=1.3508 4.3s | J07 H09 G18 R10 | dirs=-8 +8 +8 +8
+  DONJON 142 K=0.9967958 PPF=1.3090 4.9s | L10 O15 E19 O04 | dirs=+8 +8 -8 -8
+  DONJON 143 K=0.9969229 PPF=1.3442 4.1s | N14 N09 J16 G18 | dirs=+8 -8 +8 +8
+  DONJON 144 K=0.9968541 PPF=1.3966 3.8s | N14 L10 M17 E19 | dirs=+8 +8 +8 -8
+  DONJON 145 K=0.9967595 PPF=1.3161 4.7s | U10 J07 E19 O04 | dirs=-8 -8 -8 -8
+  DONJON 146 K=0.9969311 PPF=1.3797 5.0s | J07 R10 K07 O04 | dirs=-8 +8 +8 -8
+  DONJON 147 K=0.9966474 PPF=1.3677 4.5s | J07 O01 N22 K07 | dirs=-8 +8 +8 +8
+  DONJON 148 K=0.9968103 PPF=1.3856 4.5s | N06 K07 U15 P07 | dirs=+8 +8 +8 -8
+  DONJON 149 K=0.9969528 PPF=1.4002 4.5s | L10 N06 R10 O04 | dirs=+8 +8 +8 -8
+  DONJON 150 K=0.9969102 PPF=1.3181 4.8s | N14 E12 J16 P07 | dirs=+8 +8 +8 -8
+  DONJON 151 K=0.9968008 PPF=1.3268 4.9s | Q12 J16 R10 J21 | dirs=-8 +8 +8 -8
+  DONJON 152 K=0.9968569 PPF=1.3469 6.6s | J07 M17 G18 M02 | dirs=-8 +8 +8 -8
+  DONJON 153 K=0.9967670 PPF=1.2992 4.9s | U13 Q12 J16 M02 | dirs=+8 -8 +8 -8
+  DONJON 154 K=0.9969311 PPF=1.3440 5.1s | H09 O15 R17 F09 | dirs=+8 +8 -8 +8
+  DONJON 155 K=0.9967526 PPF=1.3024 5.7s | U13 N09 O04 J21 | dirs=+8 -8 -8 -8
+  DONJON 156 K=0.9969240 PPF=1.3387 5.7s | K16 N09 O15 P07 | dirs=-8 -8 +8 -8
+  DONJON 157 K=0.9968258 PPF=1.3196 5.9s | E12 O15 F09 U15 | dirs=+8 +8 +8 +8
+  DONJON 158 K=0.9969364 PPF=1.3584 5.1s | E12 M17 O04 R17 | dirs=+8 +8 -8 -8
+
+========== 每 seed / 每方法结果（每组 16 个动作） ==========
+  seed=11 pool-random        n=16 feasible=14/16 boundary=0 avgK=0.9967911 avgPPF=1.3378
+      best feasible: K=0.9969456 PPF=1.3625 channels=J07 K16 N09 K07 dirs=-8 -8 -8 +8 [Stage2-cache]
+  seed=11 ridge-PPF          n=16 feasible=16/16 boundary=0 avgK=0.9966271 avgPPF=1.3320
+      best feasible: K=0.9967632 PPF=1.3516 channels=J07 O01 K07 R17 dirs=-8 +8 +8 -8 [Stage2-cache]
+  seed=11 ridge-Keff         n=16 feasible=14/16 boundary=0 avgK=0.9969398 avgPPF=1.3496
+      best feasible: K=0.9969712 PPF=1.3298 channels=N14 L10 H09 N06 dirs=+8 +8 +8 +8 [Stage2-cache]
+  seed=11 discrete-PSO-random n=16 feasible=16/16 boundary=0 avgK=0.9967820 avgPPF=1.3316
+      best feasible: K=0.9969413 PPF=1.3644 channels=N14 H09 O15 P07 dirs=+8 +8 +8 -8 [new-DONJON]
+  seed=11 discrete-PSO-Ridge n=16 feasible=15/16 boundary=0 avgK=0.9968182 avgPPF=1.3217
+      best feasible: K=0.9969122 PPF=1.3131 channels=N14 J16 O04 P07 dirs=+8 +8 -8 -8 [new-DONJON]
+  seed=11 ridge-local        n=16 feasible=15/16 boundary=0 avgK=0.9968276 avgPPF=1.3382
+      best feasible: K=0.9969429 PPF=1.3353 channels=N14 L10 H09 R17 dirs=+8 +8 +8 -8 [Stage2-cache]
+  seed=11 ridge-pareto       n=16 feasible=15/16 boundary=0 avgK=0.9968229 avgPPF=1.3415
+      best feasible: K=0.9969836 PPF=1.3454 channels=N14 J07 K16 H09 dirs=+8 -8 -8 +8 [new-DONJON]
+  seed=11 ridge-Keff-diverse n=16 feasible=15/16 boundary=0 avgK=0.9969320 avgPPF=1.3556
+      best feasible: K=0.9969836 PPF=1.3454 channels=N14 J07 K16 H09 dirs=+8 -8 -8 +8 [new-DONJON]
+  seed=22 pool-random        n=16 feasible=16/16 boundary=0 avgK=0.9967734 avgPPF=1.3310
+      best feasible: K=0.9969163 PPF=1.3579 channels=U10 H09 N09 N06 dirs=-8 +8 -8 +8 [Stage2-cache]
+  seed=22 ridge-PPF          n=16 feasible=16/16 boundary=0 avgK=0.9966468 avgPPF=1.3187
+      best feasible: K=0.9967803 PPF=1.3101 channels=U10 M02 R10 R17 dirs=-8 -8 +8 -8 [Stage2-cache]
+  seed=22 ridge-Keff         n=16 feasible=16/16 boundary=0 avgK=0.9969306 avgPPF=1.3421
+      best feasible: K=0.9969748 PPF=1.3629 channels=N14 L10 J07 M17 dirs=+8 +8 -8 +8 [Stage2-cache]
+  seed=22 discrete-PSO-random n=16 feasible=15/16 boundary=0 avgK=0.9968190 avgPPF=1.3371
+      best feasible: K=0.9969551 PPF=1.3457 channels=N14 J07 K16 F09 dirs=+8 -8 -8 +8 [new-DONJON]
+  seed=22 discrete-PSO-Ridge n=16 feasible=16/16 boundary=0 avgK=0.9968253 avgPPF=1.3354
+      best feasible: K=0.9969748 PPF=1.3629 channels=N14 L10 J07 M17 dirs=+8 +8 -8 +8 [Stage2-cache]
+  seed=22 ridge-local        n=16 feasible=16/16 boundary=0 avgK=0.9968328 avgPPF=1.3189
+      best feasible: K=0.9969663 PPF=1.3431 channels=N14 E12 H11 J16 dirs=+8 +8 +8 +8 [new-DONJON]
+  seed=22 ridge-pareto       n=16 feasible=16/16 boundary=0 avgK=0.9967990 avgPPF=1.3275
+      best feasible: K=0.9969290 PPF=1.3175 channels=N14 L10 E12 G18 dirs=+8 +8 +8 +8 [Stage2-cache]
+  seed=22 ridge-Keff-diverse n=16 feasible=16/16 boundary=0 avgK=0.9969082 avgPPF=1.3375
+      best feasible: K=0.9969748 PPF=1.3629 channels=N14 L10 J07 M17 dirs=+8 +8 -8 +8 [Stage2-cache]
+  seed=33 pool-random        n=16 feasible=16/16 boundary=0 avgK=0.9967472 avgPPF=1.3306
+      best feasible: K=0.9969165 PPF=1.3477 channels=N14 K16 G18 K07 dirs=+8 -8 +8 +8 [Stage2-cache]
+  seed=33 ridge-PPF          n=16 feasible=14/16 boundary=0 avgK=0.9966549 avgPPF=1.3423
+      best feasible: K=0.9967260 PPF=1.3511 channels=G18 N22 K07 R17 dirs=+8 +8 +8 -8 [Stage2-cache]
+  seed=33 ridge-Keff         n=16 feasible=16/16 boundary=0 avgK=0.9969318 avgPPF=1.3461
+      best feasible: K=0.9969906 PPF=1.3747 channels=L10 H09 N09 N06 dirs=+8 +8 -8 +8 [Stage2-cache]
+  seed=33 discrete-PSO-random n=16 feasible=15/16 boundary=0 avgK=0.9967808 avgPPF=1.3339
+      best feasible: K=0.9969458 PPF=1.3434 channels=L10 N09 O04 F09 dirs=+8 -8 -8 +8 [Stage2-cache]
+  seed=33 discrete-PSO-Ridge n=16 feasible=15/16 boundary=0 avgK=0.9968343 avgPPF=1.3455
+      best feasible: K=0.9969364 PPF=1.3584 channels=E12 M17 O04 R17 dirs=+8 +8 -8 -8 [new-DONJON]
+  seed=33 ridge-local        n=16 feasible=16/16 boundary=0 avgK=0.9967723 avgPPF=1.3367
+      best feasible: K=0.9969095 PPF=1.3737 channels=J16 O15 O04 R17 dirs=+8 +8 -8 -8 [new-DONJON]
+  seed=33 ridge-pareto       n=16 feasible=16/16 boundary=0 avgK=0.9967965 avgPPF=1.3285
+      best feasible: K=0.9969496 PPF=1.3785 channels=N14 E12 M17 R10 dirs=+8 +8 +8 +8 [new-DONJON]
+  seed=33 ridge-Keff-diverse n=16 feasible=16/16 boundary=0 avgK=0.9969114 avgPPF=1.3445
+      best feasible: K=0.9969802 PPF=1.3710 channels=L10 H09 E12 N06 dirs=+8 +8 +8 +8 [Stage2-cache]
+
+========== 跨 seed 等权平均 ==========
+  pool-random        avgK=0.9967705 avgPPF=1.3331 feasible=46/48
+  ridge-PPF          avgK=0.9966429 avgPPF=1.3310 feasible=46/48
+  ridge-Keff         avgK=0.9969340 avgPPF=1.3459 feasible=46/48
+  discrete-PSO-random avgK=0.9967939 avgPPF=1.3342 feasible=46/48
+  discrete-PSO-Ridge avgK=0.9968259 avgPPF=1.3342 feasible=46/48
+  ridge-local        avgK=0.9968109 avgPPF=1.3313 feasible=47/48
+  ridge-pareto       avgK=0.9968062 avgPPF=1.3325 feasible=47/48
+  ridge-Keff-diverse avgK=0.9969172 avgPPF=1.3459 feasible=47/48
+
+新增实验统计：策略分配=240；命中 Stage2 既有真算缓存=66；本批方法间复用=16；本批新增唯一 DONJON 调用=158
+注：3 个 seed 只改变初始候选抽样；物理初态相同，不是 3 条独立堆芯轨迹。
+
+========== C. REFUEL 指令顺序置换检查 ==========
+  action=U13 M17 O01 U15；reverse order=U15 O01 M17 U13
+  cached K=0.9966347 PPF=1.3694；reversed K=0.9966347 PPF=1.3694；ΔK=0 ΔPPF=0
+  判读：在该动作下，指令顺序对显示精度输出没有可见影响。

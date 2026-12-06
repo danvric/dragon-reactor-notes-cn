@@ -1,0 +1,1040 @@
+{
+  "schema": "stage9-gate3-beam2-report-v1",
+  "complete": true,
+  "completed_steps": 20,
+  "planned_steps": 20,
+  "completed_donjon_invocations": 468,
+  "donjon_invocation_attempts": 469,
+  "recovered_failed_attempts": 1,
+  "planned_donjon_invocations": 468,
+  "logical_evaluations_per_method": 240,
+  "shared_root_evaluations": 12,
+  "candidate_rows_by_arm": {
+    "shared": 12,
+    "greedy_only": 228,
+    "beam_only": 228
+  },
+  "design": {
+    "greedy": "one parent x 12 DONJON candidates per decision step",
+    "beam2": "two parents x 6 DONJON candidates per parent per decision step",
+    "pruning": "pinned Stage-6 criticality_rank, global top-2 successors",
+    "proposal_generator": "pinned Stage-6 Top30 / 0.72",
+    "same_initial_state": true,
+    "fixed_lzc": true
+  },
+  "screening_definitions": {
+    "keff": "DONJON Keff <= 1.0 (strict subcritical if < 1.0)",
+    "form_chan": "DONJON POWER::GETVAL FORM-CHAN, cross-checked against same-run CHANNEL-POWER FORM FACTOR MAX/AVG",
+    "form_chan_threshold": 1.3999,
+    "threshold_status": "project screening threshold only; not a plant operating or nuclear-safety limit"
+  },
+  "failure": null,
+  "interpretation_scope": "20-step / 40-model-day / one-seed pilot only; not a 180-step validation, statistical generalization, dynamic-LZC validation, or plant-safety assessment",
+  "primary_endpoint": "joint_feasible_steps_keff_le_1",
+  "primary_endpoint_result": "TIED_ON_PRIMARY_ENDPOINT",
+  "greedy_trajectory": {
+    "steps": 20,
+    "model_days": 40,
+    "form_chan_pass_steps": 20,
+    "joint_feasible_steps_keff_le_1": 20,
+    "strict_subcritical_joint_steps": 20,
+    "supercritical_steps": 0,
+    "first_supercritical_step": null,
+    "first_form_chan_screen_fail_step": null,
+    "longest_joint_feasible_streak": 20,
+    "mean_keff": 0.99906421,
+    "max_keff": 0.9999969,
+    "min_keff": 0.9969488,
+    "mean_form_chan": 1.3766349999999998,
+    "max_form_chan": 1.3991,
+    "mean_form_bund": 1.9878200000000004,
+    "max_pmax_chan_kw": 7589.757,
+    "max_pmax_bund_kw": 958.2809
+  },
+  "beam2_trajectory": {
+    "steps": 20,
+    "model_days": 40,
+    "form_chan_pass_steps": 20,
+    "joint_feasible_steps_keff_le_1": 20,
+    "strict_subcritical_joint_steps": 20,
+    "supercritical_steps": 0,
+    "first_supercritical_step": null,
+    "first_form_chan_screen_fail_step": null,
+    "longest_joint_feasible_streak": 20,
+    "mean_keff": 0.998854315,
+    "max_keff": 0.9999166,
+    "min_keff": 0.9969289,
+    "mean_form_chan": 1.365565,
+    "max_form_chan": 1.3924,
+    "mean_form_bund": 1.95991415,
+    "max_pmax_chan_kw": 7553.234,
+    "max_pmax_bund_kw": 920.6268
+  },
+  "beam2_minus_greedy": {
+    "beam_minus_greedy_joint_feasible_steps": 0,
+    "beam_minus_greedy_strict_subcritical_steps": 0,
+    "beam_minus_greedy_form_chan_pass_steps": 0,
+    "beam_minus_greedy_mean_keff": -0.00020989500000001549,
+    "beam_minus_greedy_max_keff": -8.02999999999221e-05,
+    "beam_minus_greedy_mean_form_chan": -0.011069999999999913,
+    "beam_minus_greedy_longest_joint_streak": 0
+  },
+  "greedy_candidate_pool": {
+    "evaluations": 240,
+    "form_chan_pass": 168,
+    "joint_feasible_keff_le_1": 149,
+    "strict_subcritical_joint": 149,
+    "mean_keff": 0.9989555879166667,
+    "mean_form_chan": 1.3859429166666668,
+    "max_keff": 1.000379,
+    "max_form_chan": 1.5179
+  },
+  "beam2_candidate_pool": {
+    "evaluations": 240,
+    "form_chan_pass": 182,
+    "joint_feasible_keff_le_1": 177,
+    "strict_subcritical_joint": 177,
+    "mean_keff": 0.9987333933333334,
+    "mean_form_chan": 1.375485,
+    "max_keff": 1.000242,
+    "max_form_chan": 1.4561
+  },
+  "selected_greedy_path": [
+    {
+      "step": 1,
+      "model_day": 2,
+      "proposal_id": "SHARED_S001_ROOT_C01",
+      "channels": [
+        "H09",
+        "L10",
+        "O15",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9969488,
+      "form_chan": 1.3353,
+      "form_bund": 1.967605,
+      "pmax_chan_kw": 7243.591,
+      "pmax_bund_kw": 889.4651,
+      "checkpoint_sha256": "3f57f81a34fd5dfce930c9158b8711c51de37af08b247b05e1950b7905413d0e"
+    },
+    {
+      "step": 2,
+      "model_day": 4,
+      "proposal_id": "GREEDY_S002_N520e26fb0a4_C01",
+      "channels": [
+        "N09",
+        "N14",
+        "P07",
+        "R17"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        -8
+      ],
+      "keff": 0.9972964,
+      "form_chan": 1.3853,
+      "form_bund": 2.058795,
+      "pmax_chan_kw": 7514.507,
+      "pmax_bund_kw": 930.6884,
+      "checkpoint_sha256": "9e963e726486531c853afba0c37357f52ef876cf273c7c61156ed5b61acd78a3"
+    },
+    {
+      "step": 3,
+      "model_day": 6,
+      "proposal_id": "GREEDY_S003_N28540edf218_C01",
+      "channels": [
+        "H11",
+        "K16",
+        "O04",
+        "P09"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "keff": 0.9976094,
+      "form_chan": 1.3575,
+      "form_bund": 1.969559,
+      "pmax_chan_kw": 7363.747,
+      "pmax_bund_kw": 890.3488,
+      "checkpoint_sha256": "ffacde9273735738686f9fb88dd893c66597d06d83e1e4aab6f149642b93d568"
+    },
+    {
+      "step": 4,
+      "model_day": 8,
+      "proposal_id": "GREEDY_S004_N4b09cdbfe38_C01",
+      "channels": [
+        "J07",
+        "J16",
+        "M04",
+        "R10"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.997918,
+      "form_chan": 1.3791,
+      "form_bund": 2.038793,
+      "pmax_chan_kw": 7481.383,
+      "pmax_bund_kw": 921.646,
+      "checkpoint_sha256": "e6fe9cdf3c217b6ffd3fa8348e4614ccf307d922eb514c190034641463a35a18"
+    },
+    {
+      "step": 5,
+      "model_day": 10,
+      "proposal_id": "GREEDY_S005_Ne7490032114_C01",
+      "channels": [
+        "E12",
+        "F09",
+        "G18",
+        "O11"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "keff": 0.9981508,
+      "form_chan": 1.3692,
+      "form_bund": 1.961044,
+      "pmax_chan_kw": 7427.363,
+      "pmax_bund_kw": 886.4996,
+      "checkpoint_sha256": "df46ac5d1a7c88004dce96d08668d48edab40f818f1b9590b271b6aed338354b"
+    },
+    {
+      "step": 6,
+      "model_day": 12,
+      "proposal_id": "GREEDY_S006_Nd39c262a8f5_C01",
+      "channels": [
+        "G14",
+        "M17",
+        "Q05",
+        "Q14"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9984387,
+      "form_chan": 1.3811,
+      "form_bund": 2.003742,
+      "pmax_chan_kw": 7492.037,
+      "pmax_bund_kw": 905.801,
+      "checkpoint_sha256": "2d74c2eaf0c7f7cfda8070b1739908191620f91f050285ea882819b303f10e5b"
+    },
+    {
+      "step": 7,
+      "model_day": 14,
+      "proposal_id": "GREEDY_S007_Na1fedd6804b_C04",
+      "channels": [
+        "E13",
+        "E19",
+        "F15",
+        "G11"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        -8
+      ],
+      "keff": 0.9986179,
+      "form_chan": 1.3864,
+      "form_bund": 2.005373,
+      "pmax_chan_kw": 7520.513,
+      "pmax_bund_kw": 906.5387,
+      "checkpoint_sha256": "9b75126ecf4d80ffd76022214131aa8e8d0a857fcf92e30baf97a7bdefa2c7ff"
+    },
+    {
+      "step": 8,
+      "model_day": 16,
+      "proposal_id": "GREEDY_S008_N8b92c12f808_C03",
+      "channels": [
+        "K07",
+        "N06",
+        "U10",
+        "U13"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.9988073,
+      "form_chan": 1.3671,
+      "form_bund": 2.008902,
+      "pmax_chan_kw": 7416.314,
+      "pmax_bund_kw": 908.1337,
+      "checkpoint_sha256": "8c41808af74df2933e696f99038f78acd5743953693f5e967f3bce08f2a84091"
+    },
+    {
+      "step": 9,
+      "model_day": 18,
+      "proposal_id": "GREEDY_S009_Nf428cdacdc8_C09",
+      "channels": [
+        "H05",
+        "J13",
+        "L14",
+        "P18"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "keff": 0.9990769,
+      "form_chan": 1.387,
+      "form_bund": 1.924936,
+      "pmax_chan_kw": 7524.13,
+      "pmax_bund_kw": 870.1765,
+      "checkpoint_sha256": "b9710759b69abb8ec27901946be15bcee2e7f92f341d321748fedd0e8e08de0a"
+    },
+    {
+      "step": 10,
+      "model_day": 20,
+      "proposal_id": "GREEDY_S010_N1d1f7d0e231_C01",
+      "channels": [
+        "J15",
+        "P13",
+        "R08",
+        "S15"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        8
+      ],
+      "keff": 0.9993345,
+      "form_chan": 1.3893,
+      "form_bund": 1.917972,
+      "pmax_chan_kw": 7536.411,
+      "pmax_bund_kw": 867.0286,
+      "checkpoint_sha256": "13099e7eefa1717ee336d1e152b2d264996d7e4d6991f5ccb2c675c0e8362e65"
+    },
+    {
+      "step": 11,
+      "model_day": 22,
+      "proposal_id": "GREEDY_S011_N297af63544e_C01",
+      "channels": [
+        "H08",
+        "K13",
+        "M02",
+        "R09"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        -8
+      ],
+      "keff": 0.9995782,
+      "form_chan": 1.3864,
+      "form_bund": 1.972625,
+      "pmax_chan_kw": 7520.684,
+      "pmax_bund_kw": 891.7346,
+      "checkpoint_sha256": "08328f90456761c57f185c41a671b7a4a7adbb88c9c230c5f09aff5c53c3ac5c"
+    },
+    {
+      "step": 12,
+      "model_day": 24,
+      "proposal_id": "GREEDY_S012_N9a28e3f4be6_C08",
+      "channels": [
+        "D15",
+        "F04",
+        "K08",
+        "Q16"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "keff": 0.9997593,
+      "form_chan": 1.385,
+      "form_bund": 1.933554,
+      "pmax_chan_kw": 7513.378,
+      "pmax_bund_kw": 874.0723,
+      "checkpoint_sha256": "27367d997e38337c1aa2a6ecc398b6070516aeb119fb07c6ccf5e9b3c68a18b8"
+    },
+    {
+      "step": 13,
+      "model_day": 26,
+      "proposal_id": "GREEDY_S013_Ne8b58a17446_C07",
+      "channels": [
+        "G16",
+        "K04",
+        "N05",
+        "O01"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "keff": 0.9999718,
+      "form_chan": 1.3978,
+      "form_bund": 2.119833,
+      "pmax_chan_kw": 7582.793,
+      "pmax_bund_kw": 958.2809,
+      "checkpoint_sha256": "6f9dac0e3b08bab195c592a5758c104133154ac6f8206e5f09aef0d8571f162a"
+    },
+    {
+      "step": 14,
+      "model_day": 28,
+      "proposal_id": "GREEDY_S014_N3935958f4c6_C05",
+      "channels": [
+        "B06",
+        "J02",
+        "K18",
+        "L16"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.9999415,
+      "form_chan": 1.3741,
+      "form_bund": 2.0471,
+      "pmax_chan_kw": 7453.898,
+      "pmax_bund_kw": 925.4015,
+      "checkpoint_sha256": "f9332afc248db647f424cee2a8fc22892085fde12975bbcd1aff8e7977228f63"
+    },
+    {
+      "step": 15,
+      "model_day": 30,
+      "proposal_id": "GREEDY_S015_Nceda828ee89_C09",
+      "channels": [
+        "C09",
+        "E10",
+        "J21",
+        "S13"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.9999969,
+      "form_chan": 1.3725,
+      "form_bund": 2.015123,
+      "pmax_chan_kw": 7445.529,
+      "pmax_bund_kw": 910.946,
+      "checkpoint_sha256": "3015fece8e65ec799fdc7e1314fb21fb0f25da45921e7a97dad79980ab93507c"
+    },
+    {
+      "step": 16,
+      "model_day": 32,
+      "proposal_id": "GREEDY_S016_N98ae82f0ec8_C06",
+      "channels": [
+        "C07",
+        "E17",
+        "P16",
+        "U14"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        -8
+      ],
+      "keff": 0.9999884,
+      "form_chan": 1.3841,
+      "form_bund": 2.00149,
+      "pmax_chan_kw": 7508.25,
+      "pmax_bund_kw": 904.783,
+      "checkpoint_sha256": "ffa1f1a232cfb3a5d615b8337e691817d43dbade4d9af06e000cb0305b7dd445"
+    },
+    {
+      "step": 17,
+      "model_day": 34,
+      "proposal_id": "GREEDY_S017_N9391f77aa9a_C05",
+      "channels": [
+        "D19",
+        "M14",
+        "T12",
+        "U11"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "keff": 0.9999778,
+      "form_chan": 1.3806,
+      "form_bund": 1.967089,
+      "pmax_chan_kw": 7489.125,
+      "pmax_bund_kw": 889.232,
+      "checkpoint_sha256": "bfb2a2dd13a8cf8d0b4687bb23a5875db4fa19ceb69648abc760460034e79a87"
+    },
+    {
+      "step": 18,
+      "model_day": 36,
+      "proposal_id": "GREEDY_S018_N712c5740d90_C05",
+      "channels": [
+        "B10",
+        "K09",
+        "N22",
+        "O06"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9999323,
+      "form_chan": 1.354,
+      "form_bund": 1.947974,
+      "pmax_chan_kw": 7344.8,
+      "pmax_bund_kw": 880.5911,
+      "checkpoint_sha256": "f902771cf869ca9f0fae2f972c113a012ff62fc67ce3cc2b066d04858c3d9699"
+    },
+    {
+      "step": 19,
+      "model_day": 38,
+      "proposal_id": "GREEDY_S019_Nde498df9667_C06",
+      "channels": [
+        "D05",
+        "L20",
+        "N16",
+        "S06"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9999596,
+      "form_chan": 1.3991,
+      "form_bund": 1.948076,
+      "pmax_chan_kw": 7589.757,
+      "pmax_bund_kw": 880.6371,
+      "checkpoint_sha256": "f8285111f3906ca48c1b639fedc9e4daa7bcc719b530d06c066a94f0384652a0"
+    },
+    {
+      "step": 20,
+      "model_day": 40,
+      "proposal_id": "GREEDY_S020_Nb5305056dd4_C08",
+      "channels": [
+        "D07",
+        "M07",
+        "M11",
+        "V17"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9999797,
+      "form_chan": 1.3618,
+      "form_bund": 1.946815,
+      "pmax_chan_kw": 7387.071,
+      "pmax_bund_kw": 880.0673,
+      "checkpoint_sha256": "75c09ae3f832664967ddef557acb6d3f1bc6a627b0fff105d6872ad21c2e715c"
+    }
+  ],
+  "selected_beam2_path": [
+    {
+      "step": 1,
+      "model_day": 2,
+      "proposal_id": "SHARED_S001_ROOT_C12",
+      "channels": [
+        "H09",
+        "M17",
+        "O04",
+        "R10"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.9969289,
+      "form_chan": 1.3078,
+      "form_bund": 1.962595,
+      "pmax_chan_kw": 7094.103,
+      "pmax_bund_kw": 887.2006,
+      "checkpoint_sha256": "0582e0a27ef9f79b64b3644091b164049123fa44198326e7bb818068b778f926"
+    },
+    {
+      "step": 2,
+      "model_day": 4,
+      "proposal_id": "BEAM_S002_Nd974568ec30_C01",
+      "channels": [
+        "L10",
+        "N09",
+        "N14",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "keff": 0.9973116,
+      "form_chan": 1.3509,
+      "form_bund": 1.949269,
+      "pmax_chan_kw": 7328.125,
+      "pmax_bund_kw": 881.1766,
+      "checkpoint_sha256": "97dabc5cd066738af9d468458d22c3f0c494baf61f53d965d26e073e04de8f9f"
+    },
+    {
+      "step": 3,
+      "model_day": 6,
+      "proposal_id": "BEAM_S003_Ne330d136019_C01",
+      "channels": [
+        "H11",
+        "K16",
+        "M02",
+        "O11"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "keff": 0.9975535,
+      "form_chan": 1.3652,
+      "form_bund": 1.947257,
+      "pmax_chan_kw": 7405.495,
+      "pmax_bund_kw": 880.2667,
+      "checkpoint_sha256": "f1a34d175c347e95f6befae0f4c99f87c5a7a6be0a449b8680a86bfd2877357f"
+    },
+    {
+      "step": 4,
+      "model_day": 8,
+      "proposal_id": "BEAM_S004_N6ef6e2d1771_C06",
+      "channels": [
+        "E12",
+        "E13",
+        "G18",
+        "J16"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "keff": 0.9978325,
+      "form_chan": 1.346,
+      "form_bund": 1.964901,
+      "pmax_chan_kw": 7301.752,
+      "pmax_bund_kw": 888.243,
+      "checkpoint_sha256": "7d72f8e2649b557150aeab7ed6fe3963cea236d233cc717e1ba96ce9795cbc39"
+    },
+    {
+      "step": 5,
+      "model_day": 10,
+      "proposal_id": "BEAM_S005_Nf6a708b9408_C01",
+      "channels": [
+        "J07",
+        "O15",
+        "Q05",
+        "R17"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9980536,
+      "form_chan": 1.3816,
+      "form_bund": 1.957213,
+      "pmax_chan_kw": 7494.71,
+      "pmax_bund_kw": 884.7676,
+      "checkpoint_sha256": "45baf32c3d55adf44b57e115d9f182d3373c90d71d574a56e55d6464829dd419"
+    },
+    {
+      "step": 6,
+      "model_day": 12,
+      "proposal_id": "BEAM_S006_N57662171bd8_C01",
+      "channels": [
+        "J13",
+        "K07",
+        "N06",
+        "Q14"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9983696,
+      "form_chan": 1.36,
+      "form_bund": 1.935878,
+      "pmax_chan_kw": 7377.694,
+      "pmax_bund_kw": 875.123,
+      "checkpoint_sha256": "d0dd386088442ec6782ebf57f39c7be3473f0051e851e5e40e6e97958fafb6ef"
+    },
+    {
+      "step": 7,
+      "model_day": 14,
+      "proposal_id": "BEAM_S007_Nd90bde97f39_C04",
+      "channels": [
+        "E19",
+        "F15",
+        "H08",
+        "J19"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        -8
+      ],
+      "keff": 0.9985635,
+      "form_chan": 1.3777,
+      "form_bund": 2.024169,
+      "pmax_chan_kw": 7473.318,
+      "pmax_bund_kw": 915.0355,
+      "checkpoint_sha256": "28b44e576e59b3b8b2e6f937170e0f66bdb53bbf361552356623c08b6d1f2efd"
+    },
+    {
+      "step": 8,
+      "model_day": 16,
+      "proposal_id": "BEAM_S008_N5b7b6448636_C01",
+      "channels": [
+        "F09",
+        "L14",
+        "P07",
+        "P09"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "keff": 0.9988742,
+      "form_chan": 1.3781,
+      "form_bund": 1.925545,
+      "pmax_chan_kw": 7475.876,
+      "pmax_bund_kw": 870.4517,
+      "checkpoint_sha256": "58644e4be02044759f17587a494654d1407bced1aeb628556e429b28393d2a84"
+    },
+    {
+      "step": 9,
+      "model_day": 18,
+      "proposal_id": "BEAM_S009_Na7dda5ca096_C05",
+      "channels": [
+        "H05",
+        "J21",
+        "P13",
+        "R08"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "keff": 0.9989913,
+      "form_chan": 1.3629,
+      "form_bund": 1.975117,
+      "pmax_chan_kw": 7393.018,
+      "pmax_bund_kw": 892.861,
+      "checkpoint_sha256": "4148dc0e98140b7194db5f50ac151132552561be0e182beb87b5bfb0d2e04fc5"
+    },
+    {
+      "step": 10,
+      "model_day": 20,
+      "proposal_id": "BEAM_S010_Na14af100704_C04",
+      "channels": [
+        "B10",
+        "C09",
+        "C17",
+        "U14"
+      ],
+      "directions": [
+        -8,
+        -8,
+        -8,
+        -8
+      ],
+      "keff": 0.9988973,
+      "form_chan": 1.3687,
+      "form_bund": 1.967093,
+      "pmax_chan_kw": 7424.78,
+      "pmax_bund_kw": 889.2336,
+      "checkpoint_sha256": "9dbfd21da3dde0c89b36238dd2f8dfcfb14d15384460e09726bdace151bd9725"
+    },
+    {
+      "step": 11,
+      "model_day": 22,
+      "proposal_id": "BEAM_S011_N7804f6ab58e_C05",
+      "channels": [
+        "B06",
+        "M04",
+        "P18",
+        "U10"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        -8
+      ],
+      "keff": 0.9989649,
+      "form_chan": 1.3449,
+      "form_bund": 1.971778,
+      "pmax_chan_kw": 7295.869,
+      "pmax_bund_kw": 891.3519,
+      "checkpoint_sha256": "d113c9c1d2264c3cca7d2d99afd49ebf543938af1cd000bdfeb3796dde602366"
+    },
+    {
+      "step": 12,
+      "model_day": 24,
+      "proposal_id": "BEAM_S012_N8b82c1dda62_C01",
+      "channels": [
+        "G14",
+        "J15",
+        "K04",
+        "M07"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "keff": 0.9992908,
+      "form_chan": 1.3831,
+      "form_bund": 2.036538,
+      "pmax_chan_kw": 7502.775,
+      "pmax_bund_kw": 920.6268,
+      "checkpoint_sha256": "d4320ba0f4d7f4eb27c351cf7e47e366ebf67e8b529ba7a49732d28f2459baed"
+    },
+    {
+      "step": 13,
+      "model_day": 26,
+      "proposal_id": "BEAM_S013_N7adba5268f3_C06",
+      "channels": [
+        "D19",
+        "K18",
+        "O01",
+        "S15"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "keff": 0.9991553,
+      "form_chan": 1.3317,
+      "form_bund": 1.945099,
+      "pmax_chan_kw": 7224.119,
+      "pmax_bund_kw": 879.2911,
+      "checkpoint_sha256": "6e2b784596ea8069a769f3f291100da3a1365e6cc4e5b3e3a4f16b89f7d883ea"
+    },
+    {
+      "step": 14,
+      "model_day": 28,
+      "proposal_id": "BEAM_S014_Ndc96c243730_C05",
+      "channels": [
+        "K13",
+        "M09",
+        "Q16",
+        "U15"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.9993932,
+      "form_chan": 1.3536,
+      "form_bund": 1.91315,
+      "pmax_chan_kw": 7342.852,
+      "pmax_bund_kw": 864.8484,
+      "checkpoint_sha256": "cb003d7a83217214035625e11e51badee943ecf6094ce766f9ecfdcb0eb24ed9"
+    },
+    {
+      "step": 15,
+      "model_day": 30,
+      "proposal_id": "BEAM_S015_N0b97d64d42b_C01",
+      "channels": [
+        "K08",
+        "N16",
+        "N21",
+        "O10"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        -8
+      ],
+      "keff": 0.9996074,
+      "form_chan": 1.3924,
+      "form_bund": 1.943807,
+      "pmax_chan_kw": 7553.234,
+      "pmax_bund_kw": 878.7075,
+      "checkpoint_sha256": "03d46a69b86bd4a30ccdc743249319202f3f388556d35e03302ab90fa2611376"
+    },
+    {
+      "step": 16,
+      "model_day": 32,
+      "proposal_id": "BEAM_S016_Nf3d9d4e8991_C06",
+      "channels": [
+        "E10",
+        "J04",
+        "L16",
+        "T12"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "keff": 0.999705,
+      "form_chan": 1.3877,
+      "form_bund": 1.957653,
+      "pmax_chan_kw": 7527.866,
+      "pmax_bund_kw": 884.9664,
+      "checkpoint_sha256": "86ad82dd810e9689aa03c24e1037cc1f03e3fea991f8598c9a4080a9de85837b"
+    },
+    {
+      "step": 17,
+      "model_day": 34,
+      "proposal_id": "BEAM_S017_N2fefaaa76b6_C01",
+      "channels": [
+        "G11",
+        "K10",
+        "U11",
+        "U13"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        8
+      ],
+      "keff": 0.9998999,
+      "form_chan": 1.3779,
+      "form_bund": 1.900088,
+      "pmax_chan_kw": 7474.463,
+      "pmax_bund_kw": 858.9438,
+      "checkpoint_sha256": "d1dc1d7bab6c2f738d9e541cb1158567eafa05a4b8fd3b9792f4a7b1b4f263b3"
+    },
+    {
+      "step": 18,
+      "model_day": 36,
+      "proposal_id": "BEAM_S018_N3693a1bd48f_C06",
+      "channels": [
+        "N05",
+        "N22",
+        "Q11",
+        "R03"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "keff": 0.9999166,
+      "form_chan": 1.3919,
+      "form_bund": 1.993247,
+      "pmax_chan_kw": 7550.378,
+      "pmax_bund_kw": 901.0568,
+      "checkpoint_sha256": "1b347a97b5d52b20629d38c8ca2d5fd07209c6ba7cc6d40aca4641ecd8556d59"
+    },
+    {
+      "step": 19,
+      "model_day": 38,
+      "proposal_id": "BEAM_S019_N436e2a5ef27_C03",
+      "channels": [
+        "D15",
+        "J02",
+        "R09",
+        "V17"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "keff": 0.9998907,
+      "form_chan": 1.3808,
+      "form_bund": 1.974128,
+      "pmax_chan_kw": 7490.598,
+      "pmax_bund_kw": 892.4141,
+      "checkpoint_sha256": "a12b6fc36c92bbae0faed647723a2fd91b1cd0c318703e0137e89e338824cd34"
+    },
+    {
+      "step": 20,
+      "model_day": 40,
+      "proposal_id": "BEAM_S020_N1bc7e8cebe6_C04",
+      "channels": [
+        "A11",
+        "D07",
+        "E07",
+        "P14"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "keff": 0.9998865,
+      "form_chan": 1.3684,
+      "form_bund": 1.953758,
+      "pmax_chan_kw": 7423.075,
+      "pmax_bund_kw": 883.2056,
+      "checkpoint_sha256": "ceb06a3efac8ec69aed6022d0a3376074609afdff052ea49019d29026efd389a"
+    }
+  ],
+  "final_beam2_frontier": [
+    {
+      "node_id": "N29defaa1dabbe27aa621",
+      "last_step_keff": 0.9998865,
+      "last_step_form_chan": 1.3684,
+      "last_step_checkpoint_sha256": "ceb06a3efac8ec69aed6022d0a3376074609afdff052ea49019d29026efd389a"
+    },
+    {
+      "node_id": "N9970a7bc596ecdb33acf",
+      "last_step_keff": 0.9998796,
+      "last_step_form_chan": 1.3912,
+      "last_step_checkpoint_sha256": "7b1e15cd8e76efc7818736fbcb4976fc2ecb779df34aa0c3de98b6e8368c7f8d"
+    }
+  ]
+}

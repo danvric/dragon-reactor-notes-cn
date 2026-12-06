@@ -1,0 +1,39 @@
+{
+  "schema": "stage9-gate3-backup-v1",
+  "files": {
+    "data/Candu6_proc/SetBurnup.c2m": {
+      "exists": true,
+      "bytes": 102876,
+      "sha256": "5def67be80e094c4504e75cb7429dfbd317b954bbc6e9c1565d3d41ab3d7df52",
+      "mode": 511,
+      "backup_copy": "data/Candu6_proc/SetBurnup.c2m"
+    },
+    "data/Candu6.x2m": {
+      "exists": true,
+      "bytes": 314813,
+      "sha256": "694bcffbb47f1229e8ad917f2d755c705bbfda1f3bb4a8f1674c238938164f6b",
+      "mode": 511,
+      "backup_copy": "data/Candu6.x2m"
+    },
+    "Candu6.x2m": {
+      "exists": true,
+      "bytes": 314813,
+      "sha256": "694bcffbb47f1229e8ad917f2d755c705bbfda1f3bb4a8f1674c238938164f6b",
+      "mode": 511,
+      "backup_copy": "Candu6.x2m"
+    },
+    "Linux_x86_64/Candu6.result": {
+      "exists": true,
+      "bytes": 3801555,
+      "sha256": "4f46a57f82a5720dd0d494308dd3e91c3db3df34e156f70e6a2208b80b267ab0",
+      "mode": 511,
+      "backup_copy": "Linux_x86_64/Candu6.result"
+    },
+    "FMSCPTI": {
+      "exists": false
+    },
+    "FMSCPTO": {
+      "exists": false
+    }
+  }
+}

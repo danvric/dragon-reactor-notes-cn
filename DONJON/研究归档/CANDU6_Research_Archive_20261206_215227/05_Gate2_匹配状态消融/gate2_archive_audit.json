@@ -1,0 +1,20 @@
+{
+  "schema": "stage8-gate2-archive-audit-v1",
+  "complete": true,
+  "planned_evaluations": 192,
+  "audited_candidate_rows": 192,
+  "checkpoint_files_verified": 192,
+  "burn_vector_files_verified": 192,
+  "raw_output_pairs_verified": 192,
+  "working_file_restoration_pass": true,
+  "maximum_recomputed_metric_differences": {
+    "keff": 0.0,
+    "form_chan": 0.0,
+    "form_bund": 0.0,
+    "pmax_chan_kw": 0.0,
+    "pmax_bund_kw": 0.0,
+    "form_chan_getval": 0.0
+  },
+  "errors": [],
+  "interpretation": "Offline archive integrity check only; it does not rerun DONJON or validate plant safety."
+}

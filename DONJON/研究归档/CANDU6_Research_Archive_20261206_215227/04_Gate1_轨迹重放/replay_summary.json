@@ -1,0 +1,15 @@
+{
+  "schema": "stage7-selected-trajectory-replay-summary-v1",
+  "completed_steps": 180,
+  "target_steps": 180,
+  "model_days_completed": 360,
+  "metric_match_steps": 180,
+  "checkpoint_sha_exact_match_steps": 180,
+  "checkpoint_size_exact_match_steps": 180,
+  "max_abs_keff_difference": 0.0,
+  "max_abs_form_chan_difference": 0.0,
+  "first_checkpoint_sha_mismatch_step": null,
+  "first_metric_mismatch_step": null,
+  "failure": null,
+  "interpretation": "A complete 180/180 metric match supports numerical replay of the archived selected path. Exact FMAP SHA matches provide stronger byte-level checkpoint evidence; SHA differences must be investigated even when printed metrics match. This replay is not a plant-safety validation."
+}

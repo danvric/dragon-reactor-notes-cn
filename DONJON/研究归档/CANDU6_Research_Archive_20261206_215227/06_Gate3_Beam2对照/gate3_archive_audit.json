@@ -1,0 +1,24 @@
+{
+  "schema": "stage9-gate3-beam2-audit-v1",
+  "complete": true,
+  "planned_steps": 20,
+  "completed_steps": 20,
+  "planned_donjon_invocations": 468,
+  "audited_candidate_rows": 468,
+  "donjon_invocation_attempts": 469,
+  "recovered_failed_attempts": 1,
+  "checkpoint_files_verified": 468,
+  "burn_vector_files_verified": 468,
+  "raw_output_pairs_verified": 468,
+  "working_file_restoration_pass": true,
+  "max_recomputed_metric_differences": {
+    "keff": 0.0,
+    "form_chan": 0.0,
+    "form_chan_getval": 0.0,
+    "form_bund": 0.0,
+    "pmax_chan_kw": 0.0,
+    "pmax_bund_kw": 0.0
+  },
+  "errors": [],
+  "interpretation": "Offline archive/proposal/path integrity check; it does not rerun DONJON or validate plant safety."
+}

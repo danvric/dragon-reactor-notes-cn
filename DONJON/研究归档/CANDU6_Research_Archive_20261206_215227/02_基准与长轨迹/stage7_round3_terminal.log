@@ -1,0 +1,15 @@
+========== Stage 7 / Round 3: paired expanded-pool dynamic search ==========
+DONJON root=/mnt/e/Programming/Ubuntu22/Version5.0/Donjon
+Initial state SHA256=5def67be80e094c4504e75cb7429dfbd317b954bbc6e9c1565d3d41ab3d7df52
+v16 source blob=c3f6f30c271e4186006a34ebfbc860e60bd7674c; v16 CSV blob=efbd5d29d787a302ced70a7b68ebe04556b6472b
+Physics: fixed LZC; per step 0.8 DAY -> 4-channel REFUEL -> 1.2 DAY; 180 steps/360 days.
+Paired budget: first 6 proposals reproduce Stage 6; next 6 use top-60 pool and heat sum >= 0.60 of top-4 sum.
+Total budget: 12 candidates/step; maximum 2160 fresh DONJON calls.
+Selection: PPF<=1.3999 first; then Keff<=1 and maximize from below. No PPF proxy feasibility filter.
+Resume: completed_steps=0/180
+
+STEP 001/180 day=2 | core_pool=30 core_combos=1401 | candidates=12 (6+6)
+  cand 01 v16-proxy-highK            K=0.9969821 PPF=1.4122 ppf-infeasible                 | L10 N14 O15 Q12
+  cand 02 v16-proxy-lowK             K=0.9963299 PPF=1.3136 feasible-subcritical           | E19 N22 O01 V17
+  cand 03 current-hot4               K=0.9968243 PPF=1.3286 feasible-subcritical           | L10 N14 U10 U13
+  cand 04 current-cool-window        K=0.9967383 PPF=1.3010 feasible-subcritical           | E12 E19 G18 M02
