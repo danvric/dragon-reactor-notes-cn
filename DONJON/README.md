@@ -1,221 +1,51 @@
-# CANDU-6 连续换料优化 · 操作手册
+# CANDU-6 连续换料优化研究
 
-用 DONJON 做 CANDU-6 长周期连续换料优化。下面按顺序做，一步一条命令。
+**研究状态：Gate 0、Gate 1、Gate 2、Gate 3 的预定计算实验已全部完成（2026-12-06）。**
 
-> **先看这里（30 秒选路线）**
->
-> - 想要结论、现在做到哪一步 → [`项目总览.md`](./项目总览.md)
-> - 想从头复现本轮结果 → [`换料闭环/复现指南.md`](./换料闭环/复现指南.md)
-> - 想知道每条结论凭什么 → [`换料闭环/证据表.md`](./换料闭环/证据表.md)
-> - 想看每个阶段干了什么 → [`SOMESTUFFS/README.md`](./SOMESTUFFS/README.md)
-> - 只想照着敲命令 → 往下看本文档
->
-> 本文档一~七节是**前 8 个阶段**（单周期 PSO/GA/DBO、多步串联、旧 BP 闭环）；
-> **本轮 v11~v17 的最新结果在 `换料闭环/`，直接看第八节。**
+本目录保存 CANDU-6 / DONJON 相关的学习材料、早期算法探索、闭环换料代码和研究证据。现在进入资料归档、结果统计复核和论文撰写阶段；不再安排新的 DONJON Gate。
 
+## 推荐阅读顺序
 
----
+1. [项目总览](./项目总览.md)：研究问题、范围、关键结果和局限。
+2. [研究口径与实验总表](./研究归档/研究口径与实验总表.md)：Gate 0–3 的最终结果、预算和统计口径。
+3. [证据表](./换料闭环/证据表.md)：各阶段结论对应的证据和复核记录。
+4. [研究归档说明](./研究归档/README.md)：本地资料如何整理、哪些文件进 GitHub、哪些大文件留在本地。
+5. [历史阶段索引](./SOMESTUFFS/README.md)：早期探索与负结果记录。
 
-## 一、先确认这三样在
+## 当前研究主线
 
-- DONJON 5 装好，`~/Version5_evn/Donjon/` 里有 `rdonjon`
-- 官方算例在：`data/Candu6.x2m`
-- Python 3 装好
+| 阶段 | 目的 | 最终证据 | 状态 |
+|---|---|---|---|
+| Gate 0 | 确认历史 MAX/AVG 与 DONJON POWER 字段的对应关系 | 同一次 DONJON 计算中 MAX/AVG 对 FORM-CHAN，并区分 FORM-BUND | 完成 |
+| Gate 1 | 重放 Round 3 已选 180 步动作，验证完整状态续算 | 180/180 指标匹配；180/180 完整 FMAP SHA 匹配 | 完成 |
+| Gate 2 | 在匹配父状态上做 2×2 候选池/热度阈值消融 | 8 × 4 × 6 = 192 次评价；17/192 联合可行 | 完成 |
+| Gate 3 | 等预算比较单步 Greedy 与 Beam-2 有限前瞻 | 468 条候选归档；两组主要终点均 20/20 联合可行，主要终点持平 | 完成 |
 
-装 Python 库：
+## 目录结构
 
-```bash
-python3 -m pip install numpy pandas matplotlib
-```
+- 研究归档/：Gate 0–3 的证据归档入口、归档清单和统计口径。完整 FMAP 检查点不放 GitHub，见此目录说明。
+- 换料闭环/：v11–v17 历史闭环算法、CSV、多起点结果、绘图、探针与旧版本代码。
+- 状态续算/：早期 4560 项燃耗场导出/写回方法、验证脚本与原始材料。
+- 自动化/、DBO/、禁忌搜索/：早期单步算法对照及配套代码。
+- 多时间步/：早期多时间步与 BP 代理闭环。
+- SOMESTUFFS/：按研究阶段保存的历史记录和原始材料。
+- check_env.py、channels_list.txt：早期实验环境检查与通道清单。
 
----
+## 科学口径（必须统一）
 
-## 二、放文件（只做一次）
+- 历史脚本/CSV 中的 PPF、MAX/AVG 字段，在 Gate 0 后按 FORM-CHAN 解读；不得直接改称 CANDU CPPF。
+- FORM-CHAN（通道功率形状因子）与 FORM-BUND（束功率形状因子）是不同物理量。
+- FORM-CHAN ≤ 1.3999 是项目筛选阈值；Keff ≤ 1.0 是本研究的次临界筛选条件。两者都不是机组许可限值或完整核安全判据。
+- 当前模型采用固定 LZC；研究结果不构成动态 LZC 控制验证、热工水力耦合验证或真实机组运行建议。
+- Gate 3 是单随机种子、20 步 pilot。Beam-2 的候选池通过数较多，但两种方法的选中轨迹主要终点持平；不能宣称 Beam-2 已被证明普遍优越。
+- 360 model-days 不自动等同于 360 EFPD。
 
-把第一行的路径换成你自己的仓库路径，然后整段粘贴：
+## 历史文件使用说明
 
-```bash
-cd ~/Version5_evn/Donjon
-REPO=/你的仓库路径/DONJON
-cp -r $REPO/自动化 .
-cp -r $REPO/DBO .
-cp -r $REPO/多时间步 .
-cp $REPO/channels_list.txt .
-cp $REPO/check_env.py .
-cp $REPO/requirements.txt .
-cp $REPO/SOMESTUFFS/Material/BP/dataset.csv 多时间步/ai_accelerator/
-cp $REPO/SOMESTUFFS/Material/BP/weights.npz 多时间步/ai_accelerator/
-cp data/Candu6.x2m data/Candu6.x2m.bak
-```
+旧目录与旧脚本用于保留研究演变、负结果和可复核的历史材料。它们不一定代表当前完整实验流程；不要把旧 README 中的旧指标名称、旧安全表述或旧代理假设直接带入论文。最新证据以 研究归档/ 中的最终归档清单和审计结果为准。
 
-仓库里没有 `channels_list.txt` 时，上面那条换成：
+## 数据保存约定
 
-```bash
-python3 自动化/extract_from_c2m.py
-```
-
-**每开一个新终端，先执行这一行：**
-
-```bash
-export PYTHONPATH=$PWD/自动化:$PWD/多时间步/ai_accelerator:$PWD/多时间步/Continuous_360
-```
-
----
-
-## 三、检查能不能跑
-
-```bash
-python3 check_env.py
-```
-
-全绿就往下走；有红字照红字做。
-
-```bash
-python3 -c "from auto_run import evaluate; print(evaluate(['U11','R20','P06','K07']))"
-```
-
-打印出 `(0.9961516, 1.2999, ...)` 就是通了，约 4 秒。
-
----
-
-## 四、跑实验
-
-都在 `~/Version5_evn/Donjon` 下执行。想跑哪个跑哪个。
-
-### 1. 单步 PSO（约 25 分钟）
-
-```bash
-python3 自动化/pso_optimizer.py
-```
-
-产出 `pso_history.csv`
-
-### 2. 单步 GA（约 25 分钟）
-
-```bash
-python3 自动化/ga_optimizer.py
-```
-
-产出 `ga_history.csv`
-
-### 3. 单步 DBO（约 25 分钟）
-
-```bash
-python3 DBO/dbo_optimizer.py
-```
-
-产出 `dbo_history.csv`
-
-### 4. 30 天多步模拟（约 8 分钟）
-
-```bash
-python3 多时间步/Continuous_360/main_360_pso.py
-```
-
-产出 `daily_optimization_history.csv`
-
-### 5. 360 天主结果（约 20 分钟）
-
-```bash
-python3 多时间步/ai_accelerator/main_360_pso.py
-```
-
-产出 `optimization_history_closedloop.csv`
-
-### 6. 出图
-
-```bash
-python3 多时间步/ai_accelerator/plot_results.py
-```
-
-产出 `final_360_days_result.png`
-
-### 7. 重训网络（只有换了 channels_list.txt 才做）
-
-```bash
-cd 多时间步/ai_accelerator
-python3 generate_dataset.py
-python3 train_bp.py
-cd ../..
-```
-
-产出 `dataset.csv`、`weights.npz`
-
----
-
-## 五、结果在哪看
-
-不跑也能看，都在 `DONJON/SOMESTUFFS/Material/`：
-
-- `BP/final_360_days_result.png` — 360 天最终图
-- `BP/optimization_history_closedloop.csv` — 180 步结果
-- `pso与ga的对比/Three_Algorithms_Comparison.png` — 三方对比图
-- `多时间步/daily_optimization_30days.png` — 30 天多步图
-
----
-
-## 六、报错怎么办
-
-- 找不到 `channels_list.txt`：把它拷到当前目录
-- 找不到 `./rdonjon`：你现在不在 `~/Version5_evn/Donjon` 里
-- `ModuleNotFoundError: dd_evaluator`：把 `generate_dataset.py` 第 6 行改成 `from auto_run import evaluate`
-- 图里中文是方框：把 `plot_results.py` 里的 `SimHei` 改成 `Noto Sans CJK SC`
-- 想停：`Ctrl+C`
-
----
-
-## 七、目录
-
-```
-换料闭环/          本轮主结果：180 步闭环（v11~v17）+ 图 + 证据 + 复现指南
-状态续算/          燃耗场导出/写回，"从第 n 步重算"从 15 分钟变 5 秒
-禁忌搜索/          上一阶段：禁忌搜索对照
-自动化/            单步：DONJON 驱动、PSO、GA、通道提取
-多时间步/
-  Continuous_360/  多步串联（纯 DONJON）
-  ai_accelerator/  旧 BP 代理 + 闭环（第 8 阶段结果）
-DBO/               蜣螂算法对照
-SOMESTUFFS/        每个阶段的记录与原始数据
-项目总览.md        结论、现状、还没做的事
-check_env.py       环境检查
-```
-
----
-
-## 八、本轮：换料闭环（v11~v17，主结果在这里）
-
-前面七节都是历史阶段。**本轮做的是"180 步逐步闭环"**：每 2 天换 4 个通道 × ±8 组件，
-硬约束 PPF ≤ 1.40，每一步的判定都由 DONJON 真算给出，不靠任何模型拍板。
-
-不依赖 `多时间步/`，也不依赖 `BP` 权重。把这三个文件拷到 Donjon 根目录即可：
-
-```bash
-cd ~/Version5_evn/Donjon
-cp $REPO/换料闭环/ai_loop17.py .
-cp $REPO/换料闭环/plot_v17.py .
-cp $REPO/换料闭环/channel_geom.json .
-```
-
-跑一条 180 步（约 65 分钟）：
-
-```bash
-python3 -u ai_loop17.py 180 3 4 1.400 1.400 1 1.385 7 6
-```
-
-`-u` 建议加，能实时看到每步的 Keff / PPF。最后那个数字是随机种子，
-换成 0~7 就得到 8 条不同路线。
-
-出图（Windows 上装了 matplotlib 也行）：
-
-```bash
-python plot_v17.py
-```
-
-**结果**（详见 [`换料闭环/多起点.md`](./换料闭环/多起点.md)）：
-
-- 8 条独立种子，**5 条 180 步全程 0 超线**，3 条各 1~2 步微超（最大 1.4102）
-- 主结果取 s6：PPF 均 1.3640 / 峰 1.3994，Keff 0.9968243 → 1.0035390
-- 同种子重跑（s0）与 v16 逐字段一致 → 结果可复现
-
-从零复现、要什么环境、怎么核对每条结论，看
-[`换料闭环/复现指南.md`](./换料闭环/复现指南.md) 和 [`换料闭环/证据表.md`](./换料闭环/证据表.md)。
+- 可放 GitHub：源代码、输入模板、CSV/JSON/JSONL、审计报告、实验参数、文档、较小的图表。
+- 不放 GitHub：DONJON 安装目录、运行二进制、完整 FMAP 二进制检查点、过大的原始日志包、论文草稿与投稿稿。
+- 大型 FMAP 文件由本地归档清单记录相对路径、字节数、SHA256 和已有审计记录；原件保存在本地备份。
