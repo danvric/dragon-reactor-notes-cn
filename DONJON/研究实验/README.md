@@ -41,6 +41,7 @@
 
 ## 运行器与测试
 
+- `stage1_single_step_algorithm_benchmark.py`：从资料库恢复的 Stage 1 四组单步基准运行器；设置与报告相符，但原执行时 SHA 未保存，不能证明逐字节同版。
 - `stage3_batch_experiment.py`：Stage 3 单步候选批量 DONJON runner（输入指纹与候选去重）。
 - `stage4d_full_fmap_checkpoint_audit.py`、`stage4_state_timing_audit.py`、`stage4f_ten_step_fmap_chain_audit.py`：状态时序审计与完整 FMAP 恢复验证。
 - `stage5_ga_bp_benchmark.py`：初态 GA/BP 实测。
