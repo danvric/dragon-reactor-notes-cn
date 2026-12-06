@@ -25,19 +25,14 @@ GitHub 保存可版本控制、便于同行审查的内容：
 
 使用 prepare_candu6_research_archive.py。先执行无 DONJON 调用的软件自检：
 
-\`\`\`bash
-python3 -m py_compile prepare_candu6_research_archive.py
-python3 -u prepare_candu6_research_archive.py --self-test-only
-\`\`\`
+    python3 -m py_compile prepare_candu6_research_archive.py
+    python3 -u prepare_candu6_research_archive.py --self-test-only
 
 然后从 DONJON 根目录盘点并复制证据。若要让程序直接把归档输出到本地 Git clone，可传入 --repo-root：
 
-\`\`\`bash
-python3 -u prepare_candu6_research_archive.py \\
-  --root /mnt/e/Programming/Ubuntu22/Version5.0/Donjon \\
-  --repo-root "/你的dragon-reactor-notes-cn本地克隆目录" \\
-  --include-raw-logs
-\`\`\`
+    python3 -u prepare_candu6_research_archive.py --root /mnt/e/Programming/Ubuntu22/Version5.0/Donjon --repo-root "/你的dragon-reactor-notes-cn本地克隆目录"
+
+默认不复制全部压缩原始日志，以避免仓库过大；失败候选日志仍会被保留。只有在明确需要整批压缩原始输出时，才额外添加 --include-raw-logs（默认上限 160 MiB）。
 
 默认归档程序只复制，不移动、删除或修改原始文件；运行结束必须人工检查 00_管理与清单/ 的 inventory、run registry、checkpoint registry 和 archive manifest。归档程序不自动 commit/push。确认后再用 Git 添加生成的归档子目录并推送。
 
