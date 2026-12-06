@@ -1,0 +1,6914 @@
+{
+  "schema": "stage5-ga-bp-benchmark-v1",
+  "source": "Stage 2 exact-state cache + parsed Stage 3 transcript + new DONJON calls",
+  "initial_state_sha256": "5def67be80e094c4504e75cb7429dfbd317b954bbc6e9c1565d3d41ab3d7df52",
+  "v16_blob_sha1": "c3f6f30c271e4186006a34ebfbc860e60bd7674c",
+  "v16_source_sha256": "f0282b17b7155065cd627804735e70aa848f1eda4ac348638bb2a7b953cfe1eb",
+  "stage2_cache_n_unique": 142,
+  "stage3_transcript_n_unique": 158,
+  "known_cache_n_unique": 300,
+  "stage3_transcript_sha256": "ac53fd889c306be1e953cec8d81ee26a3978372febecac481253e7231a209817",
+  "bp_training_scope": "fixed initial state; unordered 380-d action features; not a dynamic-state model",
+  "bp_cross_validation": {
+    "Keff": {
+      "mae": 1.260553902486472e-05,
+      "rmse": 1.6123225960061698e-05,
+      "spearman": 0.9893157618654682,
+      "true_min": 0.9964606,
+      "true_max": 0.9970136,
+      "oof_min": 0.9964830557423092,
+      "oof_max": 0.9969893101839965
+    },
+    "PPF": {
+      "mae": 0.014714233199568062,
+      "rmse": 0.018865502452809286,
+      "spearman": 0.7417031358225639,
+      "true_min": 1.2798,
+      "true_max": 1.4331,
+      "oof_min": 1.288917452910053,
+      "oof_max": 1.4090048543827105
+    },
+    "folds": 5,
+    "n_samples": 300,
+    "best_epochs": [
+      87,
+      162,
+      118,
+      61,
+      133
+    ]
+  },
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "budget_assignments_per_method_seed": 16,
+  "assignments": [
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "F09",
+        "N06",
+        "P07"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "J07",
+        "K07",
+        "O15",
+        "P09"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "J07",
+        "M17",
+        "P07",
+        "P09"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "J21",
+        "R17",
+        "U10"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "G18",
+        "M17",
+        "N06",
+        "P07"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "K16",
+        "P07",
+        "U15"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "J07",
+        "K07",
+        "P09"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "F09",
+        "N06",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "F09",
+        "G18",
+        "N06",
+        "U13"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "F09",
+        "J16",
+        "N06",
+        "R10"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "F09",
+        "K07",
+        "M17"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "L10",
+        "O15",
+        "P07"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "F09",
+        "K07",
+        "P07",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "H09",
+        "K07",
+        "M17",
+        "N06"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "K07",
+        "K16",
+        "M17",
+        "V17"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 11,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "F09",
+        "K07",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "E12",
+        "H11",
+        "N06",
+        "O01"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J21",
+        "O04",
+        "O15"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "E19",
+        "N06",
+        "P07",
+        "U13"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "E19",
+        "J07",
+        "K07",
+        "N09"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "J21",
+        "K16",
+        "O01",
+        "O15"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J21",
+        "K07",
+        "R10"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "N09",
+        "O04",
+        "O15"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J07",
+        "J21",
+        "N14"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "G18",
+        "J07",
+        "N14",
+        "P07"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J07",
+        "O04",
+        "V17"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J07",
+        "J16",
+        "O15"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "N06",
+        "N09",
+        "O15"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "N09",
+        "O15",
+        "P07",
+        "U10"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "F09",
+        "H11",
+        "N06",
+        "O15"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "J07",
+        "N06",
+        "O15",
+        "P07"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 22,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "L10",
+        "M17",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "J16",
+        "O01",
+        "O15",
+        "U15"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "M17",
+        "P09",
+        "R10",
+        "V17"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "J07",
+        "Q12",
+        "R17",
+        "U15"
+      ],
+      "directions": [
+        -8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "N09",
+        "R10",
+        "R17",
+        "U13"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 1
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "R10",
+        "R17",
+        "U13",
+        "U15"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "G18",
+        "N09",
+        "Q12",
+        "U13"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "N09",
+        "R10",
+        "R17"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "F09",
+        "G18",
+        "N09",
+        "R10"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 2
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J07",
+        "N09",
+        "U15"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "N09",
+        "R10",
+        "U13",
+        "V17"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "M02",
+        "R10",
+        "R17",
+        "U13"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "K16",
+        "N09",
+        "R10"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 3
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "H11",
+        "J07",
+        "N09",
+        "R10"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "H09",
+        "O15",
+        "R10",
+        "U15"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "F09",
+        "K07",
+        "M02",
+        "R10"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 33,
+      "method": "GA",
+      "channels": [
+        "J21",
+        "N09",
+        "N14",
+        "R10"
+      ],
+      "directions": [
+        -8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": null,
+      "predicted_ppf": null,
+      "generation": 4
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "L10",
+        "M17",
+        "N06"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969890685856626,
+      "predicted_ppf": 1.3843371169216123
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "M17",
+        "N06",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969873312760595,
+      "predicted_ppf": 1.4106379824566035
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "K16",
+        "L10",
+        "N06"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969798399075958,
+      "predicted_ppf": 1.3576092558460022
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "K16",
+        "L10",
+        "M17"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969757663542943,
+      "predicted_ppf": 1.3862581707357529
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "H09",
+        "M17",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969740455597711,
+      "predicted_ppf": 1.374654944038274
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "F09",
+        "H09",
+        "J07",
+        "M17"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": 0.9969737564597562,
+      "predicted_ppf": 1.4173460703679663
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "J07",
+        "M17",
+        "O15"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.996973269010706,
+      "predicted_ppf": 1.3912788203994364
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "K16",
+        "M17",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969728541335542,
+      "predicted_ppf": 1.375050367737964
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "F09",
+        "H09",
+        "N06",
+        "O15"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969707724396389,
+      "predicted_ppf": 1.3908434024344847
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "H11",
+        "K16",
+        "O15"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": 0.996970761143765,
+      "predicted_ppf": 1.3621185925517227
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "N06",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969707281307901,
+      "predicted_ppf": 1.3746496562633228
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "F09",
+        "H09",
+        "H11",
+        "K16"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969691238983662,
+      "predicted_ppf": 1.3914153483239768
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "N06",
+        "N09",
+        "O04",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969688717226113,
+      "predicted_ppf": 1.3613672090020412
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "J07",
+        "L10",
+        "N06"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.996968416087317,
+      "predicted_ppf": 1.3736467644234112
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "O04",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969676230998914,
+      "predicted_ppf": 1.3731833052502644
+    },
+    {
+      "seed": 11,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "K16",
+        "N09",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969674206443642,
+      "predicted_ppf": 1.3326301432457708
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "H09",
+        "N09",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969806621797723,
+      "predicted_ppf": 1.3783747857879374
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "L10",
+        "M17",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969802284816932,
+      "predicted_ppf": 1.3779244057953444
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "K16",
+        "L10",
+        "M17",
+        "N09"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969738840968937,
+      "predicted_ppf": 1.3714720954478095
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "K16",
+        "L10",
+        "M17",
+        "Q12"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969727917339565,
+      "predicted_ppf": 1.3786923545645409
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "H11",
+        "N06",
+        "O15"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969727538148915,
+      "predicted_ppf": 1.358670331500368
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "K16",
+        "M17",
+        "N06",
+        "O04"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969716079479365,
+      "predicted_ppf": 1.3838513143516293
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "H09",
+        "L10",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969714351476127,
+      "predicted_ppf": 1.3721056043438489
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "N09",
+        "N14",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969695095869978,
+      "predicted_ppf": 1.34043316929693
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "N06",
+        "N09",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.996968773751519,
+      "predicted_ppf": 1.35578816118116
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "K16",
+        "N09",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969686150025613,
+      "predicted_ppf": 1.3524582507077754
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "K16",
+        "N14",
+        "O04",
+        "O15"
+      ],
+      "directions": [
+        -8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": 0.996968065479955,
+      "predicted_ppf": 1.3770194240118276
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "N14",
+        "O15",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969657428831449,
+      "predicted_ppf": 1.3700126662555854
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "J07",
+        "N06",
+        "N14"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969649679565723,
+      "predicted_ppf": 1.345450597195043
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "K16",
+        "L10",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969644563178196,
+      "predicted_ppf": 1.3526149210585428
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "N09",
+        "O04",
+        "O15"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        8
+      ],
+      "predicted_keff": 0.9969639372452465,
+      "predicted_ppf": 1.3496167530706207
+    },
+    {
+      "seed": 22,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "N09",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969618886737519,
+      "predicted_ppf": 1.3562545168747455
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "L10",
+        "N06",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969798302693734,
+      "predicted_ppf": 1.3987811784176274
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "H09",
+        "J07",
+        "N09"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969768021894868,
+      "predicted_ppf": 1.3788028556074587
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "N06",
+        "N14",
+        "O04"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969752116508473,
+      "predicted_ppf": 1.364168562821574
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "H09",
+        "K16",
+        "L10"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        8
+      ],
+      "predicted_keff": 0.9969744955234244,
+      "predicted_ppf": 1.344261798023898
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "N14",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969724922450018,
+      "predicted_ppf": 1.3568016558448313
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "J16",
+        "K16",
+        "M17",
+        "N14"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969711141497092,
+      "predicted_ppf": 1.4220078093626793
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "F09",
+        "H09",
+        "J07",
+        "N09"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969708890349173,
+      "predicted_ppf": 1.4098053143917906
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "K16",
+        "N09"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969707575914342,
+      "predicted_ppf": 1.3540502694301608
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "N06",
+        "Q12"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969707281307901,
+      "predicted_ppf": 1.3746496562633228
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "K16",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969702639527134,
+      "predicted_ppf": 1.3751456698598212
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "H11",
+        "K16",
+        "N09"
+      ],
+      "directions": [
+        8,
+        8,
+        -8,
+        -8
+      ],
+      "predicted_keff": 0.9969694779666565,
+      "predicted_ppf": 1.3505376192263188
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "J07",
+        "L10",
+        "N09"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969663643381841,
+      "predicted_ppf": 1.3678356577840034
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H11",
+        "J07",
+        "N06",
+        "N14"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969649679565723,
+      "predicted_ppf": 1.345450597195043
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "E12",
+        "F09",
+        "H11",
+        "M17"
+      ],
+      "directions": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.9969647151210435,
+      "predicted_ppf": 1.3824884950976575
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "H09",
+        "K16",
+        "L10",
+        "O04"
+      ],
+      "directions": [
+        8,
+        -8,
+        8,
+        -8
+      ],
+      "predicted_keff": 0.9969644563178196,
+      "predicted_ppf": 1.3526149210585428
+    },
+    {
+      "seed": 33,
+      "method": "BP-Keff-screen",
+      "channels": [
+        "J07",
+        "L10",
+        "M17",
+        "O15"
+      ],
+      "directions": [
+        -8,
+        8,
+        8,
+        8
+      ],
+      "predicted_keff": 0.996963707053327,
+      "predicted_ppf": 1.3870566233604837
+    }
+  ],
+  "evaluations": [
+    {
+      "channels": [
+        "M17",
+        "O01",
+        "U13",
+        "U15"
+      ],
+      "keff": 0.9966347,
+      "ppf": 1.3694,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "N14",
+        "O15",
+        "U10"
+      ],
+      "keff": 0.9969069,
+      "ppf": 1.4069,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "N06",
+        "R10",
+        "U15"
+      ],
+      "keff": 0.9966958,
+      "ppf": 1.2968,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "O01",
+        "U15"
+      ],
+      "keff": 0.9966965,
+      "ppf": 1.3477,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "K16",
+        "L10",
+        "O04"
+      ],
+      "keff": 0.9969405,
+      "ppf": 1.2959,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "N09",
+        "U15",
+        "V17"
+      ],
+      "keff": 0.996639,
+      "ppf": 1.3007,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "L10",
+        "M02",
+        "P09"
+      ],
+      "keff": 0.9966954,
+      "ppf": 1.298,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "J21",
+        "K07",
+        "N09"
+      ],
+      "keff": 0.9967816,
+      "ppf": 1.2956,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "H11",
+        "O01"
+      ],
+      "keff": 0.9968427,
+      "ppf": 1.4314,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "M02",
+        "M17",
+        "U15"
+      ],
+      "keff": 0.9967694,
+      "ppf": 1.3262,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "M17",
+        "O01",
+        "P07"
+      ],
+      "keff": 0.9966775,
+      "ppf": 1.3709,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K07",
+        "K16",
+        "O01"
+      ],
+      "keff": 0.9967449,
+      "ppf": 1.313,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "N06",
+        "Q12",
+        "R10"
+      ],
+      "keff": 0.9968736,
+      "ppf": 1.3543,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "L10",
+        "M17",
+        "R10"
+      ],
+      "keff": 0.9968922,
+      "ppf": 1.3265,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "K07",
+        "K16",
+        "N09"
+      ],
+      "keff": 0.9969456,
+      "ppf": 1.3625,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "L10",
+        "Q12",
+        "R10"
+      ],
+      "keff": 0.9969209,
+      "ppf": 1.3094,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N22",
+        "O01",
+        "O15"
+      ],
+      "keff": 0.9966277,
+      "ppf": 1.3249,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "N22",
+        "R17",
+        "U13"
+      ],
+      "keff": 0.996593,
+      "ppf": 1.3759,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "O01",
+        "O15",
+        "U13"
+      ],
+      "keff": 0.9966874,
+      "ppf": 1.3196,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "F09",
+        "G18",
+        "N22"
+      ],
+      "keff": 0.9966567,
+      "ppf": 1.3227,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "M02",
+        "O01",
+        "O04"
+      ],
+      "keff": 0.9966351,
+      "ppf": 1.3892,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N22",
+        "U10",
+        "U15"
+      ],
+      "keff": 0.9966015,
+      "ppf": 1.2963,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "K07",
+        "M02",
+        "U13"
+      ],
+      "keff": 0.9967552,
+      "ppf": 1.35,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "M02",
+        "N22",
+        "R17"
+      ],
+      "keff": 0.9966871,
+      "ppf": 1.3146,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "F09",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.9965962,
+      "ppf": 1.3219,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "O15",
+        "P09",
+        "U10"
+      ],
+      "keff": 0.9967033,
+      "ppf": 1.3293,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "M02",
+        "O01",
+        "U15"
+      ],
+      "keff": 0.9965949,
+      "ppf": 1.3307,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "M02",
+        "O01",
+        "P09"
+      ],
+      "keff": 0.9965623,
+      "ppf": 1.3041,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "P09",
+        "U15",
+        "V17"
+      ],
+      "keff": 0.9964606,
+      "ppf": 1.2891,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N22",
+        "O01",
+        "R17",
+        "U15"
+      ],
+      "keff": 0.9965351,
+      "ppf": 1.3681,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "K07",
+        "O01",
+        "R17"
+      ],
+      "keff": 0.9967632,
+      "ppf": 1.3516,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "O15",
+        "P07",
+        "V17"
+      ],
+      "keff": 0.9965739,
+      "ppf": 1.3243,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "N14",
+        "R10"
+      ],
+      "keff": 0.9968826,
+      "ppf": 1.3313,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "N06",
+        "N14"
+      ],
+      "keff": 0.9969712,
+      "ppf": 1.3298,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "J16",
+        "L10",
+        "N14"
+      ],
+      "keff": 0.9969503,
+      "ppf": 1.3251,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "N14",
+        "R10"
+      ],
+      "keff": 0.9969322,
+      "ppf": 1.3312,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "N14",
+        "R17"
+      ],
+      "keff": 0.9969429,
+      "ppf": 1.3353,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "N09",
+        "N14",
+        "P09"
+      ],
+      "keff": 0.9968916,
+      "ppf": 1.3242,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "N14",
+        "R17"
+      ],
+      "keff": 0.9969407,
+      "ppf": 1.3461,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "L10",
+        "M17",
+        "N14"
+      ],
+      "keff": 0.9970136,
+      "ppf": 1.4331,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "N09",
+        "O15"
+      ],
+      "keff": 0.9969544,
+      "ppf": 1.3328,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H09",
+        "L10",
+        "N14"
+      ],
+      "keff": 0.9969317,
+      "ppf": 1.3151,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "L10",
+        "N14",
+        "O15"
+      ],
+      "keff": 0.9969466,
+      "ppf": 1.3724,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "N09",
+        "R17"
+      ],
+      "keff": 0.9968837,
+      "ppf": 1.3182,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "H09",
+        "N09"
+      ],
+      "keff": 0.9969931,
+      "ppf": 1.4229,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N06",
+        "N14",
+        "P09"
+      ],
+      "keff": 0.9969284,
+      "ppf": 1.3354,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "L10",
+        "M17",
+        "N14"
+      ],
+      "keff": 0.9969603,
+      "ppf": 1.3674,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "L10",
+        "U10"
+      ],
+      "keff": 0.9969129,
+      "ppf": 1.3726,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N14",
+        "P09",
+        "U13"
+      ],
+      "keff": 0.9968182,
+      "ppf": 1.312,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J07",
+        "N14",
+        "N22"
+      ],
+      "keff": 0.9968018,
+      "ppf": 1.3511,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "J16",
+        "N06",
+        "O01"
+      ],
+      "keff": 0.9967778,
+      "ppf": 1.3134,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "N06",
+        "N09",
+        "U10"
+      ],
+      "keff": 0.9969163,
+      "ppf": 1.3579,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "K16",
+        "U10",
+        "V17"
+      ],
+      "keff": 0.9966027,
+      "ppf": 1.3454,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "M02",
+        "U13"
+      ],
+      "keff": 0.9967918,
+      "ppf": 1.3335,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "J07",
+        "N14",
+        "U10"
+      ],
+      "keff": 0.9968534,
+      "ppf": 1.3112,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "L10",
+        "M02",
+        "U15"
+      ],
+      "keff": 0.9967452,
+      "ppf": 1.3229,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "M02",
+        "P07",
+        "U13"
+      ],
+      "keff": 0.9967609,
+      "ppf": 1.2941,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "H11",
+        "M17",
+        "N14"
+      ],
+      "keff": 0.996862,
+      "ppf": 1.3977,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "Q12",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.9967442,
+      "ppf": 1.3292,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "L10",
+        "U10",
+        "V17"
+      ],
+      "keff": 0.9965761,
+      "ppf": 1.2962,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "M02",
+        "N06",
+        "P07"
+      ],
+      "keff": 0.9968517,
+      "ppf": 1.3722,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K16",
+        "N09",
+        "U10"
+      ],
+      "keff": 0.9968597,
+      "ppf": 1.3186,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "J16",
+        "N22",
+        "R17"
+      ],
+      "keff": 0.9967678,
+      "ppf": 1.3502,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "P09",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.996645,
+      "ppf": 1.29,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "O01",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9966854,
+      "ppf": 1.2995,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "N22",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.9964833,
+      "ppf": 1.3771,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "F09",
+        "N22",
+        "U10"
+      ],
+      "keff": 0.9965932,
+      "ppf": 1.2986,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "M02",
+        "N22",
+        "R17"
+      ],
+      "keff": 0.9965779,
+      "ppf": 1.3445,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N22",
+        "O15",
+        "V17"
+      ],
+      "keff": 0.9965969,
+      "ppf": 1.3428,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N22",
+        "O01",
+        "O04",
+        "R17"
+      ],
+      "keff": 0.9966384,
+      "ppf": 1.319,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "O04",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9967301,
+      "ppf": 1.3061,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "R10",
+        "R17",
+        "U13"
+      ],
+      "keff": 0.9966833,
+      "ppf": 1.3362,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N22",
+        "O01",
+        "U15"
+      ],
+      "keff": 0.9965038,
+      "ppf": 1.2898,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "K07",
+        "O01",
+        "R17"
+      ],
+      "keff": 0.9967408,
+      "ppf": 1.2959,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "R10",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9967803,
+      "ppf": 1.3101,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "O01",
+        "O04",
+        "U13"
+      ],
+      "keff": 0.9967071,
+      "ppf": 1.3193,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "R10",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.996636,
+      "ppf": 1.3199,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "K07",
+        "N22",
+        "R17"
+      ],
+      "keff": 0.9967534,
+      "ppf": 1.3194,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "O04",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9967343,
+      "ppf": 1.3055,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "N22",
+        "O01",
+        "P09"
+      ],
+      "keff": 0.9965053,
+      "ppf": 1.3159,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "G18",
+        "L10",
+        "N14"
+      ],
+      "keff": 0.996929,
+      "ppf": 1.3175,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "L10",
+        "N09",
+        "N14"
+      ],
+      "keff": 0.9969401,
+      "ppf": 1.3358,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H11",
+        "L10",
+        "U10"
+      ],
+      "keff": 0.9968888,
+      "ppf": 1.3424,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "N14",
+        "R17"
+      ],
+      "keff": 0.9969409,
+      "ppf": 1.3493,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "L10",
+        "Q12",
+        "U10"
+      ],
+      "keff": 0.9968781,
+      "ppf": 1.2895,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "L10",
+        "M02",
+        "N14"
+      ],
+      "keff": 0.9968532,
+      "ppf": 1.3334,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "K16",
+        "L10",
+        "N14"
+      ],
+      "keff": 0.9969328,
+      "ppf": 1.336,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "N09",
+        "N14"
+      ],
+      "keff": 0.9969713,
+      "ppf": 1.337,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "K07",
+        "L10",
+        "N09"
+      ],
+      "keff": 0.9969348,
+      "ppf": 1.343,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "N09",
+        "N14",
+        "O15"
+      ],
+      "keff": 0.9969744,
+      "ppf": 1.3712,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "G18",
+        "L10",
+        "N09"
+      ],
+      "keff": 0.9969172,
+      "ppf": 1.3039,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "L10",
+        "N14",
+        "Q12"
+      ],
+      "keff": 0.9969274,
+      "ppf": 1.325,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "K07",
+        "L10"
+      ],
+      "keff": 0.9969659,
+      "ppf": 1.3956,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "L10",
+        "U10"
+      ],
+      "keff": 0.9969071,
+      "ppf": 1.3595,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H11",
+        "L10",
+        "N09"
+      ],
+      "keff": 0.9969537,
+      "ppf": 1.3724,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "L10",
+        "M17",
+        "N14"
+      ],
+      "keff": 0.9969748,
+      "ppf": 1.3629,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "K16",
+        "N06",
+        "U10"
+      ],
+      "keff": 0.9967818,
+      "ppf": 1.3119,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "N22",
+        "U15",
+        "V17"
+      ],
+      "keff": 0.9965216,
+      "ppf": 1.3603,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "E19",
+        "O15",
+        "V17"
+      ],
+      "keff": 0.9966334,
+      "ppf": 1.3298,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H11",
+        "P09",
+        "V17"
+      ],
+      "keff": 0.9966812,
+      "ppf": 1.3015,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O01",
+        "P09",
+        "R10",
+        "U10"
+      ],
+      "keff": 0.9967052,
+      "ppf": 1.3306,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "J21",
+        "Q12",
+        "R17"
+      ],
+      "keff": 0.9968261,
+      "ppf": 1.3392,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "N06",
+        "N09",
+        "R10"
+      ],
+      "keff": 0.996905,
+      "ppf": 1.3331,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K07",
+        "K16",
+        "N14"
+      ],
+      "keff": 0.9969165,
+      "ppf": 1.3477,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "J21",
+        "N22",
+        "U15"
+      ],
+      "keff": 0.9965832,
+      "ppf": 1.3361,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "N22",
+        "P07"
+      ],
+      "keff": 0.9967992,
+      "ppf": 1.3639,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "K16",
+        "U15"
+      ],
+      "keff": 0.9968046,
+      "ppf": 1.3305,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "K07",
+        "O15",
+        "V17"
+      ],
+      "keff": 0.9967104,
+      "ppf": 1.3332,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "J07",
+        "K07",
+        "Q12"
+      ],
+      "keff": 0.9968919,
+      "ppf": 1.3358,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "O01",
+        "O15",
+        "R10"
+      ],
+      "keff": 0.9966256,
+      "ppf": 1.3334,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "P07",
+        "R10",
+        "R17"
+      ],
+      "keff": 0.9968633,
+      "ppf": 1.2965,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "K07",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.9967055,
+      "ppf": 1.3055,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N22",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.9965709,
+      "ppf": 1.3479,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N22",
+        "O04",
+        "V17"
+      ],
+      "keff": 0.9965874,
+      "ppf": 1.3227,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N22",
+        "R10",
+        "U10"
+      ],
+      "keff": 0.9966989,
+      "ppf": 1.2843,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K07",
+        "N22",
+        "R17"
+      ],
+      "keff": 0.996726,
+      "ppf": 1.3511,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N22",
+        "O04",
+        "U13"
+      ],
+      "keff": 0.9966923,
+      "ppf": 1.3167,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "N22",
+        "O01",
+        "O04"
+      ],
+      "keff": 0.9966211,
+      "ppf": 1.3909,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "M02",
+        "O01",
+        "R10"
+      ],
+      "keff": 0.9966845,
+      "ppf": 1.325,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "M02",
+        "O01",
+        "O04"
+      ],
+      "keff": 0.9967626,
+      "ppf": 1.4002,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "E19",
+        "F09",
+        "N22"
+      ],
+      "keff": 0.9966899,
+      "ppf": 1.3433,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N22",
+        "O04",
+        "O15",
+        "U13"
+      ],
+      "keff": 0.9967176,
+      "ppf": 1.341,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N22",
+        "O01",
+        "U10",
+        "U15"
+      ],
+      "keff": 0.9964826,
+      "ppf": 1.3096,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "N22",
+        "R10",
+        "U13"
+      ],
+      "keff": 0.9966174,
+      "ppf": 1.2914,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "M02",
+        "O01",
+        "R17"
+      ],
+      "keff": 0.9966674,
+      "ppf": 1.3111,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "O01",
+        "O04",
+        "R10"
+      ],
+      "keff": 0.9967471,
+      "ppf": 1.4086,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "N14",
+        "R17"
+      ],
+      "keff": 0.9969065,
+      "ppf": 1.3641,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H09",
+        "N14",
+        "O15"
+      ],
+      "keff": 0.9969485,
+      "ppf": 1.3823,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "H09",
+        "N14"
+      ],
+      "keff": 0.9969365,
+      "ppf": 1.3667,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N06",
+        "N14",
+        "R10"
+      ],
+      "keff": 0.9969271,
+      "ppf": 1.3219,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "N09",
+        "P09"
+      ],
+      "keff": 0.9968809,
+      "ppf": 1.3262,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "L10",
+        "N06"
+      ],
+      "keff": 0.9969802,
+      "ppf": 1.371,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H09",
+        "N09",
+        "O15"
+      ],
+      "keff": 0.9969127,
+      "ppf": 1.3148,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "L10",
+        "N09",
+        "O04"
+      ],
+      "keff": 0.9969458,
+      "ppf": 1.3434,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "L10",
+        "R17"
+      ],
+      "keff": 0.9969372,
+      "ppf": 1.339,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "N14",
+        "U10"
+      ],
+      "keff": 0.996899,
+      "ppf": 1.3211,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H11",
+        "N14",
+        "O15"
+      ],
+      "keff": 0.9969451,
+      "ppf": 1.3912,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N06",
+        "N09",
+        "O15"
+      ],
+      "keff": 0.9969559,
+      "ppf": 1.3494,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "O04",
+        "R17"
+      ],
+      "keff": 0.9969248,
+      "ppf": 1.3261,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "K16",
+        "L10",
+        "U10"
+      ],
+      "keff": 0.9968795,
+      "ppf": 1.3258,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "N06",
+        "N09"
+      ],
+      "keff": 0.9969906,
+      "ppf": 1.3747,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "N09",
+        "N14",
+        "P09"
+      ],
+      "keff": 0.9969378,
+      "ppf": 1.3202,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "F09",
+        "G18",
+        "U10"
+      ],
+      "keff": 0.9967208,
+      "ppf": 1.2971,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N14",
+        "N22",
+        "O04"
+      ],
+      "keff": 0.9967868,
+      "ppf": 1.3051,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N09",
+        "Q12",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968952,
+      "ppf": 1.3427,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "N14",
+        "O04"
+      ],
+      "keff": 0.9968973,
+      "ppf": 1.3041,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N14",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968243,
+      "ppf": 1.3286,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J07",
+        "O15",
+        "U10"
+      ],
+      "keff": 0.9968659,
+      "ppf": 1.3379,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "K07",
+        "O01"
+      ],
+      "keff": 0.9968092,
+      "ppf": 1.4299,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N06",
+        "O04",
+        "U10"
+      ],
+      "keff": 0.9969056,
+      "ppf": 1.3789,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "K16",
+        "N14"
+      ],
+      "keff": 0.9969836,
+      "ppf": 1.3454,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H11",
+        "O04",
+        "U10"
+      ],
+      "keff": 0.9968747,
+      "ppf": 1.3428,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "N14",
+        "O15",
+        "U10"
+      ],
+      "keff": 0.9968869,
+      "ppf": 1.3965,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "M02",
+        "N14"
+      ],
+      "keff": 0.9968902,
+      "ppf": 1.3862,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "O04",
+        "P09"
+      ],
+      "keff": 0.9969443,
+      "ppf": 1.3752,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "O15",
+        "Q12"
+      ],
+      "keff": 0.9969524,
+      "ppf": 1.3496,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H09",
+        "N09",
+        "R17"
+      ],
+      "keff": 0.9968928,
+      "ppf": 1.3064,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H11",
+        "N09",
+        "N14"
+      ],
+      "keff": 0.9969462,
+      "ppf": 1.3431,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "K16",
+        "N14",
+        "U10"
+      ],
+      "keff": 0.9969018,
+      "ppf": 1.3449,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968171,
+      "ppf": 1.3028,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N06",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968488,
+      "ppf": 1.3348,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "O15",
+        "U10"
+      ],
+      "keff": 0.9968296,
+      "ppf": 1.3228,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "F09",
+        "N14",
+        "O04"
+      ],
+      "keff": 0.9968014,
+      "ppf": 1.311,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "Q12",
+        "R10",
+        "U10"
+      ],
+      "keff": 0.9968523,
+      "ppf": 1.3395,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O04",
+        "P09",
+        "U10",
+        "U15"
+      ],
+      "keff": 0.9967628,
+      "ppf": 1.3212,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "O04",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.996812,
+      "ppf": 1.3356,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M02",
+        "R17",
+        "U10",
+        "V17"
+      ],
+      "keff": 0.9966107,
+      "ppf": 1.3205,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "O04",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968686,
+      "ppf": 1.3276,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "N06",
+        "N09",
+        "U10"
+      ],
+      "keff": 0.9968871,
+      "ppf": 1.349,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "M02",
+        "U10",
+        "V17"
+      ],
+      "keff": 0.9966053,
+      "ppf": 1.3158,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "O15",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968557,
+      "ppf": 1.3937,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "L10",
+        "O15"
+      ],
+      "keff": 0.9969664,
+      "ppf": 1.366,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N09",
+        "Q12",
+        "U10"
+      ],
+      "keff": 0.9969018,
+      "ppf": 1.3294,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H11",
+        "L10",
+        "R10"
+      ],
+      "keff": 0.9968699,
+      "ppf": 1.325,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "L10",
+        "N14",
+        "V17"
+      ],
+      "keff": 0.9967452,
+      "ppf": 1.3203,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "N09",
+        "R17"
+      ],
+      "keff": 0.9969339,
+      "ppf": 1.3153,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "M02",
+        "N09",
+        "P09"
+      ],
+      "keff": 0.9968651,
+      "ppf": 1.3411,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "K16",
+        "L10",
+        "U10"
+      ],
+      "keff": 0.9968615,
+      "ppf": 1.3099,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "P09",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9967084,
+      "ppf": 1.3256,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "R10",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968297,
+      "ppf": 1.3063,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "N22",
+        "O15",
+        "U10"
+      ],
+      "keff": 0.996739,
+      "ppf": 1.3378,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "M02",
+        "N14",
+        "R17"
+      ],
+      "keff": 0.996838,
+      "ppf": 1.3216,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9967599,
+      "ppf": 1.2818,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "M17",
+        "N14",
+        "R10"
+      ],
+      "keff": 0.9969496,
+      "ppf": 1.3785,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H11",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9967983,
+      "ppf": 1.3217,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J07",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968503,
+      "ppf": 1.332,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "L10",
+        "Q12"
+      ],
+      "keff": 0.9969544,
+      "ppf": 1.3871,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K16",
+        "N14",
+        "R10"
+      ],
+      "keff": 0.9969178,
+      "ppf": 1.3605,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "K16",
+        "N09",
+        "O15"
+      ],
+      "keff": 0.9969501,
+      "ppf": 1.3354,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N14",
+        "N22",
+        "P09"
+      ],
+      "keff": 0.9967704,
+      "ppf": 1.3326,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "N14",
+        "U10"
+      ],
+      "keff": 0.9968961,
+      "ppf": 1.3592,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "P09",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968324,
+      "ppf": 1.312,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N14",
+        "O15",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968616,
+      "ppf": 1.4071,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N14",
+        "R10",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968331,
+      "ppf": 1.3376,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O15",
+        "R10",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.996825,
+      "ppf": 1.3651,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "R10",
+        "U15"
+      ],
+      "keff": 0.9967554,
+      "ppf": 1.2946,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "O01",
+        "O15",
+        "U15"
+      ],
+      "keff": 0.9966568,
+      "ppf": 1.3231,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "O15",
+        "U10",
+        "U15"
+      ],
+      "keff": 0.9967574,
+      "ppf": 1.3326,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "O15",
+        "U10",
+        "U15"
+      ],
+      "keff": 0.9967718,
+      "ppf": 1.3418,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "N14",
+        "R10",
+        "R17"
+      ],
+      "keff": 0.9969146,
+      "ppf": 1.3413,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N14",
+        "O04",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968322,
+      "ppf": 1.3077,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N22",
+        "O04",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.996677,
+      "ppf": 1.2839,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "O04",
+        "P07",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968246,
+      "ppf": 1.3566,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "G18",
+        "N14",
+        "O04"
+      ],
+      "keff": 0.9969186,
+      "ppf": 1.2979,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "G18",
+        "L10",
+        "V17"
+      ],
+      "keff": 0.9967285,
+      "ppf": 1.3018,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "O01",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9966821,
+      "ppf": 1.3312,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N14",
+        "O01",
+        "U10"
+      ],
+      "keff": 0.9967117,
+      "ppf": 1.301,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N06",
+        "N14",
+        "U10"
+      ],
+      "keff": 0.996877,
+      "ppf": 1.3425,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H11",
+        "J16",
+        "N14"
+      ],
+      "keff": 0.9969663,
+      "ppf": 1.3431,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H11",
+        "J16",
+        "O04"
+      ],
+      "keff": 0.9969395,
+      "ppf": 1.3305,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "J16",
+        "N14",
+        "P07"
+      ],
+      "keff": 0.9969055,
+      "ppf": 1.3245,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "H11",
+        "J16",
+        "P09"
+      ],
+      "keff": 0.9969057,
+      "ppf": 1.3329,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N14",
+        "Q12",
+        "U10"
+      ],
+      "keff": 0.996906,
+      "ppf": 1.3432,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N14",
+        "O01",
+        "U10"
+      ],
+      "keff": 0.9967338,
+      "ppf": 1.3155,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9968231,
+      "ppf": 1.3292,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "N14",
+        "O04",
+        "R17"
+      ],
+      "keff": 0.9968992,
+      "ppf": 1.347,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "L10",
+        "O15",
+        "R17"
+      ],
+      "keff": 0.9968978,
+      "ppf": 1.385,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "K07",
+        "N22",
+        "V17"
+      ],
+      "keff": 0.9964787,
+      "ppf": 1.3231,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "M02",
+        "O04",
+        "O15"
+      ],
+      "keff": 0.996744,
+      "ppf": 1.3234,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "J21",
+        "M02",
+        "O15"
+      ],
+      "keff": 0.9966313,
+      "ppf": 1.3355,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "M02",
+        "O04",
+        "O15"
+      ],
+      "keff": 0.9968536,
+      "ppf": 1.3106,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "O04",
+        "O15",
+        "R17"
+      ],
+      "keff": 0.9969095,
+      "ppf": 1.3737,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "N06",
+        "N09",
+        "U15"
+      ],
+      "keff": 0.9968379,
+      "ppf": 1.3147,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "K16",
+        "O01",
+        "R17"
+      ],
+      "keff": 0.9966854,
+      "ppf": 1.3722,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "J16",
+        "O04",
+        "R17"
+      ],
+      "keff": 0.9967737,
+      "ppf": 1.3238,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "N22",
+        "P09"
+      ],
+      "keff": 0.996716,
+      "ppf": 1.3017,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J16",
+        "O15",
+        "Q12"
+      ],
+      "keff": 0.9969114,
+      "ppf": 1.3469,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "G18",
+        "N06",
+        "U10"
+      ],
+      "keff": 0.9968519,
+      "ppf": 1.2798,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "O04",
+        "Q12",
+        "U10"
+      ],
+      "keff": 0.996783,
+      "ppf": 1.3,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "J21",
+        "K16",
+        "L10"
+      ],
+      "keff": 0.9967266,
+      "ppf": 1.3513,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "L10",
+        "U15",
+        "V17"
+      ],
+      "keff": 0.9966128,
+      "ppf": 1.308,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "N14",
+        "O15",
+        "P07"
+      ],
+      "keff": 0.9969413,
+      "ppf": 1.3644,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "M17",
+        "P09",
+        "U13"
+      ],
+      "keff": 0.9968209,
+      "ppf": 1.3833,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "O04",
+        "P07",
+        "V17"
+      ],
+      "keff": 0.9966094,
+      "ppf": 1.332,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "N14",
+        "O04",
+        "P07"
+      ],
+      "keff": 0.9969122,
+      "ppf": 1.3131,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "L10",
+        "M02",
+        "P09"
+      ],
+      "keff": 0.9968219,
+      "ppf": 1.3586,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "K07",
+        "K16",
+        "Q12"
+      ],
+      "keff": 0.9967871,
+      "ppf": 1.3086,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "K16",
+        "U10",
+        "V17"
+      ],
+      "keff": 0.9966816,
+      "ppf": 1.2965,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J07",
+        "K16",
+        "O04"
+      ],
+      "keff": 0.9969468,
+      "ppf": 1.366,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "N06",
+        "N22",
+        "U13"
+      ],
+      "keff": 0.9967115,
+      "ppf": 1.297,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "K16",
+        "O15",
+        "R17"
+      ],
+      "keff": 0.9969146,
+      "ppf": 1.3909,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "L10",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.9966269,
+      "ppf": 1.3513,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J07",
+        "K16",
+        "N14"
+      ],
+      "keff": 0.9969551,
+      "ppf": 1.3457,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "M02",
+        "Q12",
+        "U10"
+      ],
+      "keff": 0.9968141,
+      "ppf": 1.2978,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "Q12",
+        "R10",
+        "U10"
+      ],
+      "keff": 0.9968944,
+      "ppf": 1.3479,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J16",
+        "O04",
+        "U13"
+      ],
+      "keff": 0.9968187,
+      "ppf": 1.3044,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "E19",
+        "J07",
+        "R10"
+      ],
+      "keff": 0.9967865,
+      "ppf": 1.3183,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K16",
+        "N09",
+        "P07"
+      ],
+      "keff": 0.9968957,
+      "ppf": 1.3072,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "M02",
+        "N14",
+        "O01"
+      ],
+      "keff": 0.9967442,
+      "ppf": 1.3232,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "M17",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.996801,
+      "ppf": 1.3407,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K07",
+        "L10",
+        "O01"
+      ],
+      "keff": 0.9967282,
+      "ppf": 1.313,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "M17",
+        "O15",
+        "U10"
+      ],
+      "keff": 0.9968981,
+      "ppf": 1.4214,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "U13",
+        "U15"
+      ],
+      "keff": 0.9967747,
+      "ppf": 1.3243,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "N14",
+        "U10",
+        "U15"
+      ],
+      "keff": 0.9967602,
+      "ppf": 1.339,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "G18",
+        "N09",
+        "P09"
+      ],
+      "keff": 0.996761,
+      "ppf": 1.2862,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "N06",
+        "P09",
+        "U13"
+      ],
+      "keff": 0.9967043,
+      "ppf": 1.3158,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "M02",
+        "M17",
+        "U10"
+      ],
+      "keff": 0.9967934,
+      "ppf": 1.3142,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "K07",
+        "O04",
+        "U13"
+      ],
+      "keff": 0.9968312,
+      "ppf": 1.3431,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "K16",
+        "Q12",
+        "U15"
+      ],
+      "keff": 0.9967179,
+      "ppf": 1.3386,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N09",
+        "O04",
+        "U10"
+      ],
+      "keff": 0.9968853,
+      "ppf": 1.3636,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "N06",
+        "P07",
+        "U15"
+      ],
+      "keff": 0.9967068,
+      "ppf": 1.3395,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "N09",
+        "N22",
+        "P09"
+      ],
+      "keff": 0.9967772,
+      "ppf": 1.3279,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "G18",
+        "Q12",
+        "U13"
+      ],
+      "keff": 0.996721,
+      "ppf": 1.3169,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J16",
+        "N22",
+        "U13"
+      ],
+      "keff": 0.9966868,
+      "ppf": 1.3146,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "M17",
+        "N06",
+        "O04",
+        "P07"
+      ],
+      "keff": 0.9969816,
+      "ppf": 1.4002,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "N06",
+        "N22",
+        "Q12"
+      ],
+      "keff": 0.9967928,
+      "ppf": 1.3,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "M17",
+        "N06",
+        "O01"
+      ],
+      "keff": 0.9967834,
+      "ppf": 1.3576,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "K07",
+        "K16",
+        "V17"
+      ],
+      "keff": 0.9967333,
+      "ppf": 1.3212,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "M02",
+        "N22",
+        "U10"
+      ],
+      "keff": 0.9966541,
+      "ppf": 1.2864,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "N14",
+        "P07",
+        "P09",
+        "U10"
+      ],
+      "keff": 0.9968607,
+      "ppf": 1.3388,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "H11",
+        "K07",
+        "N14"
+      ],
+      "keff": 0.9967961,
+      "ppf": 1.3203,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "L10",
+        "R10",
+        "R17"
+      ],
+      "keff": 0.9968798,
+      "ppf": 1.3024,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "O04",
+        "P09",
+        "R17"
+      ],
+      "keff": 0.9968495,
+      "ppf": 1.3053,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "K07",
+        "L10",
+        "R17"
+      ],
+      "keff": 0.996853,
+      "ppf": 1.309,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "E19",
+        "L10",
+        "R10"
+      ],
+      "keff": 0.996776,
+      "ppf": 1.2892,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "J07",
+        "M02",
+        "N06"
+      ],
+      "keff": 0.9969125,
+      "ppf": 1.394,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "O15",
+        "P07",
+        "V17"
+      ],
+      "keff": 0.9967036,
+      "ppf": 1.3114,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "M02",
+        "N22"
+      ],
+      "keff": 0.9967339,
+      "ppf": 1.3401,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "R10",
+        "U10",
+        "U13"
+      ],
+      "keff": 0.9968051,
+      "ppf": 1.3123,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "J16",
+        "O15",
+        "P07"
+      ],
+      "keff": 0.9968954,
+      "ppf": 1.3207,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "N14",
+        "R17",
+        "V17"
+      ],
+      "keff": 0.99676,
+      "ppf": 1.3566,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "H11",
+        "O01",
+        "O15",
+        "P07"
+      ],
+      "keff": 0.996753,
+      "ppf": 1.3067,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "H09",
+        "J07",
+        "R10"
+      ],
+      "keff": 0.9968953,
+      "ppf": 1.3508,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "L10",
+        "O04",
+        "O15"
+      ],
+      "keff": 0.9967958,
+      "ppf": 1.309,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "J16",
+        "N09",
+        "N14"
+      ],
+      "keff": 0.9969229,
+      "ppf": 1.3442,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "L10",
+        "M17",
+        "N14"
+      ],
+      "keff": 0.9968541,
+      "ppf": 1.3966,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E19",
+        "J07",
+        "O04",
+        "U10"
+      ],
+      "keff": 0.9967595,
+      "ppf": 1.3161,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "K07",
+        "O04",
+        "R10"
+      ],
+      "keff": 0.9969311,
+      "ppf": 1.3797,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J07",
+        "K07",
+        "N22",
+        "O01"
+      ],
+      "keff": 0.9966474,
+      "ppf": 1.3677,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K07",
+        "N06",
+        "P07",
+        "U15"
+      ],
+      "keff": 0.9968103,
+      "ppf": 1.3856,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "L10",
+        "N06",
+        "O04",
+        "R10"
+      ],
+      "keff": 0.9969528,
+      "ppf": 1.4002,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "J16",
+        "N14",
+        "P07"
+      ],
+      "keff": 0.9969102,
+      "ppf": 1.3181,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "J21",
+        "Q12",
+        "R10"
+      ],
+      "keff": 0.9968008,
+      "ppf": 1.3268,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "G18",
+        "J07",
+        "M02",
+        "M17"
+      ],
+      "keff": 0.9968569,
+      "ppf": 1.3469,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J16",
+        "M02",
+        "Q12",
+        "U13"
+      ],
+      "keff": 0.996767,
+      "ppf": 1.2992,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "O15",
+        "R17"
+      ],
+      "keff": 0.9969311,
+      "ppf": 1.344,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "J21",
+        "N09",
+        "O04",
+        "U13"
+      ],
+      "keff": 0.9967526,
+      "ppf": 1.3024,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "K16",
+        "N09",
+        "O15",
+        "P07"
+      ],
+      "keff": 0.996924,
+      "ppf": 1.3387,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "O15",
+        "U15"
+      ],
+      "keff": 0.9968258,
+      "ppf": 1.3196,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "M17",
+        "O04",
+        "R17"
+      ],
+      "keff": 0.9969364,
+      "ppf": 1.3584,
+      "cached": true,
+      "seconds": 0.0,
+      "returncode": null
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "N06",
+        "P07"
+      ],
+      "keff": 0.9969364,
+      "ppf": 1.3554,
+      "cached": false,
+      "seconds": 7.499777555465698,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J07",
+        "K07",
+        "O15",
+        "P09"
+      ],
+      "keff": 0.9968952,
+      "ppf": 1.348,
+      "cached": false,
+      "seconds": 4.679457426071167,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J07",
+        "M17",
+        "P07",
+        "P09"
+      ],
+      "keff": 0.9969054,
+      "ppf": 1.3209,
+      "cached": false,
+      "seconds": 4.470660924911499,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "J21",
+        "R17",
+        "U10"
+      ],
+      "keff": 0.9967604,
+      "ppf": 1.332,
+      "cached": false,
+      "seconds": 4.50060248374939,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "G18",
+        "M17",
+        "N06",
+        "P07"
+      ],
+      "keff": 0.9969103,
+      "ppf": 1.3454,
+      "cached": false,
+      "seconds": 8.077605724334717,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "K16",
+        "P07",
+        "U15"
+      ],
+      "keff": 0.9968034,
+      "ppf": 1.2944,
+      "cached": false,
+      "seconds": 4.773849248886108,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "J07",
+        "K07",
+        "P09"
+      ],
+      "keff": 0.9969149,
+      "ppf": 1.3739,
+      "cached": false,
+      "seconds": 4.337725639343262,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "N06",
+        "Q12"
+      ],
+      "keff": 0.9969407,
+      "ppf": 1.341,
+      "cached": false,
+      "seconds": 4.114049434661865,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "N06",
+        "U13"
+      ],
+      "keff": 0.99681,
+      "ppf": 1.3075,
+      "cached": false,
+      "seconds": 4.476343393325806,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "J16",
+        "N06",
+        "R10"
+      ],
+      "keff": 0.9968765,
+      "ppf": 1.31,
+      "cached": false,
+      "seconds": 4.750750541687012,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "K07",
+        "M17"
+      ],
+      "keff": 0.9969427,
+      "ppf": 1.3609,
+      "cached": false,
+      "seconds": 4.89733624458313,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "L10",
+        "O15",
+        "P07"
+      ],
+      "keff": 0.9969015,
+      "ppf": 1.3039,
+      "cached": false,
+      "seconds": 3.972266674041748,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "K07",
+        "P07",
+        "Q12"
+      ],
+      "keff": 0.996881,
+      "ppf": 1.3331,
+      "cached": false,
+      "seconds": 4.213383913040161,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "K07",
+        "M17",
+        "N06"
+      ],
+      "keff": 0.9969591,
+      "ppf": 1.3441,
+      "cached": false,
+      "seconds": 3.9743025302886963,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "K07",
+        "K16",
+        "M17",
+        "V17"
+      ],
+      "keff": 0.9967653,
+      "ppf": 1.3988,
+      "cached": false,
+      "seconds": 4.025593996047974,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "K07",
+        "Q12"
+      ],
+      "keff": 0.9969186,
+      "ppf": 1.3647,
+      "cached": false,
+      "seconds": 3.989358425140381,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "H11",
+        "N06",
+        "O01"
+      ],
+      "keff": 0.9968136,
+      "ppf": 1.3284,
+      "cached": false,
+      "seconds": 4.007805109024048,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J21",
+        "O04",
+        "O15"
+      ],
+      "keff": 0.9968199,
+      "ppf": 1.314,
+      "cached": false,
+      "seconds": 4.03986120223999,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E19",
+        "N06",
+        "P07",
+        "U13"
+      ],
+      "keff": 0.9967201,
+      "ppf": 1.3464,
+      "cached": false,
+      "seconds": 3.982822895050049,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E19",
+        "J07",
+        "K07",
+        "N09"
+      ],
+      "keff": 0.9968178,
+      "ppf": 1.3737,
+      "cached": false,
+      "seconds": 3.984574556350708,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J21",
+        "K16",
+        "O01",
+        "O15"
+      ],
+      "keff": 0.9967035,
+      "ppf": 1.3748,
+      "cached": false,
+      "seconds": 4.012962579727173,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J21",
+        "K07",
+        "R10"
+      ],
+      "keff": 0.9967678,
+      "ppf": 1.3049,
+      "cached": false,
+      "seconds": 3.929299831390381,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "N09",
+        "O04",
+        "O15"
+      ],
+      "keff": 0.9969345,
+      "ppf": 1.3055,
+      "cached": false,
+      "seconds": 4.019263505935669,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "J21",
+        "N14"
+      ],
+      "keff": 0.9968469,
+      "ppf": 1.3196,
+      "cached": false,
+      "seconds": 3.9410324096679688,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "G18",
+        "J07",
+        "N14",
+        "P07"
+      ],
+      "keff": 0.9968868,
+      "ppf": 1.3015,
+      "cached": false,
+      "seconds": 4.335391044616699,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "O04",
+        "V17"
+      ],
+      "keff": 0.9967666,
+      "ppf": 1.3409,
+      "cached": false,
+      "seconds": 3.985727071762085,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "J16",
+        "O15"
+      ],
+      "keff": 0.9969278,
+      "ppf": 1.3222,
+      "cached": false,
+      "seconds": 4.168208837509155,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "N06",
+        "N09",
+        "O15"
+      ],
+      "keff": 0.9969442,
+      "ppf": 1.327,
+      "cached": false,
+      "seconds": 3.998077869415283,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "N09",
+        "O15",
+        "P07",
+        "U10"
+      ],
+      "keff": 0.9968725,
+      "ppf": 1.332,
+      "cached": false,
+      "seconds": 3.982759714126587,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "H11",
+        "N06",
+        "O15"
+      ],
+      "keff": 0.9969315,
+      "ppf": 1.3439,
+      "cached": false,
+      "seconds": 3.9704432487487793,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J07",
+        "N06",
+        "O15",
+        "P07"
+      ],
+      "keff": 0.9969376,
+      "ppf": 1.3675,
+      "cached": false,
+      "seconds": 3.990393877029419,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "L10",
+        "M17",
+        "O04"
+      ],
+      "keff": 0.9969481,
+      "ppf": 1.3205,
+      "cached": false,
+      "seconds": 4.197536945343018,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J16",
+        "O01",
+        "O15",
+        "U15"
+      ],
+      "keff": 0.9966635,
+      "ppf": 1.3585,
+      "cached": false,
+      "seconds": 4.329271078109741,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "M17",
+        "P09",
+        "R10",
+        "V17"
+      ],
+      "keff": 0.9967172,
+      "ppf": 1.3538,
+      "cached": false,
+      "seconds": 4.649668455123901,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J07",
+        "Q12",
+        "R17",
+        "U15"
+      ],
+      "keff": 0.9968292,
+      "ppf": 1.3396,
+      "cached": false,
+      "seconds": 4.515451669692993,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "N09",
+        "R10",
+        "R17",
+        "U13"
+      ],
+      "keff": 0.9968394,
+      "ppf": 1.3328,
+      "cached": false,
+      "seconds": 4.0751800537109375,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "R10",
+        "R17",
+        "U13",
+        "U15"
+      ],
+      "keff": 0.9967644,
+      "ppf": 1.3689,
+      "cached": false,
+      "seconds": 4.011131286621094,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "G18",
+        "N09",
+        "Q12",
+        "U13"
+      ],
+      "keff": 0.9968345,
+      "ppf": 1.3068,
+      "cached": false,
+      "seconds": 3.9641761779785156,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "N09",
+        "R10",
+        "R17"
+      ],
+      "keff": 0.9968874,
+      "ppf": 1.3045,
+      "cached": false,
+      "seconds": 4.070162296295166,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "G18",
+        "N09",
+        "R10"
+      ],
+      "keff": 0.9968579,
+      "ppf": 1.3039,
+      "cached": false,
+      "seconds": 4.019133567810059,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "N09",
+        "U15"
+      ],
+      "keff": 0.9968338,
+      "ppf": 1.3292,
+      "cached": false,
+      "seconds": 3.9821114540100098,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "N09",
+        "R10",
+        "U13",
+        "V17"
+      ],
+      "keff": 0.9966618,
+      "ppf": 1.2992,
+      "cached": false,
+      "seconds": 3.921175003051758,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "M02",
+        "R10",
+        "R17",
+        "U13"
+      ],
+      "keff": 0.9967554,
+      "ppf": 1.3243,
+      "cached": false,
+      "seconds": 3.9986419677734375,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "K16",
+        "N09",
+        "R10"
+      ],
+      "keff": 0.9969106,
+      "ppf": 1.3056,
+      "cached": false,
+      "seconds": 3.953097105026245,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "N09",
+        "R10"
+      ],
+      "keff": 0.9969212,
+      "ppf": 1.3271,
+      "cached": false,
+      "seconds": 3.9733006954193115,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "O15",
+        "R10",
+        "U15"
+      ],
+      "keff": 0.9968071,
+      "ppf": 1.3363,
+      "cached": false,
+      "seconds": 3.9559428691864014,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "K07",
+        "M02",
+        "R10"
+      ],
+      "keff": 0.9968092,
+      "ppf": 1.3514,
+      "cached": false,
+      "seconds": 4.035125255584717,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J21",
+        "N09",
+        "N14",
+        "R10"
+      ],
+      "keff": 0.9968175,
+      "ppf": 1.3313,
+      "cached": false,
+      "seconds": 4.146160125732422,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "M17",
+        "N06"
+      ],
+      "keff": 0.9969714,
+      "ppf": 1.3234,
+      "cached": false,
+      "seconds": 4.061211109161377,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "M17",
+        "N06",
+        "O04"
+      ],
+      "keff": 0.9969882,
+      "ppf": 1.3591,
+      "cached": false,
+      "seconds": 4.0645105838775635,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "K16",
+        "L10",
+        "N06"
+      ],
+      "keff": 0.9969634,
+      "ppf": 1.3329,
+      "cached": false,
+      "seconds": 4.037045478820801,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "K16",
+        "L10",
+        "M17"
+      ],
+      "keff": 0.9969847,
+      "ppf": 1.3936,
+      "cached": false,
+      "seconds": 4.020046949386597,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "M17",
+        "Q12"
+      ],
+      "keff": 0.9969726,
+      "ppf": 1.3379,
+      "cached": false,
+      "seconds": 4.036935806274414,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "J07",
+        "M17"
+      ],
+      "keff": 0.9969976,
+      "ppf": 1.4219,
+      "cached": false,
+      "seconds": 4.010425567626953,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "M17",
+        "O15"
+      ],
+      "keff": 0.9969665,
+      "ppf": 1.3736,
+      "cached": false,
+      "seconds": 4.0902159214019775,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "K16",
+        "M17",
+        "O04"
+      ],
+      "keff": 0.9969696,
+      "ppf": 1.3741,
+      "cached": false,
+      "seconds": 4.15726113319397,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "N06",
+        "O15"
+      ],
+      "keff": 0.996953,
+      "ppf": 1.3792,
+      "cached": false,
+      "seconds": 4.110322952270508,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "K16",
+        "O15"
+      ],
+      "keff": 0.9969742,
+      "ppf": 1.3408,
+      "cached": false,
+      "seconds": 4.141188144683838,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "N06",
+        "Q12"
+      ],
+      "keff": 0.996982,
+      "ppf": 1.364,
+      "cached": false,
+      "seconds": 3.9990601539611816,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "H11",
+        "K16"
+      ],
+      "keff": 0.9969984,
+      "ppf": 1.4135,
+      "cached": false,
+      "seconds": 4.0562872886657715,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "N06",
+        "N09",
+        "O04",
+        "Q12"
+      ],
+      "keff": 0.9969997,
+      "ppf": 1.41,
+      "cached": false,
+      "seconds": 4.083947420120239,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "L10",
+        "N06"
+      ],
+      "keff": 0.9969754,
+      "ppf": 1.3651,
+      "cached": false,
+      "seconds": 3.985818386077881,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "O04",
+        "Q12"
+      ],
+      "keff": 0.9969748,
+      "ppf": 1.3596,
+      "cached": false,
+      "seconds": 4.031218767166138,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "K16",
+        "N09",
+        "Q12"
+      ],
+      "keff": 0.9969536,
+      "ppf": 1.2955,
+      "cached": false,
+      "seconds": 3.966745376586914,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "N09",
+        "O04"
+      ],
+      "keff": 0.9969726,
+      "ppf": 1.3552,
+      "cached": false,
+      "seconds": 4.151604890823364,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "K16",
+        "L10",
+        "M17",
+        "N09"
+      ],
+      "keff": 0.9969783,
+      "ppf": 1.3868,
+      "cached": false,
+      "seconds": 4.005395174026489,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "K16",
+        "L10",
+        "M17",
+        "Q12"
+      ],
+      "keff": 0.9969795,
+      "ppf": 1.4041,
+      "cached": false,
+      "seconds": 3.919718027114868,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "N06",
+        "O15"
+      ],
+      "keff": 0.9969615,
+      "ppf": 1.3435,
+      "cached": false,
+      "seconds": 4.087757110595703,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "K16",
+        "M17",
+        "N06",
+        "O04"
+      ],
+      "keff": 0.9969865,
+      "ppf": 1.3519,
+      "cached": false,
+      "seconds": 4.017902135848999,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "L10",
+        "O04"
+      ],
+      "keff": 0.9969708,
+      "ppf": 1.3667,
+      "cached": false,
+      "seconds": 4.032664775848389,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "N09",
+        "N14",
+        "O04"
+      ],
+      "keff": 0.9969673,
+      "ppf": 1.3201,
+      "cached": false,
+      "seconds": 4.151662588119507,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "N06",
+        "N09",
+        "Q12"
+      ],
+      "keff": 0.9969739,
+      "ppf": 1.3535,
+      "cached": false,
+      "seconds": 3.911191701889038,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "K16",
+        "N09",
+        "O04"
+      ],
+      "keff": 0.9969581,
+      "ppf": 1.3176,
+      "cached": false,
+      "seconds": 3.9837920665740967,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "K16",
+        "N14",
+        "O04",
+        "O15"
+      ],
+      "keff": 0.9969767,
+      "ppf": 1.3978,
+      "cached": false,
+      "seconds": 4.010859966278076,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "N14",
+        "O15",
+        "Q12"
+      ],
+      "keff": 0.9969797,
+      "ppf": 1.3979,
+      "cached": false,
+      "seconds": 3.9941487312316895,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H11",
+        "J07",
+        "N06",
+        "N14"
+      ],
+      "keff": 0.9969643,
+      "ppf": 1.3346,
+      "cached": false,
+      "seconds": 4.058761358261108,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "K16",
+        "L10",
+        "O04"
+      ],
+      "keff": 0.9969543,
+      "ppf": 1.3288,
+      "cached": false,
+      "seconds": 4.104083776473999,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "N09",
+        "Q12"
+      ],
+      "keff": 0.9969747,
+      "ppf": 1.3584,
+      "cached": false,
+      "seconds": 4.097156047821045,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "L10",
+        "N06",
+        "O04"
+      ],
+      "keff": 0.9969993,
+      "ppf": 1.4023,
+      "cached": false,
+      "seconds": 3.988629102706909,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "J07",
+        "N09"
+      ],
+      "keff": 0.9969971,
+      "ppf": 1.4035,
+      "cached": false,
+      "seconds": 4.066331624984741,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "N06",
+        "N14",
+        "O04"
+      ],
+      "keff": 0.996988,
+      "ppf": 1.3716,
+      "cached": false,
+      "seconds": 3.9705708026885986,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "H09",
+        "K16",
+        "L10"
+      ],
+      "keff": 0.9969786,
+      "ppf": 1.3515,
+      "cached": false,
+      "seconds": 3.9820547103881836,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "N14",
+        "O04"
+      ],
+      "keff": 0.9969814,
+      "ppf": 1.3629,
+      "cached": false,
+      "seconds": 4.073143005371094,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J16",
+        "K16",
+        "M17",
+        "N14"
+      ],
+      "keff": 0.9970571,
+      "ppf": 1.478,
+      "cached": false,
+      "seconds": 4.191332817077637,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "F09",
+        "H09",
+        "J07",
+        "N09"
+      ],
+      "keff": 0.9970018,
+      "ppf": 1.4475,
+      "cached": false,
+      "seconds": 4.047309160232544,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "K16",
+        "N09"
+      ],
+      "keff": 0.996976,
+      "ppf": 1.3647,
+      "cached": false,
+      "seconds": 4.065271377563477,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "K16",
+        "O04"
+      ],
+      "keff": 0.9969766,
+      "ppf": 1.3658,
+      "cached": false,
+      "seconds": 4.082298040390015,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "H11",
+        "K16",
+        "N09"
+      ],
+      "keff": 0.9969738,
+      "ppf": 1.3531,
+      "cached": false,
+      "seconds": 4.085238695144653,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "H09",
+        "J07",
+        "L10",
+        "N09"
+      ],
+      "keff": 0.9969983,
+      "ppf": 1.3918,
+      "cached": false,
+      "seconds": 4.211369276046753,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "E12",
+        "F09",
+        "H11",
+        "M17"
+      ],
+      "keff": 0.9969918,
+      "ppf": 1.3631,
+      "cached": false,
+      "seconds": 4.195085525512695,
+      "returncode": 0
+    },
+    {
+      "channels": [
+        "J07",
+        "L10",
+        "M17",
+        "O15"
+      ],
+      "keff": 0.9969612,
+      "ppf": 1.3753,
+      "cached": false,
+      "seconds": 3.97562313079834,
+      "returncode": 0
+    }
+  ],
+  "errors": [],
+  "elapsed_seconds": 382.61407566070557,
+  "status": "completed",
+  "completed_at_local_runtime": "2026-12-05 17:06:04"
+}
