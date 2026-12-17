@@ -10,14 +10,17 @@ GitHub 保存可版本控制、便于同行审查的内容：
 - progress.json、结果报告、归档审计、恢复记录和异常恢复记录；
 - CSV、JSON、JSONL、README、复现说明和较小图表；
 - 文件清单、SHA256 和完整检查点 registry；
-- 关键输入模板和能公开分享的模型引用。
+- 经来源、修改状态和许可核查后可公开分享的最小模型输入集。
 
 以下内容不直接放入 GitHub：
 
 - DONJON 安装目录、编译二进制与运行库；
 - 大型完整 FMAP 二进制检查点；
 - 过大的原始日志包或临时 scratch 文件；
+- 尚未完成来源/许可核查的模型或算例输入；
 - 论文草稿、投稿稿件、manuscript 或导师批注稿。
+
+**本次归档远端状态：** 本地归档 manifest 记录 1,203 个文件已复制；GitHub 对应目录有 923 个文件，其中 287 个 `.c2m/.x2m` 输入文件没有进入远端（192 个 `.c2m`、95 个 `.x2m`），与根目录 `.gitignore` 的 `data/`、`Candu6.x2m` 等规则一致。不能将 `copy_status=copied` 理解为已经 push。具体计数和核验方法见 [带时间戳归档中的远端核验报告](./CANDU6_Research_Archive_20261206_215227/远端归档核验_20261206.md)。
 
 大型 FMAP 检查点留在本地持久存储。归档清单记录原路径、文件大小、已有 SHA256、Gate/候选 ID 与审计依据。不要删除本地 stage7_round3_replay_state/、stage8_gate2_factorial_state/、stage9_gate3_beam2_state/ 及对应 backup 目录。
 
